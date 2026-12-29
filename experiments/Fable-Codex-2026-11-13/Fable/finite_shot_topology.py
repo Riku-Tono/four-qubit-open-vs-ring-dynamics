@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """
-有限ショット・読み出し誤りのもとでの 4量子ビット・全64グラフ識別
+Finite-shot identification of 64 four-qubit graphs with readout error
 ====================================================================
 
-【設定(仮定)】
-  H_G = (Omega/2) sum_i X_i + (J/2) sum_{(i,j) in G} Z_i Z_j      (README §14 の規約)
-  Omega = 1, J = 0.7, 初期状態 |0000>, 0 <= t <= 3.688
-  1ショット = 時刻 t まで発展 → 4サイトを同じ基底 (X, Y, Z のいずれか) で射影測定
-  読み出し誤り = 各ビットが独立に確率 p で反転 (p は既知)。p = 0, 2%, 5%
-  状態準備・時刻・ゲートの誤差なし。J と Omega は既知、未知なのは辺の有無 (2^6 = 64 通り) のみ。
-  合格基準: 64 グラフのどれが真でも、6 辺すべての有無を正答する確率 >= 95%
-  非適応 (事前固定) の配分のみを考える。
+Model assumptions
+  H_G = (Omega/2) sum_i X_i + (J/2) sum_{(i,j) in G} Z_i Z_j  (README section 14)
+  Omega = 1, J = 0.7, initial state |0000>, 0 <= t <= 3.688
+  Each shot evolves to time t, then measures all sites in one basis (X, Y or Z).
+  Each bit flips independently with known probability p = 0, 2% or 5%.
+  Perfect preparation, timing and gates. Only the six edges are unknown (2^6 = 64 graphs).
+  Recover all six edges with probability >= 95% for every graph.
+  All shot allocations are fixed in advance (nonadaptive).
 
-【出力】
-  1. 最大最小バタチャリヤ設計 (LP) と、その設計 + 最尤復号で足りる総ショット数 (モンテカルロ)
-  2. 任意の事前固定配分・任意の復号に対する下限 (レニー 1/2 次ダイバージェンスのデータ処理不等式)
-  3. 2,016 組のうち最も見分けにくい対、開鎖 vs リングの位置づけ
-  4. 短時間 XX 相関の t^4 係数しきい値法との同ショット比較
-  5. 総ショット数固定で検出できる最弱リンク lambda
+Outputs
+  1. Maximin Bhattacharyya design (LP) and shot estimate with maximum likelihood (Monte Carlo)
+  2. Lower bound for any fixed allocation and decoder via order-1/2 Renyi data processing
+  3. Hardest of 2,016 graph pairs and where the open chain vs ring ranks
+  4. Equal-budget comparison with a threshold on the short-time XX coefficient of t^4
+  5. Weakest detectable link lambda at a fixed shot budget
 
-依存: NumPy, SciPy (linprog)。  実行: python3 finite_shot_topology.py   (約15分)
+Requires NumPy and SciPy (linprog). Run python3 finite_shot_topology.py (about 15 minutes).
 """
 import itertools
 import json
@@ -29,31 +29,31 @@ import sys
 import numpy as np
 from scipy.optimize import linprog
 
-# ------------------------------------------------------------------ パラメータ
+# Parameters
 N_SITE = 4
 OMEGA, JJ, T_MAX = 1.0, 0.7, 3.688
 P_FLIPS = [0.0, 0.02, 0.05]
-EPS = 0.05                        # 許容誤り率 (正答率 95%)
-DT_DESIGN = 0.004                 # 設計用の時刻グリッド
-DT_CERT = 0.0005                  # 下限の検証用グリッド
-T_MC = 50_000                     # 検証用モンテカルロ試行数 (グラフあたり)
+EPS = 0.05                        # Allowed error probability (95% success)
+DT_DESIGN = 0.004                 # Design time grid
+DT_CERT = 0.0005                  # Finer grid for checking the lower bound
+T_MC = 50_000                     # Monte Carlo validation trials per graph
 SEED = 20261113
 
 PAIRS = list(itertools.combinations(range(N_SITE), 2))
 GRAPHS = [tuple(p for k, p in enumerate(PAIRS) if m >> k & 1) for m in range(64)]
 OPEN = ((0, 1), (1, 2), (2, 3))
 RING = ((0, 1), (0, 3), (1, 2), (2, 3))
-GP = list(itertools.combinations(range(64), 2))                  # 2,016 組
+GP = list(itertools.combinations(range(64), 2))                  # 2,016 graph pairs
 GI = np.array([a for a, _ in GP])
 GJ = np.array([b for _, b in GP])
 BASES = "XYZ"
 
 
 def gname(g):
-    return "{" + ",".join(f"{a}{b}" for a, b in g) + "}" if g else "{}(辺なし)"
+    return "{" + ",".join(f"{a}{b}" for a, b in g) + "}" if g else "{}(no edges)"
 
 
-# ------------------------------------------------------------------ モデル
+# Model
 _I2 = np.eye(2)
 _X = np.array([[0.0, 1.0], [1.0, 0.0]])
 _Z = np.diag([1.0, -1.0])
@@ -77,12 +77,12 @@ XSUM = sum(_embed({i: _X}) for i in range(N_SITE))
 ZZ = {p: _embed({p[0]: _Z, p[1]: _Z}) for p in PAIRS}
 _HAD = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
 ROT = {"X": _kron_all(_HAD), "Y": _kron_all(_HAD @ np.diag([1, -1j])), "Z": _kron_all(np.eye(2))}
-# ビット 0 = 固有値 +1。サイト i のビットは x の上位から i 番目。
+# Bit 0 gives eigenvalue +1. Site i is the ith bit from the most significant end.
 SIGN = np.array([[1 - 2 * ((x >> (N_SITE - 1 - i)) & 1) for i in range(N_SITE)] for x in range(16)])
 
 
 def hamiltonian(graph, weak=None):
-    """weak = {(i,j): lam} で、その辺を lam*J/2 の強さで追加する。"""
+    """Pass weak = {(i,j): lam} to add the indicated edge with strength lam*J/2."""
     h = OMEGA / 2 * XSUM
     for b in graph:
         h = h + JJ / 2 * ZZ[b]
@@ -100,20 +100,20 @@ def flip_matrix(p):
 
 
 def outcome_probs(h, ts, p):
-    """戻り値 P[基底, 時刻, 16通りのビット列] (読み出し誤り込み)。"""
+    """Return P[basis, time, one of 16 bit strings] including readout noise."""
     w, v = np.linalg.eigh(h)
-    psi = v @ (np.exp(-1j * np.outer(w, ts)) * v[0].conj()[:, None])       # |0000> = 基底ベクトル0
+    psi = v @ (np.exp(-1j * np.outer(w, ts)) * v[0].conj()[:, None])       # |0000> is basis vector 0
     f = flip_matrix(p)
     return np.array([(f @ np.abs(ROT[b] @ psi) ** 2).T for b in BASES])
 
 
 def grid_probs(ts, p, graphs=GRAPHS):
-    """(グラフ数, 3*len(ts), 16)。設定の添字 s = 基底番号*len(ts) + 時刻番号。"""
+    """Shape (graphs, 3*len(ts), 16). Setting index s = basis index * len(ts) + time index."""
     return np.array([outcome_probs(hamiltonian(g), ts, p).reshape(-1, 16) for g in graphs])
 
 
 def setting_probs(settings, p):
-    """settings = [(基底, 時刻), ...] → (64, K, 16)"""
+    """Map settings = [(basis, time), ...] to an array of shape (64, K, 16)."""
     out = np.empty((64, len(settings), 16))
     for k, (b, t) in enumerate(settings):
         for g in range(64):
@@ -122,15 +122,15 @@ def setting_probs(settings, p):
 
 
 def bhattacharyya(P):
-    """P (64,S,16) → B[s, 対] = -ln sum_x sqrt(P_G P_G')"""
+    """Map P (64,S,16) to B[s, pair] = -ln sum_x sqrt(P_G P_G')."""
     sq = np.sqrt(P)
     bc = np.einsum("psx,psx->sp", sq[GI], sq[GJ])
     return -np.log(np.clip(bc, 1e-300, 1.0))
 
 
-# ------------------------------------------------------------------ 設計 (LP)
+# Design by linear programming
 def maximin_design(B):
-    """max_w min_対 sum_s w_s B[s,対]。戻り値: w, 値 v, 双対変数 q (対の上の確率分布)。"""
+    """Maximize min_pair sum_s w_s B[s,pair]. Return w, value v and dual distribution q over pairs."""
     S, M = B.shape
     c = np.zeros(S + 1)
     c[-1] = -1.0
@@ -144,7 +144,7 @@ def maximin_design(B):
 
 
 def merge_close(settings, w, tol=3 * DT_DESIGN):
-    """同じ基底で時刻がほぼ同じ設定 (LP がグリッド隣接点に重みを割ったもの) を 1 つにまとめる。"""
+    """Merge nearby times in the same basis when the LP splits weight across adjacent grid points."""
     out = []
     for (b, t), wk in sorted(zip(settings, w)):
         if out and out[-1][0] == b and t - out[-1][1] <= tol:
@@ -162,12 +162,12 @@ for _pi in itertools.permutations(range(N_SITE)):
 
 
 def orbit_key(a, b):
-    """サイトの置換で移り合うグラフ対を同一視するための代表キー。"""
+    """Canonical key for graph pairs related by site permutations."""
     return min(tuple(sorted((pm[a], pm[b]))) for pm in _PERM_MAPS)
 
 
 def allocate(w, n_total):
-    """最大剰余法で整数ショットに丸める。"""
+    """Round to integer shots by the largest remainder method."""
     w = np.asarray(w, float) / np.sum(w)
     x = w * n_total
     n = np.floor(x).astype(int)
@@ -175,8 +175,8 @@ def allocate(w, n_total):
     return n
 
 
-# ------------------------------------------------------------------ 復号とモンテカルロ
-_MARG = np.zeros((6 * 4, 16))                         # 2ビット周辺分布への射影
+# Decoding and Monte Carlo simulation
+_MARG = np.zeros((6 * 4, 16))                         # Projection onto two-bit marginals
 for _k, (_i, _j) in enumerate(PAIRS):
     for _x in range(16):
         _a, _b = (SIGN[_x, _i] < 0), (SIGN[_x, _j] < 0)
@@ -184,16 +184,16 @@ for _k, (_i, _j) in enumerate(PAIRS):
 
 
 def log_weights(P, decoder):
-    """復号器ごとの「1ショットあたりのスコア」 W[g,k,x]。スコア = sum_k counts_k · W[g,k]。"""
-    if decoder == "ml":            # 4ビット列の完全な尤度 (3体・4体相関も使う)
+    """Per-shot scores W[g,k,x] for the decoder. Total score = sum_k counts_k · W[g,k]."""
+    if decoder == "ml":            # Full likelihood, including three- and four-body correlations
         return np.log(np.clip(P, 1e-300, None))
-    if decoder == "pair":          # 2ビット周辺分布だけの合成尤度 (2体相関までしか使わない)
+    if decoder == "pair":          # Composite likelihood of two-bit marginals only
         return np.log(np.clip(P @ _MARG.T, 1e-300, None)) @ _MARG
     raise ValueError(decoder)
 
 
 def success_prob(P, ns, trials, rng, decoder="ml", confusion=False):
-    """各グラフが真のとき、復号結果がそのグラフに一意に一致する確率。"""
+    """For each true graph, estimate how often it is the unique winner."""
     W = log_weights(P, decoder)
     ok = np.zeros(64)
     conf = np.zeros((64, 64))
@@ -205,7 +205,7 @@ def success_prob(P, ns, trials, rng, decoder="ml", confusion=False):
                 score += counts @ W[:, k, :].T
         own = score[:, g].copy()
         score[:, g] = -np.inf
-        win = own > score.max(axis=1)                 # 同点は不正解として数える
+        win = own > score.max(axis=1)                 # Count ties as failures.
         ok[g] = win.mean()
         if confusion:
             conf[g] = np.bincount(score.argmax(axis=1)[~win], minlength=64) / trials
@@ -213,8 +213,8 @@ def success_prob(P, ns, trials, rng, decoder="ml", confusion=False):
 
 
 def required_shots(P, w, rng, lo=8, hi=4096):
-    """最悪グラフの正答率が 95% 以上になる最小の総ショット数。
-    粗い二分探索のあと、T_MC 試行で「推定値 - 2σ >= 0.95」を満たす最小の N を採用する。"""
+    """Estimate the smallest budget reaching 95% success on the worst graph.
+    After coarse bisection, choose the first N with estimate - 2σ >= 0.95 in T_MC trials."""
     def worst(n, trials):
         return success_prob(P, allocate(w, n), trials, rng).min()
     while hi - lo > 1:
@@ -232,7 +232,7 @@ def required_shots(P, w, rng, lo=8, hi=4096):
 
 
 def binary_minimax_error(P0, P1, ns, trials, rng):
-    """2仮説の尤度比検定。しきい値を動かして max(第1種, 第2種) を最小化した値。"""
+    """Minimize the larger of type I and II errors over binary likelihood-ratio thresholds."""
     l0 = np.zeros(trials)
     l1 = np.zeros(trials)
     for k, n in enumerate(ns):
@@ -246,17 +246,17 @@ def binary_minimax_error(P0, P1, ns, trials, rng):
     return np.maximum(a, b).min()
 
 
-# ------------------------------------------------------------------ 下限
+# Lower bound
 D_HALF = -math.log(2 * math.sqrt(EPS * (1 - EPS)))    # = 0.8303 (eps = 5%)
 
 
 def lower_bound(p, q, ts_design):
     """
-    任意の検定で 2 グラフ G, G' をともに誤り <= eps で区別するには
+    Any test distinguishing G from G' with both errors <= eps must satisfy
         sum_s n_s B_s(G,G') >= -ln(2 sqrt(eps(1-eps)))
-    が必要 (レニー 1/2 次ダイバージェンスのデータ処理不等式)。
-    対の上の確率分布 q で平均すると  N * max_s sum_対 q B_s >= 同じ定数。
-    q には LP の双対解を使い、max_s は細かい時刻グリッドで取り直す。
+    by data processing for Renyi divergence of order 1/2.
+    Averaging over graph pairs with weights q gives N * max_s sum_pair q B_s >= the same constant.
+    Use the LP dual solution q and reevaluate max_s on a finer time grid.
     """
     ts = np.arange(0, T_MAX + 1e-12, DT_CERT)
     act = np.where(q > 1e-9)[0]
@@ -269,21 +269,21 @@ def lower_bound(p, q, ts_design):
     return D_HALF / f.max(), f.max(), len(act)
 
 
-# ------------------------------------------------------------------ t^4 係数法
+# Threshold on the t^4 coefficient
 def c4_exact(graph, pair):
-    """XX 連結相関の t^4 係数 (Omega/2, J/2 規約)。辺があれば -(1/4 + 5k/24) Omega^2 J^2、
-    k = その辺と端点を共有する他の辺の数。辺がなければ 0。(起動時に数値で検算する)"""
+    """Connected XX coefficient of t^4 for the Omega/2, J/2 convention. An edge contributes
+    -(1/4 + 5k/24) Omega^2 J^2 for k other edges sharing an endpoint. Nonedges give zero."""
     if pair not in graph:
         return 0.0
     k = sum(1 for b in graph if b != pair and (set(b) & set(pair)))
     return -(0.25 + 5 * k / 24) * OMEGA ** 2 * JJ ** 2
 
 
-C4_THRESHOLD = -0.125 * OMEGA ** 2 * JJ ** 2         # 最弱の辺の係数 (-1/4) の半分
+C4_THRESHOLD = -0.125 * OMEGA ** 2 * JJ ** 2         # Half the weakest edge coefficient (-1/4)
 
 
 def xx_connected(counts, p):
-    """X 基底のカウント → 読み出し誤り補正済みの連結相関 (試行数, 6)。"""
+    """Convert X-basis counts to readout-corrected connected correlations (trials, 6)."""
     n = counts.sum(axis=1, keepdims=True)
     m1 = counts @ SIGN / n / (1 - 2 * p)
     out = []
@@ -294,7 +294,7 @@ def xx_connected(counts, p):
 
 
 def t4_success(PX, t, n_total, p, trials, rng):
-    """全ショットを X 基底・時刻 t に使い、c4 = C/t^4 < しきい値 なら「辺あり」と判定。"""
+    """Use all shots in X at t. Declare an edge if c4 = C/t^4 is below the threshold."""
     ok = np.zeros(64)
     for g in range(64):
         counts = rng.multinomial(n_total, PX[g] / PX[g].sum(), size=trials)
@@ -305,7 +305,7 @@ def t4_success(PX, t, n_total, p, trials, rng):
 
 
 def t4_noise_free_margin(PX0, t):
-    """ノイズなし・無限ショットでの判定余裕。min(辺: c/c4閾値比, 非辺) を返す。全グラフで正しければ True。"""
+    """Return noiseless classification success and the range of C/(c4*t^4) on true edges."""
     ok = True
     ratio = []
     for g in range(64):
@@ -332,15 +332,15 @@ def t4_required_shots(PX, t, p, rng, cap=10 ** 9):
     return hi
 
 
-# ------------------------------------------------------------------ 最弱リンク
+# Weakest link
 def weak_link_probs(settings, p, lam, base=OPEN, bond=(0, 3)):
     h = hamiltonian(base, {bond: lam})
     return np.array([outcome_probs(h, np.array([t]), p)[BASES.index(b), 0] for b, t in settings])
 
 
 def weakest_link(get_design, p, rng, trials=20_000):
-    """lambda=0 (辺なし) と lambda (既知) の 2仮説を、両側誤り <= 5% で区別できる最小の lambda。
-    get_design(lam) -> (settings, ns)。lambda ごとに設定を選び直す設計も扱える。"""
+    """Find the smallest known lambda distinguishable from zero with both errors <= 5%.
+    get_design(lam) -> (settings, ns) may choose a different design for each lambda."""
     def err(lam):
         settings, ns = get_design(lam)
         return binary_minimax_error(weak_link_probs(settings, p, 0.0), weak_link_probs(settings, p, lam),
@@ -358,14 +358,14 @@ def weakest_link(get_design, p, rng, trials=20_000):
 
 
 def weak_link_bhatta(p, ts, lam, base=OPEN, bond=(0, 3)):
-    """設定ごとの B_s(lambda=0 と lambda)。"""
+    """Per-setting B_s between lambda=0 and lambda."""
     a = np.sqrt(outcome_probs(hamiltonian(base), ts, p).reshape(-1, 16))
     b = np.sqrt(outcome_probs(hamiltonian(base, {bond: lam}), ts, p).reshape(-1, 16))
     return -np.log(np.clip((a * b).sum(1), 1e-300, 1))
 
 
 def fisher_per_shot(p, ts, base, bond, h=0.02):
-    """lambda=0 での古典フィッシャー情報量 F_s ≈ 8 B_s(h)/h^2 (設定 s ごと)。"""
+    """Classical Fisher information F_s ≈ 8 B_s(h)/h^2 at lambda=0 for each setting."""
     return 8 * weak_link_bhatta(p, ts, h, base, bond) / h ** 2
 
 
@@ -375,15 +375,15 @@ def main():
     out = {}
     print(__doc__)
 
-    # --- 検算: t^4 係数の閉形式 ------------------------------------------
+    # Check the closed form for the t^4 coefficient.
     errs = []
     for t0 in (0.02, 0.01):
         px = grid_probs(np.array([t0]), 0.0)[:, 0, :]
         errs.append(max(abs(xx_connected(px[g][None, :] * 1e12, 0.0)[0][k] / t0 ** 4 - c4_exact(GRAPHS[g], pr))
                         for g in range(64) for k, pr in enumerate(PAIRS)))
-    print(f"[検算] t^4 係数の閉形式 -(1/4+5k/24)Ω²J² と数値 C(t)/t^4 の最大差: t=0.02 で {errs[0]:.1e}, "
-          f"t=0.01 で {errs[1]:.1e} (t² に比例して減少)")
-    print(f"       しきい値 {C4_THRESHOLD:.5f}, 最弱の辺の係数 {-0.25 * JJ ** 2:.5f}")
+    print(f"[Check] Maximum gap between the closed form -(1/4+5k/24)Ω²J² and numerical C(t)/t^4 at t=0.02 is {errs[0]:.1e}, "
+          f"at t=0.01 it is {errs[1]:.1e} (decreases as t²)")
+    print(f"       threshold {C4_THRESHOLD:.5f}, weakest edge coefficient {-0.25 * JJ ** 2:.5f}")
 
     ts = np.arange(0, T_MAX + 1e-12, DT_DESIGN)
     nt = len(ts)
@@ -392,29 +392,29 @@ def main():
 
     for p in P_FLIPS:
         res = out[f"p={p}"] = {}
-        print("\n" + "#" * 78 + f"\n# 読み出し反転率 p = {p:.0%}\n" + "#" * 78)
+        print("\n" + "#" * 78 + f"\n# Readout flip probability p = {p:.0%}\n" + "#" * 78)
 
-        # ---------------- 1. 設計 ------------------------------------------
+        # 1. Design
         B = bhattacharyya(grid_probs(ts, p))
         w, v, q = maximin_design(B)
         sup = np.where(w > 1e-5)[0]
         settings, wd = merge_close([(BASES[s // nt], float(ts[s % nt])) for s in sup], w[sup])
         wd = wd / wd.sum()
         best1 = B.min(axis=1).argmax()
-        print(f"\n[1] 設計: 最大最小バタチャリヤ距離 (時刻グリッド dt={DT_DESIGN}, LP)")
-        print(f"    1ショットあたりの最悪対距離 v* = {v:.5f}"
-              f"   (単一設定での最良: {BASES[best1 // nt]} 基底, t={ts[best1 % nt]:.3f}, {B.min(axis=1).max():.5f})")
+        print(f"\n[1] Design maximizing the minimum Bhattacharyya distance (time grid dt={DT_DESIGN}, LP)")
+        print(f"    Worst-pair distance per shot v* = {v:.5f}"
+              f"   (Best single setting: {BASES[best1 // nt]} basis, t={ts[best1 % nt]:.3f}, {B.min(axis=1).max():.5f})")
         P = setting_probs(settings, p)
         n_star, s_star = required_shots(P, wd, rng)
         ns = allocate(wd, n_star)
         ok, conf = success_prob(P, ns, 2 * T_MC, rng, confusion=True)
-        print(f"    必要総ショット数 N* = {n_star}   (最悪グラフの正答率 {ok.min():.4f} ± "
-              f"{math.sqrt(ok.min() * (1 - ok.min()) / (2 * T_MC)):.4f}, 64グラフ平均 {ok.mean():.4f}, 試行 {2 * T_MC})")
-        print("    基底   時刻     配分比    ショット数")
+        print(f"    Estimated shot count N* = {n_star}   (worst-graph success {ok.min():.4f} ± "
+              f"{math.sqrt(ok.min() * (1 - ok.min()) / (2 * T_MC)):.4f}, mean over 64 graphs {ok.mean():.4f}, trials {2 * T_MC})")
+        print("    Basis  Time    Weight    Shots")
         for (b, t), wk, nk in zip(settings, wd, ns):
             print(f"      {b}    {t:6.3f}   {wk:6.3f}   {nk:5d}")
-        print(f"    最も正答率が低いグラフ: {gname(GRAPHS[ok.argmin()])}")
-        # 最尤復号の合併上界による保証 (モンテカルロ不要)
+        print(f"    Graph with the lowest success rate: {gname(GRAPHS[ok.argmin()])}")
+        # Union bound for maximum likelihood, without Monte Carlo sampling
         Bd = bhattacharyya(P)
         n_ub = n_star
         while True:
@@ -424,57 +424,57 @@ def main():
             n_ub += 1
         set1 = [(BASES[best1 // nt], float(ts[best1 % nt]))]
         n_single, s_single = required_shots(setting_probs(set1, p), [1.0], rng)
-        print(f"    簡易版: 全ショットを {set1[0][0]} 基底・t={set1[0][1]:.3f} の 1 設定に使う場合 N = {n_single}"
-              f" (最悪グラフ {s_single:.4f})")
+        print(f"    Single setting, all shots in {set1[0][0]} at t={set1[0][1]:.3f}, N = {n_single}"
+              f" (worst graph {s_single:.4f})")
         res.update(N_single_setting=n_single, single_setting=set1[0])
-        print(f"    参考: 合併上界 sum_G' exp(-sum n_s B_s) <= 5% で厳密に保証できるショット数 = {n_ub}")
+        print(f"    Reference shot count from the union bound sum_G' exp(-sum n_s B_s) <= 5%, N = {n_ub}")
         res.update(design=[(b, t, int(n)) for (b, t), n in zip(settings, ns)], N_star=n_star,
                    worst_success=float(ok.min()), N_union_bound=n_ub, v_star=float(v))
 
-        # ---------------- 2. 下限 ------------------------------------------
+        # 2. Lower bound
         lb, fmax, nact = lower_bound(p, q, ts)
-        print(f"\n[2] 下限 (任意の事前固定配分・任意の復号): N >= {D_HALF:.4f} / {fmax:.5f} = {lb:.2f}"
+        print(f"\n[2] Lower bound estimate (any fixed allocation and decoder): N >= {D_HALF:.4f} / {fmax:.5f} = {lb:.2f}"
               f"  →  N >= {math.ceil(lb - 1e-9)}")
-        print(f"    (双対証明書: {nact} 組の対に重み。dt={DT_CERT} の細グリッドで最大値を再評価)")
-        print(f"    設計の N* との比 = {n_star / math.ceil(lb - 1e-9):.2f}")
+        print(f"    (Dual weights on {nact} pairs. Rechecked the maximum on a fine grid with dt={DT_CERT})")
+        print(f"    Ratio of N* to the rounded lower bound = {n_star / math.ceil(lb - 1e-9):.2f}")
         res.update(lower_bound=lb, lower_bound_int=math.ceil(lb - 1e-9))
 
-        # ---------------- 3. 見分けにくい対 --------------------------------
-        d_pair = (ns @ Bd) / n_star                               # 整数配分での 1ショットあたり距離
+        # 3. Hard pairs
+        d_pair = (ns @ Bd) / n_star                               # Per-shot distance after integer allocation
         sym = conf[GI, GJ] + conf[GJ, GI]
         order = np.lexsort((d_pair, -sym))
-        print(f"\n[3] 見分けにくい対 (N*={n_star} での64択最尤復号。混同率 = P(G→G') + P(G'→G))")
+        print(f"\n[3] Hard pairs (N*={n_star}, 64-way maximum likelihood. Confusion = P(G→G') + P(G'→G))")
         orbits = {}
         for k, (ga, gb) in enumerate(GP):
             orbits.setdefault(orbit_key(ga, gb), []).append(k)
         stat = sorted(((sym[ks].mean(), d_pair[ks].mean(), ks) for ks in orbits.values()), key=lambda x: -x[0])
-        print(f"    サイト置換で移り合う対は真の混同率が等しいので、{len(orbits)} 個の軌道ごとに平均した。")
-        print("    順位  混同率(軌道平均±σ)   D/shot    軌道の大きさ  代表対")
+        print(f"    Pairs related by site permutations have equal true confusion. Averaged over {len(orbits)} orbits.")
+        print("    Rank  Confusion (mean ± σ)   D/shot   Orbit size   Representative pair")
         hard = []
         for r, (c, d, ks) in enumerate(stat[:6], 1):
             k = ks[int(np.argmax(sym[ks]))]
             ga, gb = GRAPHS[GI[k]], GRAPHS[GJ[k]]
             diff = ",".join(f"{x}{y}" for x, y in sorted(set(ga) ^ set(gb)))
             print(f"    {r:>3d}   {c:.5f} ± {math.sqrt(c / (2 * T_MC * len(ks))):.5f}   {d:.5f}   {len(ks):>6d}      "
-                  f"{gname(ga)} vs {gname(gb)}  (違う辺: {diff})")
+                  f"{gname(ga)} vs {gname(gb)}  (different edges: {diff})")
             hard.append(dict(a=ga, b=gb, confusion=float(c), D=float(d), orbit_size=len(ks),
                              orbit=[(GRAPHS[GI[x]], GRAPHS[GJ[x]]) for x in ks]))
-        print("    1位の軌道に属する全ての対:")
+        print("    All pairs in the top-ranked orbit:")
         for x in stat[0][2]:
             print(f"        {gname(GRAPHS[GI[x]])} vs {gname(GRAPHS[GJ[x]])}")
         n_edge_diff = np.array([len(set(GRAPHS[a]) ^ set(GRAPHS[b])) for a, b in GP])
-        print(f"    1辺だけ違う 192 組の D: 最小 {d_pair[n_edge_diff == 1].min():.5f}, 中央値 "
-              f"{np.median(d_pair[n_edge_diff == 1]):.5f}, 最大 {d_pair[n_edge_diff == 1].max():.5f}"
-              f" / 2辺以上違う組の最小 {d_pair[n_edge_diff > 1].min():.5f}")
+        print(f"    D for the 192 pairs differing by one edge, minimum {d_pair[n_edge_diff == 1].min():.5f}, median "
+              f"{np.median(d_pair[n_edge_diff == 1]):.5f}, maximum {d_pair[n_edge_diff == 1].max():.5f}"
+              f" / minimum for pairs differing by at least two edges {d_pair[n_edge_diff > 1].min():.5f}")
         rank_d = int((d_pair < d_pair[k_or] - 1e-12).sum()) + 1
         rank_d1 = int((d_pair[n_edge_diff == 1] < d_pair[k_or] - 1e-12).sum()) + 1
         c_or = next(c for c, _, ks in stat if k_or in ks)
         rank_c = next(r for r, (_, _, ks) in enumerate(stat, 1) if k_or in ks)
         e_or = binary_minimax_error(P[i_open], P[i_ring], ns, 200_000, rng)
-        print(f"    開鎖 vs リング: D = {d_pair[k_or]:.5f} (2,016組中 小さい方から {rank_d} 位、1辺違いの192組中 {rank_d1} 位), "
-              f"混同率 (軌道平均) {c_or:.5f} ({len(orbits)} 軌道中 {rank_c} 位)")
-        print(f"       2択だけなら N*={n_star} での誤り率 (minimax) = {e_or:.5f}")
-        # 開鎖 vs リングだけを解く場合の必要ショット数
+        print(f"    Open chain vs ring: D = {d_pair[k_or]:.5f} (increasing rank among 2,016 pairs = {rank_d}, among 192 one-edge differences = {rank_d1}), "
+              f"orbit-averaged confusion {c_or:.5f} ({len(orbits)} orbits, rank {rank_c})")
+        print(f"       Binary test, N*={n_star}, minimax error = {e_or:.5f}")
+        # Shot counts for the binary open-chain vs ring task
         b_or = B[:, k_or]
         s_or = b_or.argmax()
         set_or = [(BASES[s_or // nt], float(ts[s_or % nt]))]
@@ -485,20 +485,20 @@ def main():
         n2d = 1
         while binary_minimax_error(P[i_open], P[i_ring], allocate(wd, n2d), 40_000, rng) > EPS:
             n2d += 1
-        print(f"       2択専用の最良設定 {set_or[0][0]} 基底 t={set_or[0][1]:.3f} (B={b_or.max():.4f}/shot) なら {n2} ショット、"
-              f"64択用設計の配分比のままなら {n2d} ショットで両側 95%")
+        print(f"       Best binary setting {set_or[0][0]} at t={set_or[0][1]:.3f} (B={b_or.max():.4f}/shot) needs {n2} shots vs "
+              f"{n2d} shots with 64-way weights for 95% success on each graph")
         res.update(hardest=hard, open_ring=dict(D=float(d_pair[k_or]), rank_D=rank_d, rank_D_among_single_edge=rank_d1, confusion=float(c_or),
                                                  rank_confusion=rank_c, binary_error_at_Nstar=float(e_or),
                                                  shots_binary_best=n2, shots_binary_design=n2d))
 
-        # ---------------- 4. t^4 係数法との比較 ----------------------------
-        print(f"\n[4] 同じ総ショット数 N*={n_star} での比較 (最悪グラフ / 64グラフ平均 の正答率)")
+        # 4. Compare with the t^4 coefficient method.
+        print(f"\n[4] Equal budget N*={n_star} (success on worst graph / mean over 64 graphs)")
         okp = success_prob(P, ns, T_MC, rng, decoder="pair")
-        print(f"    最適設計 + 4ビット列の最尤 (高次相関も利用)   : {ok.min():.4f} / {ok.mean():.4f}")
-        print(f"    最適設計 + 2ビット周辺の合成尤度 (2体まで)   : {okp.min():.4f} / {okp.mean():.4f}")
+        print(f"    LP design + full four-bit likelihood (all orders)    : {ok.min():.4f} / {ok.mean():.4f}")
+        print(f"    LP design + composite likelihood (two-bit marginals) : {okp.min():.4f} / {okp.mean():.4f}")
         rows = []
-        print("    --- 全ショットを X 基底・単一時刻 t_s に使う場合 ---")
-        print("     t_s   無雑音で正しい  C/(c4 t^4)の範囲   t^4しきい値法      同じデータで最尤     t^4法が95%に要るN")
+        print("    --- All shots in X at one time t_s ---")
+        print("     t_s   Noiseless OK  C/(c4 t^4) range   t^4 threshold     ML, same data       N for 95% (t^4)")
         for t_s in (0.25, 0.5, 0.75, 0.9, 1.0, 1.5, 2.0, 3.0):
             PXs = setting_probs([("X", t_s)], p)
             PX0 = setting_probs([("X", t_s)], 0.0)[:, 0, :]
@@ -506,20 +506,20 @@ def main():
             a = t4_success(PXs[:, 0, :], t_s, n_star, p, 10_000, rng)
             m = success_prob(PXs, [n_star], 10_000, rng)
             need = t4_required_shots(PXs[:, 0, :], t_s, p, rng) if valid else None
-            print(f"    {t_s:5.2f}   {'はい' if valid else 'いいえ':^10}   {rmin:6.3f} – {rmax:6.3f}    "
+            print(f"    {t_s:5.2f}   {'yes' if valid else 'no':^10}   {rmin:6.3f} – {rmax:6.3f}    "
                   f"{a.min():.4f} / {a.mean():.4f}    {m.min():.4f} / {m.mean():.4f}    "
-                  f"{need if need else '到達不能'}")
+                  f"{need if need else 'unattainable'}")
             rows.append(dict(t=t_s, valid=bool(valid), ratio=(rmin, rmax), t4=(float(a.min()), float(a.mean())),
                              ml=(float(m.min()), float(m.mean())), t4_required=need))
         res.update(pair_decoder=(float(okp.min()), float(okp.mean())), t4_table=rows)
 
-        # ---------------- 5. 最弱リンク ------------------------------------
-        print(f"\n[5] 最弱リンク: H_開鎖 + λ (J/2) Z0 Z3 を λ=0 と区別 (総ショット数 N*={n_star}, 両側誤り <= 5%)")
+        # 5. Weakest link
+        print(f"\n[5] Weakest link, H_open + λ (J/2) Z0 Z3 vs λ=0 (N*={n_star}, each error <= 5%)")
         F = fisher_per_shot(p, ts, OPEN, (0, 3))
         f_design = sum(wk * F[BASES.index(b) * nt + int(round(t / DT_DESIGN))] for (b, t), wk in zip(settings, wd))
         s_f = F.argmax()
         set_f = [(BASES[s_f // nt], float(ts[s_f % nt]))]
-        zq = 2 * 1.6448536269514722                              # 両側 5% のガウス近似: sqrt(N F) λ = 2 z_0.95
+        zq = 2 * 1.6448536269514722                              # Gaussian approximation for 5% error on either side, sqrt(N F) λ = 2 z_0.95
         tw = ts[::2]
 
         def dedicated(n):
@@ -530,32 +530,32 @@ def main():
         lam_a = weakest_link(lambda lam: (settings, ns), p, rng)
         lam_b = weakest_link(dedicated(n_star), p, rng)
         set_b = dedicated(n_star)(lam_b)[0][0]
-        print(f"    (a) 64択用の設計のまま             : λ_min = {lam_a:.3f}   [F = {f_design:.3f}/shot, "
-              f"ガウス近似 {zq / math.sqrt(n_star * f_design):.3f}]")
-        print(f"    (b) その λ の検出に最良の単一設定   : λ_min = {lam_b:.3f}   [{set_b[0]} 基底 t={set_b[1]:.3f}]")
+        print(f"    (a) Keep the 64-way design  : λ_min = {lam_a:.3f}   [F = {f_design:.3f}/shot, "
+              f"Gaussian estimate {zq / math.sqrt(n_star * f_design):.3f}]")
+        print(f"    (b) Best setting for this λ : λ_min = {lam_b:.3f}   [{set_b[0]} at t={set_b[1]:.3f}]")
 
-        def floor(n):                       # N * max_s B_s(λ) < D_HALF なら、どんな固定配分でも不可能
+        def floor(n):                       # Impossible for any fixed allocation if N * max_s B_s(λ) < D_HALF
             lo, hi = 1e-4, 1.0
             for _ in range(40):
                 mid = math.sqrt(lo * hi)
                 lo, hi = (lo, mid) if n * weak_link_bhatta(p, tw, mid).max() >= D_HALF else (mid, hi)
             return hi
-        print(f"        どんな固定配分・復号でも検出できない範囲 (厳密な下限): λ < {floor(n_star):.3f}")
-        print(f"    小さい λ での法則: λ_min ≈ 2 z_0.95 / sqrt(N F_max) = {zq / math.sqrt(F.max()):.2f} / sqrt(N)"
-              f"   [F_max = {F.max():.3f}/shot, {set_f[0][0]} 基底 t={set_f[0][1]:.3f}]")
-        print("        N         λ_min(モンテカルロ)   公式     厳密な下限")
+        print(f"        Exclusion estimate for any fixed allocation and decoder: λ < {floor(n_star):.3f}")
+        print(f"    Small-λ approximation: λ_min ≈ 2 z_0.95 / sqrt(N F_max) = {zq / math.sqrt(F.max()):.2f} / sqrt(N)"
+              f"   [F_max = {F.max():.3f}/shot, {set_f[0][0]} at t={set_f[0][1]:.3f}]")
+        print("        N         λ_min(Monte Carlo)   Formula  Lower bound")
         scal = []
         for n_big in (1_000, 10_000, 100_000):
             lm = weakest_link(lambda lam, n_big=n_big: (set_f, [n_big]), p, rng)
             print(f"      {n_big:>7d}      {lm:.4f}            {zq / math.sqrt(n_big * F.max()):.4f}   {floor(n_big):.4f}")
             scal.append((n_big, lm, zq / math.sqrt(n_big * F.max()), floor(n_big)))
-        # 全 192 通りの (グラフ, 欠けている辺) での F_max
+        # F_max for all 192 (graph, missing edge) combinations
         tc = ts[::4]
         fm = [(fisher_per_shot(p, tc, g, e).max(), g, e) for g in GRAPHS for e in PAIRS if e not in g]
         fmin, fmaxx = min(fm, key=lambda x: x[0]), max(fm, key=lambda x: x[0])
-        print(f"    192通りの (グラフ, ない辺) でのガウス近似 λ_min (専用設定, N*): "
-              f"{zq / math.sqrt(n_star * fmaxx[0]):.3f} (最易: {gname(fmaxx[1])} に {fmaxx[2]}) – "
-              f"{zq / math.sqrt(n_star * fmin[0]):.3f} (最難: {gname(fmin[1])} に {fmin[2]})")
+        print(f"    Over 192 (graph, missing edge) cases, Gaussian estimate λ_min (dedicated setting, N*): "
+              f"{zq / math.sqrt(n_star * fmaxx[0]):.3f} (easiest: {gname(fmaxx[1])} plus {fmaxx[2]}) – "
+              f"{zq / math.sqrt(n_star * fmin[0]):.3f} (hardest: {gname(fmin[1])} plus {fmin[2]})")
         res.update(weak_link=dict(design=lam_a, dedicated=lam_b, dedicated_setting=set_b, F_design=float(f_design),
                                   F_max=float(F.max()), undetectable_below=floor(n_star), scaling=scal,
                                   coef_over_sqrtN=zq / math.sqrt(F.max())))
@@ -563,7 +563,7 @@ def main():
 
     with open("finite_shot_results.json", "w") as fh:
         json.dump(out, fh, indent=1, default=lambda o: o if not isinstance(o, np.generic) else o.item())
-    print("\n結果を finite_shot_results.json に保存しました。")
+    print("\nSaved finite_shot_results.json.")
 
 
 if __name__ == "__main__":

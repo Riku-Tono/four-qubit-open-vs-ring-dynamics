@@ -1,6 +1,6 @@
 # Additional experiments
 
-[日本語](README_ja.md)
+[Main study](../README.md) · [日本語](README_ja.md)
 
 This index groups the November 2026 experiments by topic. The reports describe the calculation settings, results, validation, and saved data. The four-qubit baseline and the August extensions each have a reproducibility ZIP on their release page. [July baseline](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0.1.0-n4-fixed) · [August extensions](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0%2C2)
 
@@ -14,6 +14,8 @@ This index groups the November 2026 experiments by topic. The reports describe t
 
 ## How to run
 
+The technical reports and protocols are available in English. The link at the top of each translation opens the Japanese original. For the long-window experiment, the verification script checks the original protocol by SHA-256. Read [the English protocol](open-chain-phase-persistence-2026-11-10/PROTOCOL.en.md) and leave `PROTOCOL.md` and `selection.json` unchanged.
+
 Download or clone the entire repository. Some experiments use code or saved results from neighboring directories. Run each listed script in order from the corresponding experiment directory, with `python -B` before the script name and any arguments. The scripts regenerate result files, so use a working copy if you want to refer back to the archived results.
 
 To verify the open-chain distance law, start from the repository root and run the following commands.
@@ -23,7 +25,7 @@ cd experiments/open-chain-distance-law-2026-11-09
 python -B verify.py
 ```
 
-Most numerical experiments use NumPy 2.x. The plotting scripts and the first three endpoint-field experiments also require Matplotlib. The tables identify the experiments that use the Python standard library. See each report for the calculation settings and required inputs.
+Most numerical experiments use NumPy 2.x. The plotting scripts and the first three endpoint-field experiments also require Matplotlib. The exploratory finite-shot search also uses SciPy. The tables identify the experiments that use the Python standard library. See each report for the calculation settings and required inputs.
 
 ## Response to transverse fields at the endpoints
 
@@ -88,4 +90,6 @@ The long-time in-phase validation uses the published `selection.json`. To repeat
 
 ## Finite-shot identification of 64 graphs
 
-Under independent 5% readout flips and a fixed measurement schedule, the certificates establish that 99 shots suffice and rule out 52 or fewer shots for 95% success on every labeled graph. [Report and verification commands (Japanese)](Fable-Codex-2026-11-13/REPORT.md) · [99-shot audit ZIP](Fable-Codex-2026-11-13/Codex/four_qubit_p5_99_audit.zip)
+Under independent 5% readout flips and a fixed measurement schedule, the certificates establish that 99 shots suffice and rule out 52 or fewer shots for 95% success on every labeled graph. [Report and verification commands](Fable-Codex-2026-11-13/REPORT.md) · [99-shot audit ZIP](Fable-Codex-2026-11-13/Codex/four_qubit_p5_99_audit.zip)
+
+The [English proof notes](Fable-Codex-2026-11-13/AUDIT.md) describe the probability bounds and the separate checks for the 99-shot design and the 52-shot exclusion.

@@ -1,40 +1,42 @@
-# 全ペア積分の4→6量子ビット差と観測時間
+[日本語](REPORT_ja.md)
 
-2026年11月9日。前回と同じ \(\Omega=1\)、\(J=0.7\)、\(\lambda=0.5\)（開放鎖の参照は \(\lambda=0\)）、\(\epsilon=0\) で計算した。初期状態Aは4量子ビットで \(\lvert1000\rangle\)、6量子ビットで \(\lvert100000\rangle\)。各ペアの積分は
+# How the observation window affects the change in the all-pairs integral from four to six qubits
 
-\[
+November 9, 2026. As before, we used $\Omega=1$, $J=0.7$, $\lambda=0.5$ (open-chain reference $\lambda=0$), and $\epsilon=0$. Initial state A is $\lvert1000\rangle$ for four qubits and $\lvert100000\rangle$ for six. We define the pair integrals and their sum by
+
+$$
 I_{ij}(T)=\int_0^T\sum_{a=x,y,z}\left[C_{ij}^{aa}(t,0.5)-C_{ij}^{aa}(t,0)\right]^2\,dt,
 \qquad S(T)=\sum_{i<j}I_{ij}(T).
-\]
+$$
 
-\(I_{ij}\) は全体で規格化する前の寄与である。前回と同じ固有値による時間発展を \(t=4.688\) まで計算し、台形則の累積和から各 \(T\) の値を得た。初期状態Bではペア値がAの左右反射になり、\(S\) と左右の対応ペア2組の合計は一致する。
+Here $I_{ij}$ is the contribution before normalization by the total. We used the same eigendecomposition method as before to evolve the system through $t=4.688$, then calculated the integral at each $T$ by cumulative trapezoidal summation. For initial state B, the pair values are the left–right reflection of those for A. Both states give the same $S$ and the same sum for the two matched pairs on opposite sides.
 
-## \(T=3.688\) でどのペアが減ったか
+## Which pair contributions fell at $T=3.688$?
 
-左右それぞれ端から2サイトずつをそろえ、4量子ビットのサイト \(0,1,2,3\) を6量子ビットの \(0,1,4,5\) に対応させた。6量子ビットの中央サイト \(2,3\) のいずれかを含む9組は追加分として別に合計した。\(12\to14\) は端からの位置でそろえた対応で、ペア間の距離は異なる。
+We matched the two sites at each end, mapping sites $0,1,2,3$ in the four-qubit system to $0,1,4,5$ in the six-qubit system. We counted separately the nine additional pairs containing either of the two central sites $2,3$ of the six-qubit system. The correspondence $12\to14$ matches positions relative to the ends, so the separation between the sites changes.
 
-| 4量子ビットのペア | 6量子ビットのペア | \(I_4\) | \(I_6\) | 減少への寄与 \(I_4-I_6\) |
+| Four-qubit pair | Six-qubit pair | $I_4$ | $I_6$ | Contribution to the decrease, $I_4-I_6$ |
 |:---|:---|---:|---:|---:|
 | 01 | 01 | 0.070724 | 0.029086 | +0.041638 |
 | **02** | **04** | **0.111023** | **0.021517** | **+0.089506** |
-| 03（継ぎ目） | 05（継ぎ目） | 0.014125 | 0.014155 | −0.000030 |
+| 03 (seam) | 05 (seam) | 0.014125 | 0.014155 | −0.000030 |
 | 12 | 14 | 0.008730 | 0.000347 | +0.008383 |
 | **13** | **15** | **0.121227** | **0.026164** | **+0.095063** |
 | 23 | 45 | 0.034457 | 0.018119 | +0.016339 |
-| — | 中央を含む9組 | — | 0.043993 | −0.043993 |
-| 全ペア | 全ペア | **0.360287** | **0.153382** | **+0.206906** |
+| — | 9 pairs including a central site | — | 0.043993 | −0.043993 |
+| All pairs | All pairs | **0.360287** | **0.153382** | **+0.206906** |
 
-\(02\to04\) と \(13\to15\) の2組は、どちらのサイズでも継ぎ目を経由する2辺の経路を持つ。この2組の合計は \(0.232251\to0.047682\) と下がり、差 \(0.184569\) は全体の純減の **89.20%** に当たる。2組の減少をチャネル別に分けると \(XX\) が \(0.049824\)、\(YY\) が \(0.077706\)、\(ZZ\) が \(0.057039\) で、3チャネルとも減少に寄与した。
+In both systems, the pairs matched by $02\to04$ and $13\to15$ have a two-edge path across the seam. Their combined contribution fell ($0.232251\to0.047682$), a drop of $0.184569$ that accounts for **89.20%** of the net decrease. All three channels contributed to the drop, with $XX$ contributing $0.049824$, $YY$ contributing $0.077706$, and $ZZ$ contributing $0.057039$.
 
-6量子ビットの追加9組の内訳は、\(02\) が \(0.004417\)、\(03\) が \(0.003388\)、\(12\) が \(0.007801\)、\(13\) が \(0.005525\)、\(23\) が \(0.000268\)、\(24\) が \(0.002451\)、\(25\) が \(0.003158\)、\(34\) が \(0.000737\)、\(35\) が \(0.016250\)。これらは \(S_6\) に加わり、対応6組の減少を一部相殺した。
+The nine additional six-qubit pairs contributed $02$ at $0.004417$, $03$ at $0.003388$, $12$ at $0.007801$, $13$ at $0.005525$, $23$ at $0.000268$, $24$ at $0.002451$, $25$ at $0.003158$, $34$ at $0.000737$, and $35$ at $0.016250$, where each pair label precedes its value. These terms add to $S_6$ and partly offset the decline for the six matched pairs.
 
-ペアの一対一対応を使わず、弱リンクを含む環で最短距離が2の全ペアを集計しても、合計は \(0.232251\to0.076324\) と下がり、純減の **75.36%** を占めた。環で距離2の組数は4量子ビットで2組、6量子ビットで6組。対応する2組は継ぎ目を経由する2辺の経路を保つ一方、開放鎖側の経路は2辺から4辺に延びる。ここで求めたのはペアごとの減少の内訳であり、経路長の変化が各相関の差をどれだけ生むかは別の問いになる。
+We also grouped all pairs at shortest distance two on the ring with the weak link, without matching them individually. Their total decreased ($0.232251\to0.076324$), accounting for **75.36%** of the net decrease. There are two such pairs for four qubits and six for six qubits. The two matched pairs retain a two-edge path across the seam, while their open-chain path grows from two to four edges. This breakdown measures how much each pair contributes to the decrease. How much of each correlation difference the change in path length explains remains a separate question.
 
-## 観測時間を前後に動かしたとき
+## Varying the observation time
 
-基準 \(T=3.688\) の前後に最大 \(1.0\) ずらした。下表の比率は、継ぎ目をまたぐ2組の減少を \(S_4-S_6\) で割ったもの。
+We shifted the observation time around the baseline $T=3.688$ by up to $1.0$ in either direction. The last column divides the combined drop for the two pairs across the seam by $S_4-S_6$.
 
-| \(T\) | \(S_4\) | \(S_6\) | \(S_4-S_6\) | 2組の減少 | 純減に占める比率 |
+| $T$ | $S_4$ | $S_6$ | $S_4-S_6$ | Drop for the two pairs | Share of net decrease |
 |---:|---:|---:|---:|---:|---:|
 | 2.688 | 0.102124 | 0.054678 | 0.047446 | 0.046372 | 97.74% |
 | 3.188 | 0.207050 | 0.092238 | 0.114812 | 0.105448 | 91.84% |
@@ -42,10 +44,10 @@ I_{ij}(T)=\int_0^T\sum_{a=x,y,z}\left[C_{ij}^{aa}(t,0.5)-C_{ij}^{aa}(t,0)\right]
 | 4.188 | 0.644601 | 0.235927 | 0.408674 | 0.397213 | 97.20% |
 | 4.688 | 1.019495 | 0.345454 | 0.674041 | 0.683371 | 101.38% |
 
-\(2.688\le T\le4.688\) の刻み \(0.001\) の全2,001点で \(S_6<S_4\) となり、減少幅の上位2組も同じだった。2組の順位は \(T\in[3.983,3.984]\) と \([4.101,4.102]\) で入れ替わった。2組の合計比率は **88.68〜101.38%**。100%を超える区間では、その他のペアの合計が2組の減少を一部相殺している。環で距離2の全ペアで見た比率は **75.36〜88.71%**。継ぎ目そのものの大小関係は \(T\in[3.694,3.695]\) で反転した。
+On the interval $2.688\le T\le4.688$ with step $0.001$, all 2,001 points had $S_6<S_4$, and the same two pairs showed the largest decreases. They exchanged ranks within $T\in[3.983,3.984]$ and $[4.101,4.102]$. Their combined share ranged from **88.68% to 101.38%**. Where the share exceeded 100%, the other pairs collectively offset part of their drop. For all pairs at distance two on the ring the corresponding share was **75.36% to 88.71%**. The ordering of the seam integrals themselves reversed within $T\in[3.694,3.695]$.
 
-## 数値照合と再現
+## Numerical checks and reproduction
 
-基準 \(T=3.688\) の全ペア積分と継ぎ目積分は、前回の保存値と最大 \(2.8\times10^{-16}\) の差で一致した。積分刻みを \(0.001\) から \(0.0005\) に半減すると、全時刻での最大変化は個別ペアで \(3.0\times10^{-8}\)、\(S\) で \(4.7\times10^{-8}\) だった。独立した疎行列のテイラー時間発展でも基準のペア積分と \(S\) を照合した。
+At the baseline $T=3.688$, the all-pairs integral and seam integral agreed with the previous saved values to within $2.8\times10^{-16}$. Halving the step from $0.001$ to $0.0005$ changed individual pair integrals by at most $3.0\times10^{-8}$ and $S$ by at most $4.7\times10^{-8}$ over all times. We also checked the baseline pair integrals and $S$ by independent sparse-matrix Taylor propagation.
 
-NumPy 2.0以上の環境でこのフォルダの `python -B run.py` を実行すると、`results.json` を再生成する。前回の `endpoint-field-six-qubit-2026-11-09` フォルダを参照する。結果には、表の5時刻での全ペア・全チャネルの積分値と、\(T\) 刻み \(0.01\) での対応ペア差を保存した。
+To regenerate `results.json`, run `python -B run.py` in this directory with NumPy 2.0 or later. The script uses the previous experiment directory `endpoint-field-six-qubit-2026-11-09`. The results include the integrals for all pairs and channels at the five tabulated times and differences between matched pairs at intervals in $T$ of $0.01$.

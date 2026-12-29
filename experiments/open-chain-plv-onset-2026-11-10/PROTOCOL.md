@@ -1,7 +1,9 @@
-# 直線4サイトのPLV初回不合格の細分探索
+[日本語](PROTOCOL_ja.md)
 
-- 前回の主下限0.05で選択した積初期状態の角度を全精度で読み込み、直線4サイトの時間非依存ハミルトニアン \(\Omega=1,J=0.7\) を用いる。前回の `samples()` から496方向（鏡映を崩す240頂点と一様標本256）を再生成する。再最適化は行わない。
-- 誤差半幅を0.075〜0.100 radまで0.001刻みで全26段階調べる。前回の同じ幅 \(8\pi\) の24時間外窓、全6ペア、振幅下限0.025・0.05・0.10、全サイトの半振幅・共通有効率90%・最大平均位相差15°・最小PLV0.95の基準を使う。
-- 全候補について支配線の振幅と残りの周波数係数の絶対値和の差で、包絡の数値下界を求める。3下限を全時刻で満たすことを確認して位相平均を共用し、各窓の半振幅と包絡の最小値も測る。
-- 固有エネルギー差による解析信号を、各窓で台形重み、約0.02刻みで評価する。PLVが0.95から0.001以内の候補・窓を約0.001刻みにして再計算する。PLVの時間積分の刻み誤差の上界は、支配線を除いた周波数差と係数から別に見積もる。前回の両端の幅で判定を照合する。
-- 最初の不合格半幅で条件を破る全方向・ペア・窓を列挙し、同じ組の1段階前と比較する。0.930636の係数を除いた場合と、支配線とこの線だけを残した場合を含めて、元の有効時刻集合上でPLVを比較する。成分の加除は寄与を切り分ける診断に限る。
+# Finer search for the first PLV failure on the four-site open chain
+
+- Load the initial product-state angles selected at the primary floor of 0.05 at full precision. Use the time-independent four-site open-chain Hamiltonian with $\Omega=1,J=0.7$. Regenerate the 496 directions with the previous `samples()` function, including 240 mirror-breaking vertices and 256 uniform samples. Keep the state selection fixed.
+- Scan all 26 error half-widths from 0.075 to 0.100 rad in steps of 0.001 rad. Use the same 24 held-out windows of width $8\pi$, all six pairs, and amplitude floors 0.025, 0.05, and 0.10. Require each half-amplitude to reach the floor, common valid time of at least 90%, absolute mean phase differences of at most 15°, and PLV of at least 0.95.
+- For every candidate, subtract the sum of the magnitudes of the other frequency coefficients from the dominant amplitude to obtain a numerical lower bound on the envelope. Verify that the bound meets all three floors at all times before sharing phase averages across floors. Also measure half-amplitudes and minimum envelopes in each window.
+- Evaluate the analytic signals from the energy gaps using trapezoidal weights and a time step of about 0.02 in each window. Recompute candidate–window pairs with PLV within 0.001 of 0.95 at a step of about 0.001. Estimate an upper bound on the PLV quadrature error separately using the coefficients and frequency offsets relative to the dominant line. Check the classifications against the previous scan at both endpoints.
+- List all directions, pairs, and windows that fail at the first failing half-width. Compare them with the same combinations one step earlier. Compare PLV on the original set of valid times, including the signal without the 0.930636 component and the signal retaining only that component and the dominant line. Use these modifications only to isolate spectral contributions.

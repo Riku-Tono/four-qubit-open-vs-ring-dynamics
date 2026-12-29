@@ -1,58 +1,60 @@
-# 直線4サイトでPLVが0.95を下回る最初の誤差幅
+[日本語](REPORT_ja.md)
 
-2026年11月10日。直線の \(N=4,\Omega=1,J=0.7\) の時間非依存ハミルトニアンと、前回選んだ積初期状態の全精度の局所角を使用した。前回と同じ496方向（鏡映を崩す240頂点と一様標本256）の各方向に、誤差半幅0.075〜0.100 radを0.001 rad刻みで掛けた。再最適化は行っていない。
+# First tested error half-width at which PLV falls below 0.95 on the four-site open chain
 
-**0.090 radまでは全条件が合格した。0.091 radで、4方向について端同士のペア03が1窓ずつ不合格になった。** 他の492方向はその幅で全窓に合格した。振幅下限0.025、0.05、0.10で結果は一致した。
+10 November 2026. We used the time-independent open-chain Hamiltonian with $N=4,\Omega=1,J=0.7$ and the full-precision local angles of the previously selected initial product state. We scaled each of the same 496 directions (240 mirror-breaking vertices and 256 uniform samples) by error half-widths from 0.075 to 0.100 rad in steps of 0.001 rad without reoptimization.
 
-## 最初の4方向、ペア、時間窓
+**Every case passed through 0.090 rad. At 0.091 rad the endpoint pair 03 failed in one window for each of four directions.** The other 492 directions passed all windows at that half-width. Results agreed across amplitude floors 0.025, 0.05, and 0.10.
 
-前回の \([64\pi,256\pi]\) の幅 \(8\pi\) の24窓をそのまま使用した。各幅・方向・窓で全6ペアの円平均位相差とPLV、4サイトの半振幅、最小包絡を計算した。全サイトで包絡が下限以上の時間が90%以上、各サイトの半振幅が下限以上、全ペアの平均位相差が \(\pm15^\circ\) 以内、PLVが0.95以上を合格とした。
+## First four failing directions, pair, and windows
 
-| 誤差方向 | ペア | 時間窓 | PLV、0.090 rad | PLV、0.091 rad | 0.091 radの合格窓数 |
+We reused the 24 windows of width $8\pi$ covering $[64\pi,256\pi]$. For each half-width, direction, and window we computed circular mean phase differences and phase-locking values (PLV) for all six pairs, half-amplitudes at all four sites, and the minimum envelope. Passing required all envelopes to reach the floor simultaneously for at least 90% of the window, each half-amplitude to reach the floor, and all pairs to have mean phase differences within $\pm15^\circ$ and PLV of at least 0.95.
+
+| Error directions | Pair | Time window | PLV at 0.090 rad | PLV at 0.091 rad | Windows passed at 0.091 rad |
 |:--|:--:|:--|--:|--:|--:|
-| `c090`、`c165` | 03 | `holdout_06`、\([104\pi,112\pi]\) | 0.9504118587 | **0.9493238650** | 各23/24 |
-| `c015`、`c240` | 03 | `holdout_12`、\([152\pi,160\pi]\) | 0.9506327957 | **0.9495509865** | 各23/24 |
+| `c090`, `c165` | 03 | `holdout_06`, $[104\pi,112\pi]$ | 0.9504118587 | **0.9493238650** | 23/24 each |
+| `c015`, `c240` | 03 | `holdout_12`, $[152\pi,160\pi]$ | 0.9506327957 | **0.9495509865** | 23/24 each |
 
-各行の2方向は鏡映で対応し、ペア03のPLVは同じで平均位相差の符号が反転する。表は時間刻み約0.00025での値。
+The two directions in each row are mirror images. They yield identical PLV and opposite signs of the mean phase difference for pair 03. The table uses a time step of approximately 0.00025.
 
-| 方向 | サイト0・1の \((\delta\theta,\delta\phi)\) | サイト2・3の \((\delta\theta,\delta\phi)\) |
+| Direction | $(\delta\theta,\delta\phi)$ at sites 0 and 1 | $(\delta\theta,\delta\phi)$ at sites 2 and 3 |
 |:--|:--|:--|
-| `c090` | \((-r,+r)\) | \((+r,-r)\) |
-| `c165` | \((+r,-r)\) | \((-r,+r)\) |
-| `c015` | \((-r,-r)\) | \((+r,+r)\) |
-| `c240` | \((+r,+r)\) | \((-r,-r)\) |
+| `c090` | $(-r,+r)$ | $(+r,-r)$ |
+| `c165` | $(+r,-r)$ | $(-r,+r)$ |
+| `c015` | $(-r,-r)$ | $(+r,+r)$ |
+| `c240` | $(+r,+r)$ | $(-r,-r)$ |
 
-\(r\) は誤差半幅。0.091 radの不合格窓では、ペア03の平均位相差は絶対値0.836°または0.633°、共通有効率は100%だった。0.091 radの全候補・全窓の最小包絡は0.16741、最小半振幅は0.22652。3下限とも、初回不合格の指標はPLVだけだった。
+Here $r$ is the error half-width. In the failing windows at 0.091 rad, the absolute mean phase difference for pair 03 was 0.836° or 0.633° and common coverage was 100%. Across all candidates and windows at 0.091 rad, the minimum envelope was 0.16741 and the minimum half-amplitude was 0.22652. PLV alone failed at the first failing step for all three floors.
 
-![0.001 radごとの最小PLVと不合格数、初回不合格のペア03でのPLVの推移。](plv-onset.png)
+![Minimum PLV and failure counts at each 0.001 rad step, and PLV for endpoint pair 03 near the first failures.](plv-onset.png)
 
-## 0.930636は最大の寄与で、残る端サイトの2成分も閾値越えに効く
+## The 0.930636 line contributes most, and two smaller endpoint components help cross the threshold
 
-同じ固有エネルギー差から得た解析信号の係数を用い、0.091 radで不合格になったペア・窓を再評価した。成分の加除は診断用。PLVは元の波形と同じ有効時刻で計算した。
+We reevaluated the failing pairs and windows at 0.091 rad with analytic signal coefficients from the same energy gaps. We changed the components only to diagnose their contributions and computed PLV at the original waveform's valid times.
 
-| 成分の操作 | `c090`・`c165` のペア03 | `c015`・`c240` のペア03 |
+| Spectral modification | Pair 03 for `c090` and `c165` | Pair 03 for `c015` and `c240` |
 |:--|--:|--:|
-| 全成分 | 0.949324 | 0.949551 |
-| 支配線の位相を揃える | 0.949324 | 0.949551 |
-| 0.930636を除く | **0.997769** | **0.997730** |
-| 支配線と0.930636だけ残す | 0.954651 | 0.955004 |
-| 1.332896だけ除く | 0.953545 | 0.953646 |
-| 1.604652だけ除く | 0.950413 | 0.950902 |
-| 支配線の振幅だけ基準値に戻す | 0.950433 | 0.950636 |
+| All components | 0.949324 | 0.949551 |
+| Align dominant phases | 0.949324 | 0.949551 |
+| Remove 0.930636 | **0.997769** | **0.997730** |
+| Keep only the dominant line and 0.930636 | 0.954651 | 0.955004 |
+| Remove only 1.332896 | 0.953545 | 0.953646 |
+| Remove only 1.604652 | 0.950413 | 0.950902 |
+| Restore only the dominant amplitudes to reference values | 0.950433 | 0.950636 |
 
-0.930636の除去は、どの非支配成分を単独で除いた場合よりも大きくPLVを回復させた。`c090` では、0.930636の端の振幅が基準の各0.007996から **0.05657、0.04829** に増え、この成分の端同士の位相差の絶対値は約162°になった。`c015` でも振幅は **0.05841、0.04562**、位相差の絶対値は約168°だった。
+Removing 0.930636 improved PLV more than removing any other single secondary component. For `c090`, endpoint amplitudes at 0.930636 increased from 0.007996 each to **0.05657 and 0.04829**. The absolute phase difference of that component between endpoints was about 162°. For `c015`, the amplitudes reached **0.05841 and 0.04562** and the absolute phase difference was about 168°.
 
-支配線と0.930636だけの波形は0.95以上を保つ。端に現れる小さい2成分の1.332896と1.604652が重なることで、この幅では閾値を下回った。支配線の振幅を基準値に戻しても境界のPLVがわずかに回復する。成分を残したときの位相の揺れが原因で、包絡の下限割れは全条件でなかった。0.091 radの4方向を全24窓で再評価した場合も、0.930636の除去で各23/24から24/24窓に回復した。支配線と0.930636だけの比較も全窓に合格した。 [成分操作の24窓別結果](mechanism_windows.csv)
+Waveforms with just the dominant line and 0.930636 retained PLV of at least 0.95. Adding the two smaller endpoint components at 1.332896 and 1.604652 pushed PLV below threshold at this half-width. Restoring the dominant amplitudes to reference values also slightly improved PLV near the boundary. Phase fluctuations in the combined signal caused the failures. Envelopes stayed above the floor in all cases. When we reevaluated all 24 windows for the four directions at 0.091 rad, removing 0.930636 raised each pass count from 23/24 to 24/24. Retaining just the dominant line and 0.930636 also gave a pass in every window. See [spectral modifications across 24 windows](mechanism_windows.csv).
 
-![初回不合格窓で、周波数成分を加除したときのPLV。](onset-ablations.png)
+![PLV in the first failing windows with spectral components added or removed.](onset-ablations.png)
 
-## 数値検算と再現
+## Numerical checks and reproduction
 
-全12,896状態について、支配線の振幅からその他の周波数係数の絶対値和を引いた包絡の数値下界は、全サイトで0.15829以上だった。このため振幅下限を変えても位相を計算する時刻集合は一致した。各窓の半振幅と平均位相差も全条件で基準内にあった。
+For all 12,896 states, subtracting the sum of the magnitudes of all other frequency coefficients from the dominant amplitude gave a numerical envelope lower bound of at least 0.15829 at every site. Thus the valid times for phase calculations were identical across amplitude floors. Half-amplitudes and mean phase differences met their criteria in every case and window.
 
-主時間格子は約0.02。支配線の回転を除いた解析信号から、ペアの位相因子の二階微分を抑え、台形積分の複素平均の誤差を最大 \(6.91\times10^{-5}\) と見積もった。包絡下界と誤差評価は浮動小数点で求めたスペクトル係数に基づく。PLVが0.95から0.001以内の130条件・窓を約0.001刻みで再計算した。合否変更は0件。刻み約0.001で再計算したPLVの最小判定余裕は \(1.90\times10^{-5}\) で、この刻みの複素平均の誤差見積もり \(1.73\times10^{-7}\) を上回った。前回の0.075と0.100 radで各方向の合格窓数992件と照合し、すべて一致した。
+The main grid used a time step of approximately 0.02. After removing the dominant rotation from the analytic signals we bounded the second derivative of the pairwise phase factor and estimated a maximum trapezoidal integration error of $6.91\times10^{-5}$ in the complex mean. Both the envelope lower bound and error estimate use floating-point spectral coefficients. We recomputed 130 case–window combinations with PLV within 0.001 of 0.95 at a step of about 0.001. No classifications changed. The smallest refined PLV margin, $1.90\times10^{-5}$, exceeded the estimated complex-mean error of $1.73\times10^{-7}$ for that step. We checked all 992 per-direction pass counts at 0.075 and 0.100 rad against the previous results. All agreed.
 
-この境界は同じ496方向と0.001 radの幅格子についての結果。角度空間全体での保証はこの検証の範囲外。
+This boundary applies to the same 496 directions on the 0.001 rad half-width grid. The test gives no guarantee over the full angle space.
 
 ```text
 python -B scan.py
@@ -60,6 +62,6 @@ python -B diagnostics.py
 python -B plot.py
 ```
 
-- [幅別の合格数・PLV](width_summary.csv) と [方向別の角度と指標](direction_summary.csv) に全26段階の結果を保存した。
-- [最初の不合格とその直前](first_witnesses.csv)、[全不合格ペアと窓](violations.csv)、[成分操作](mechanism.csv) は境界の詳細。全条件・全窓・全6ペアの複素円平均とサイト別振幅は `python -B scan.py` が生成する `all_windows.npz` に収録する。`locking` の軸は幅、方向、窓、ペアの順で、PLVはその絶対値、符号付き平均位相差は偏角。3下限共通の値。
-- [検証条件](PROTOCOL.md) と [計算の検算](scan.json) に判定方法と数値照合を収録した。
+- [Pass counts and PLV by half-width](width_summary.csv) and [angles and metrics by direction](direction_summary.csv) cover all 26 steps.
+- [First failures and the preceding step](first_witnesses.csv), [all failing pairs and windows](violations.csv), and [spectral modifications](mechanism.csv) detail the boundary. `python -B scan.py` generates `all_windows.npz` containing complex circular means for every case, window, and pair, plus amplitudes by site. The axes of `locking` are half-width, direction, window, and pair in that order. Its magnitude is PLV and its argument is the signed mean phase difference. The same values apply to all three floors.
+- The [protocol](PROTOCOL.md) and [numerical checks](scan.json) give the classification method and cross-checks.

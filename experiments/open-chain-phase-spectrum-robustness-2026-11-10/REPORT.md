@@ -1,44 +1,46 @@
-# 直線4サイトの長時間同位相振動を支える周波数と角度誤差への頑健性
+[日本語](REPORT_ja.md)
 
-2026年11月10日。直線4サイトの時間非依存ハミルトニアン \(H=\frac12\sum_i X_i+0.35\sum_{i=0}^{2}Z_i Z_{i+1}\) を用いた。基準は前回の主下限0.05で選ばれた鏡映対称な純粋積状態。保存済みの全精度の局所角を使用した。端は \((\theta,\phi)=(1.028786494,-0.012330901)\)、内側は \((0.848414368,-0.010692994)\) rad。
+# Frequencies behind long-lived phase alignment on the four-site open chain and robustness to angle errors
 
-**共通角周波数 \(0.5023924962\) の支配で、長時間の同位相と包絡の下限を説明できる。** 非支配成分は小さいが、実波形の位相の揺れとその最大値を決める。最も大きく効くのは内側だけに現れる \(1.761139176\) の成分。鏡映を保つ角度誤差と、1サイトだけをずらす誤差を含む657条件では、再最適化せずに前回の24窓すべてで3つの振幅下限に合格した。
+10 November 2026. We used the time-independent open-chain Hamiltonian $H=\frac12\sum_i X_i+0.35\sum_{i=0}^{2}Z_i Z_{i+1}$. Our reference was the mirror-symmetric pure product state selected at the previous primary floor of 0.05. We used its saved local angles at full precision. Rounded values are $(\theta,\phi)=(1.028786494,-0.012330901)$ at the endpoints and $(0.848414368,-0.010692994)$ rad in the interior.
 
-## 固有エネルギー差による展開
+**A shared dominant angular frequency of $0.5023924962$ explains both the long-lived phase alignment and the lower bound on the envelope.** Weaker components determine the fluctuations and peak excursions of the actual phase difference. The largest contribution comes from the $1.761139176$ component, which occurs only in the interior. All 657 cases, including mirror-preserving errors and single-site offsets, passed all 24 previous windows at all three amplitude floors without reoptimization.
 
-\(n_i=(I-Z_i)/2\)、\(H|a\rangle=E_a|a\rangle\)、\(s_a=\langle a|\psi_0\rangle\) とする。占有率を次の形で再構成した。
+## Expansion in energy gaps
 
-\[
+Let $n_i=(I-Z_i)/2$, $H|a\rangle=E_a|a\rangle$, and $s_a=\langle a|\psi_0\rangle$. We reconstructed the occupations as
+
+$$
 R_i(t)=\tfrac12+\operatorname{Re}\sum_{\omega>0}c_i(\omega)e^{i\omega t},\qquad
 c_i(\omega)=2\!\sum_{E_a-E_b=\omega}s_a^*s_b\langle a|n_i|b\rangle.
-\]
+$$
 
-グローバルな \(\prod_iX_i\) は \(H\) と可換で、\(Z_i\) の符号を反転する。\(Z_i\) の対角要素はゼロで、非定数項は反対のパリティ間の遷移から生じる。\(20H\) の偶奇パリティブロックは整数行列。既存の整数多項式と有理区間による検算を用いて、64遷移を20個の異なる正のエネルギー差へ分類した。同じ差を持つ複素係数は先に加算した。差の分類は有限時間FFTの分解能に依存せず、係数は固有ベクトルと保存済みの初期角から浮動小数点で求めた。全周波数と全サイトの複素係数は [spectrum.csv](spectrum.csv)、個別遷移は [transitions.csv](transitions.csv) にある。
+The global operator $\prod_iX_i$ commutes with $H$ and flips the sign of $Z_i$. Diagonal elements of $Z_i$ vanish in the parity basis, and transitions between opposite parities generate the nonconstant terms. Both parity blocks of $20H$ are integer matrices. Using the existing check with integer polynomials and rational intervals, we grouped 64 transitions into 20 distinct positive gaps and summed complex coefficients sharing a gap before analysis. This grouping is independent of finite-time FFT resolution. We calculated coefficients in floating point from eigenvectors and the saved initial angles. [spectrum.csv](spectrum.csv) lists complex coefficients for all sites and frequencies, and [transitions.csv](transitions.csv) lists individual transitions.
 
-![全スペクトル、非支配成分の拡大、端・内側の規格化係数の差、成分を加除したときの位相揺れ。](spectrum.png)
+![Full spectrum, weaker components in detail, normalized coefficient differences between endpoints and interior sites, and phase fluctuations after adding or removing components.](spectrum.png)
 
-## 支配線と非支配成分が抑えられる仕組み
+## Why one spectral line dominates
 
-鏡映対称性から \(R_0=R_3\)、\(R_1=R_2\)。\(\omega_*=0.5023924962\) の周期は12.5065。
+Mirror symmetry gives $R_0=R_3$ and $R_1=R_2$. The period at $\omega_*=0.5023924962$ is 12.5065.
 
-| サイト | 支配線の振幅 \(\lvert c_i(\omega_*)\rvert\) | 支配線の位相 | 振動パワーの支配線比率 | 非支配振幅の総和 \(\rho_i\) | \(\rho_i/\lvert c_i(\omega_*)\rvert\) |
+| Sites | Dominant amplitude $\lvert c_i(\omega_*)\rvert$ | Dominant phase | Dominant share of oscillatory power | Sum of other amplitudes $\rho_i$ | $\rho_i/\lvert c_i(\omega_*)\rvert$ |
 |:--|--:|--:|--:|--:|--:|
-| 端 0, 3 | 0.255064705 | −179.223120° | 99.8786% | 0.0132761 | 5.205% |
-| 内側 1, 2 | 0.336236987 | −179.221349° | 99.8261% | 0.0298587 | 8.880% |
+| Endpoints 0, 3 | 0.255064705 | −179.223120° | 99.8786% | 0.0132761 | 5.205% |
+| Interior 1, 2 | 0.336236987 | −179.221349° | 99.8261% | 0.0298587 | 8.880% |
 
-振動パワーは周波数係数の二乗和に比例する。内側の支配線は端の1.318倍の振幅を持ち、位相差（端−内側）は \(-0.00177086^\circ\)。
+Oscillatory power is proportional to the sum of squared coefficient magnitudes. The dominant amplitude in the interior is 1.318 times that at the endpoints. The phase difference (endpoint minus interior) is $-0.00177086^\circ$.
 
-端の演算子 \(Z_0\) は Majorana 演算子1個で表せる。\(A_j=(\prod_{k<j}X_k)Z_j\)、\(B_j=(\prod_{k<j}X_k)Y_j\) とすると、\(H=(i/2)A^{\mathsf T}KB\)、\(K=I-0.7L\)（\(L\) は下シフト）。\(K\) の4つの特異値が基本角周波数 \((0.50239,0.93064,1.33290,1.60465)\) を与える。端の初期 Majorana 期待値を固有モードへ射影すると、二乗ノルムの **99.8299%** が最低周波数の対に入る。端には構造上4つの基本周波数だけが現れ、そのうち3つへの射影が小さい。
+A single Majorana operator represents the endpoint operator $Z_0$. Defining $A_j=(\prod_{k<j}X_k)Z_j$ and $B_j=(\prod_{k<j}X_k)Y_j$ gives $H=(i/2)A^{\mathsf T}KB$ and $K=I-0.7L$, where $L$ is the lower shift matrix. The four singular values of $K$ give the fundamental angular frequencies $(0.50239,0.93064,1.33290,1.60465)$. Projecting the initial Majorana expectations for the endpoint onto the normal modes places **99.8299%** of the squared norm in the lowest-frequency pair. Only the four fundamental frequencies can appear at the endpoint, and three have small projections.
 
-内側の \(Z_1=iA_0B_0A_1\) は三次式なので、基本4本のほかに3つの異なる基本周波数の符号付き和が16通り現れ得る。このうち4本は鏡映偶の基準状態から寄与する遷移がなく、内側で観測されるのは計16本。残る非支配成分も小さい。同じ周波数に属する遷移が互いに打ち消す例もあり、内側の \(1.33290\) では遷移振幅の絶対値和0.0014361に対して、合計後の振幅は0.0005367だった。Majorana の線形・三次展開から独立に求めた係数は、固有エネルギー差による係数と \(2.8\times10^{-16}\) 以内で一致した。 [Majorana分解と選択則の検算](majorana.json)
+The interior operator $Z_1=iA_0B_0A_1$ is cubic. In addition to the four fundamentals, it allows 16 signed sums of three distinct fundamental frequencies. Four have no contributing transitions from the reflection-even reference state, leaving 16 observed lines in total. The other lines are weak. Some transitions at the same frequency partially cancel. At $1.33290$ in the interior the sum of transition magnitudes was 0.0014361, but the combined amplitude was 0.0005367. Coefficients computed independently from the linear and cubic Majorana expansions agreed with the energy-gap coefficients to within $2.8\times10^{-16}$. See the [Majorana decomposition and selection-rule checks](majorana.json).
 
-## 同位相を支える成分と、位相の揺れを作る成分
+## Phase alignment and fluctuations
 
-解析信号を \(u_i(t)=c_i(\omega_*)e^{i\omega_*t}+r_i(t)\)、\(\rho_i=\sum_{\omega\ne\omega_*}|c_i(\omega)|\) とする。三角不等式だけで \(|u_i(t)|\ge |c_i(\omega_*)|-\rho_i\)。数値係数から求めた下限は端 **0.241788**、内側 **0.306378**。主周期以上の窓では占有率の半振幅にも同じ下限が成り立つ。残差による位相のずれを端と内側で別々に最大化して足すと、端と内側の瞬時位相差は **8.081°以下**、PLVは **0.990以上**と評価できる。この見積もりは異なる周波数間の打ち消しを使わず、振幅・位相・PLVの合格条件を満たす。端と内側に共通する規格化残差を差し引くと、位相差の上界は6.117°に縮む。上・下界は丸め余裕を加えた浮動小数点係数による評価。
+Write the analytic signal as $u_i(t)=c_i(\omega_*)e^{i\omega_*t}+r_i(t)$ and define $\rho_i=\sum_{\omega\ne\omega_*}|c_i(\omega)|$. The triangle inequality gives $|u_i(t)|\ge |c_i(\omega_*)|-\rho_i$. The numerical lower bounds are **0.241788** at the endpoints and **0.306378** in the interior. They also apply to occupation half-amplitudes in windows spanning at least one dominant period. Maximizing the phase deviations due to the two residuals separately and adding them bounds the instantaneous endpoint–interior phase difference by **8.081°** in magnitude and the phase-locking value (PLV) from below by **0.990**. This estimate meets the amplitude, phase, and PLV criteria without using cancellation between frequencies. Subtracting the normalized residual shared by the endpoint and interior tightens the phase bound to 6.117°. These bounds use floating-point coefficients with a rounding allowance.
 
-実際の小さな位相差は、両サイトの残差を支配線で規格化して比較すると分解できる。\(d_\omega=c_0(\omega)/c_0(\omega_*)-c_1(\omega)/c_1(\omega_*)\) とすれば、端−内側の位相差の時間変動は一次近似で \(\operatorname{Im}\sum_{\omega\ne\omega_*} d_\omega e^{i(\omega-\omega_*)t}\)。24窓での一次近似誤差はRMS 0.0527°だった。
+We can resolve the small phase difference by normalizing both residuals by their dominant lines. Let $d_\omega=c_0(\omega)/c_0(\omega_*)-c_1(\omega)/c_1(\omega_*)$. To first order, the varying part of the endpoint–interior phase difference is $\operatorname{Im}\sum_{\omega\ne\omega_*} d_\omega e^{i(\omega-\omega_*)t}$. The root-mean-square (RMS) approximation error over 24 windows was 0.0527°.
 
-| 角周波数 | 端の振幅 | 内側の振幅 | \(\lvert d_\omega\rvert\) | 一次近似の長時間位相揺れ分散への寄与 |
+| Angular frequency | Endpoint amplitude | Interior amplitude | $\lvert d_\omega\rvert$ | Contribution to long-time phase variance at first order |
 |--:|--:|--:|--:|--:|
 | 1.761139 | 0 | 0.011390 | 0.033874 | 59.41% |
 | 1.604652 | 0.003406 | 0.002373 | 0.020410 | 21.57% |
@@ -46,42 +48,42 @@ c_i(\omega)=2\!\sum_{E_a-E_b=\omega}s_a^*s_b\langle a|n_i|b\rangle.
 | 2.435155 | 0 | 0.003379 | 0.010049 | 5.23% |
 | 1.332896 | 0.001874 | 0.000537 | 0.008037 | 3.34% |
 
-最大の寄与は内側に固有の三重周波数 \(1.761139=\omega_2+\omega_3-\omega_1\)（基本周波数を昇順に1〜4とした）。この線を除くと位相揺れのRMSは1.782°から1.126°に下がる。一方で \(0.930636\) を除くとRMSは1.712°に下がるが、瞬時の最大位相差は3.985°から4.456°に増える。複数の小成分の干渉は、位相揺れの細部と最大値を左右する。
+The largest contribution comes from the interior-only combination $1.761139=\omega_2+\omega_3-\omega_1$, numbering the four fundamentals from 1 to 4 in ascending order. Removing this line reduces RMS fluctuations from 1.782° to 1.126°. Removing $0.930636$ reduces the RMS to 1.712° but raises the peak instantaneous difference from 3.985° to 4.456°. Interference among the smaller components affects both the detailed fluctuations and their maximum.
 
-| 成分を加除した解析信号 | 端−内側の位相揺れRMS | 最大瞬時位相差 | 最小包絡 | 24窓の最小PLV |
+| Analytic signal | RMS endpoint–interior phase fluctuation | Max. instantaneous phase difference | Min. envelope | Min. PLV over 24 windows |
 |:--|--:|--:|--:|--:|
-| 全成分 | 1.782° | 3.985° | 0.241902 | 0.999365 |
-| 支配線のみ | 0° | 0.00177° | 0.255065 | 1 |
-| 全成分から1.761139を除去 | 1.126° | 2.882° | 0.241902 | 0.999762 |
-| 全成分から0.930636を除去 | 1.712° | 4.456° | 0.249785 | 0.999379 |
+| All components | 1.782° | 3.985° | 0.241902 | 0.999365 |
+| Dominant line only | 0° | 0.00177° | 0.255065 | 1 |
+| All except 1.761139 | 1.126° | 2.882° | 0.241902 | 0.999762 |
+| All except 0.930636 | 1.712° | 4.456° | 0.249785 | 0.999379 |
 
-各成分の加除は波形を用いた診断。角度誤差に対する以下の検証では、物理的な積初期状態を同じハミルトニアンで発展させた。 [全加除比較](mode_ablation.csv)
+We modified components only to diagnose the waveforms. For the following angle-error tests we evolved physical initial product states under the same Hamiltonian. See [all spectral comparisons](mode_ablation.csv).
 
-## 角度誤差の検証
+## Angle errors
 
-[計算前に固定した検証条件](PROTOCOL.md) に従った。鏡映を保つ誤差では端・内側の \(\theta,\phi\) の4軸をそれぞれ \(\{-0.05,-0.01,0,0.01,0.05\}\) rad から選んだ。これに、1サイトだけの \(\theta\) または \(\phi\) を \(\pm0.01,\pm0.05\) rad ずらす32条件を追加した。角度はすべて前回の基準からの偏差。\([64\pi,256\pi]\) を幅 \(8\pi\) に分けた前回と同じ24窓で、初期状態を固定したまま評価した。
+We followed the [protocol fixed before computation](PROTOCOL.md). To preserve mirror symmetry we independently varied the four endpoint and interior $\theta,\phi$ offsets over $\{-0.05,-0.01,0,0.01,0.05\}$ rad. We added 32 cases shifting only $\theta$ or $\phi$ at one site by $\pm0.01$ or $\pm0.05$ rad. All offsets refer to the previous reference angles. For each case we kept the initial state fixed and reused the 24 windows of width $8\pi$ covering $[64\pi,256\pi]$.
 
-振幅下限 **0.025、0.05、0.10** を維持した。各窓の全サイトで半振幅が下限以上、4サイト共通の包絡有効率90%以上、全6ペアの円平均位相差が \(\pm15^\circ\) 以内、PLV 0.95以上が合格。**657条件すべてで、各下限とも24/24窓が合格**。下限0.10でもすべての条件で包絡有効率は100%だった。表の位相差、PLV、包絡はそれぞれの指標についての最悪値で、別々の条件・窓から取ることがある。
+The amplitude floors remained **0.025, 0.05, and 0.10**. Each window required all half-amplitudes to reach the floor, simultaneous envelope coverage of at least 90%, circular mean phase differences within $\pm15^\circ$ for all six pairs, and PLV of at least 0.95. **All 657 cases passed 24/24 windows at each floor.** Coverage was 100% in every case even at 0.10. The worst phase difference, PLV, and envelope values in each row can come from different cases or windows.
 
-| 誤差条件 | 最大誤差 rad | 条件数 | 最大平均位相差の絶対値 | 最小PLV | 最小包絡 | 最悪の合格窓数（各下限） |
+| Error pattern | Max. error (rad) | Cases | Max. absolute mean phase difference | Min. PLV | Min. envelope | Fewest passes at each floor |
 |:--|--:|--:|--:|--:|--:|:--:|
-| 基準 | 0 | 1 | 0.201° | 0.999365 | 0.241902 | 24/24 |
-| 鏡映を保ち1角だけ | 0.01 | 8 | 0.270° | 0.999263 | 0.240149 | 24/24 |
-| 鏡映を保ち1角だけ | 0.05 | 8 | 0.542° | 0.998007 | 0.231340 | 24/24 |
-| 鏡映を保ち複数角 | 0.01 | 72 | 0.331° | 0.999013 | 0.237933 | 24/24 |
-| 鏡映を保ち複数角 | 0.05 | 536 | 0.919° | 0.993658 | 0.215882 | 24/24 |
-| 1サイトの1角だけ | 0.01 | 16 | 0.301° | 0.999219 | 0.239527 | 24/24 |
-| 1サイトの1角だけ | 0.05 | 16 | 0.712° | 0.998120 | 0.229645 | 24/24 |
+| Reference | 0 | 1 | 0.201° | 0.999365 | 0.241902 | 24/24 |
+| One angle, mirror preserved | 0.01 | 8 | 0.270° | 0.999263 | 0.240149 | 24/24 |
+| One angle, mirror preserved | 0.05 | 8 | 0.542° | 0.998007 | 0.231340 | 24/24 |
+| Multiple angles, mirror preserved | 0.01 | 72 | 0.331° | 0.999013 | 0.237933 | 24/24 |
+| Multiple angles, mirror preserved | 0.05 | 536 | 0.919° | 0.993658 | 0.215882 | 24/24 |
+| One angle at one site | 0.01 | 16 | 0.301° | 0.999219 | 0.239527 | 24/24 |
+| One angle at one site | 0.05 | 16 | 0.712° | 0.998120 | 0.229645 | 24/24 |
 
-![鏡映を保つ角度誤差と、1サイトだけをずらす誤差での最大平均位相差、最小PLV、最小包絡。](angle-robustness.png)
+![Largest absolute mean phase difference, minimum PLV, and minimum envelope for mirror-preserving and single-site errors.](angle-robustness.png)
 
-- 最大の平均位相差と最小包絡は、\((\delta\theta_{\rm 端},\delta\phi_{\rm 端},\delta\theta_{\rm 内},\delta\phi_{\rm 内})=(-0.05,-0.05,+0.05,+0.05)\) で観測した。基準に対し、最大平均位相差は **+0.718°**、最小包絡は **−0.026020**。同じ条件で、最大瞬時位相差は3.985°から12.737°に増えた。最小PLV 0.993658は別の組合せ \((+0.05,-0.05,-0.05,+0.05)\) で、基準との差は **−0.005707**。
-- 1サイトだけなら、端のサイト0の \(\theta\) を \(-0.05\) rad ずらした条件で最大平均位相差0.712°と最小PLV 0.998120を観測した。最小包絡0.229645は内側のサイト1の \(\theta\) を \(-0.05\) rad ずらしたときだった。
-- 検証した全条件で、共通支配線から求めた包絡の数値下界は0.21579以上。角度誤差に対する合否は、指定した有限格子と1サイト誤差での結果。任意の連続値や、鏡映を崩す複数サイトの同時誤差は別の検証範囲になる。
+- The largest absolute mean phase difference and smallest envelope occurred at $(\delta\theta_{\rm end},\delta\phi_{\rm end},\delta\theta_{\rm inner},\delta\phi_{\rm inner})=(-0.05,-0.05,+0.05,+0.05)$. The changes from the reference were **+0.718°** and **−0.026020**, respectively. The maximum instantaneous phase difference rose from 3.985° to 12.737° in the same case. The lowest PLV of 0.993658 occurred at $(+0.05,-0.05,-0.05,+0.05)$, a change of **−0.005707**.
+- Among single-site errors, shifting $\theta$ at endpoint 0 by $-0.05$ rad yielded both the largest absolute mean phase difference (0.712°) and the lowest PLV (0.998120). The smallest envelope (0.229645) occurred when $\theta$ at interior site 1 shifted by $-0.05$ rad.
+- The numerical envelope lower bound from the shared dominant line was at least 0.21579 in every case. These results cover the specified finite grid and single-site errors. Arbitrary continuous errors and simultaneous mirror-breaking errors at multiple sites require separate tests.
 
-## 再現と保存データ
+## Reproduction and data
 
-このフォルダで NumPy 2 と Matplotlib を用いる。
+Run these commands in this directory with NumPy 2 and Matplotlib installed.
 
 ```text
 python -B spectrum.py
@@ -90,6 +92,6 @@ python -B robustness.py
 python -B plot.py
 ```
 
-[robustness_summary.csv](robustness_summary.csv) は条件別に24窓の最悪値と基準との差を収録。[robustness_windows.csv.gz](robustness_windows.csv.gz) は展開すると、657条件 × 24窓 × 3下限の47,304行で、全6ペアの位相差・PLV・Pearson相関とサイト別半振幅・最小包絡を収録する。[robustness.json](robustness.json) と [spectral.json](spectral.json) は集計と検算の詳細。
+[robustness_summary.csv](robustness_summary.csv) records each case's worst values across 24 windows and differences from the reference. [robustness_windows.csv.gz](robustness_windows.csv.gz) expands to 47,304 rows (657 cases × 24 windows × 3 floors) with phase differences, PLV, and Pearson correlations for six pairs, plus half-amplitudes and minimum envelopes by site. [robustness.json](robustness.json) and [spectral.json](spectral.json) contain summaries and numerical checks.
 
-固有エネルギー差の展開で再構成した占有率は、状態ベクトルの確率から求めた値と最大 \(2.55\times10^{-13}\) 以内で一致した。基準状態の24窓は前回と照合し、最小PLVの差は最大 \(4.5\times10^{-15}\) 以下。基準と指標別の最悪条件を合わせた22条件で、刻みを約0.002から0.001に半減しても合否は一致した。最大平均位相差の変化は \(1.7\times10^{-7}\) 度以下、最小包絡の変化は \(1.3\times10^{-8}\) 以下だった。
+Occupations reconstructed from energy gaps agreed with state-vector probabilities to within $2.55\times10^{-13}$. Across 24 reference windows, minimum PLV differed by at most $4.5\times10^{-15}$ from the previous study. For 22 cases covering the reference and the worst case for each metric, halving the time step from about 0.002 to 0.001 left every classification unchanged. Changes in the maximum absolute mean phase difference were at most $1.7\times10^{-7}$ degrees and changes in minimum envelope were at most $1.3\times10^{-8}$.

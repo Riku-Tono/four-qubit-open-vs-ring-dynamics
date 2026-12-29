@@ -1,25 +1,27 @@
-# 8量子ビットでの経路長と連結相関の先頭次数
+[日本語](REPORT_ja.md)
 
-2026年11月9日。前回と同じ横磁場 Ising 系で、$\Omega=1$、$J=0.7$、$\epsilon=0$、初期状態 $\lvert10000000\rangle$ とした。開放鎖 $\lambda=0$ と、端点間 $0\!-\!7$ に弱い結合を加えた枝 $\lambda=0.5$ を比較した。対象は同軸の連結相関 $C_{ij}^{aa}(t)=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle$。
+# Path length and leading orders of connected correlations for eight qubits
 
-## 06・17 の先頭項
+November 9, 2026. We used the same transverse-field Ising model with $\Omega=1$, $J=0.7$, $\epsilon=0$, and initial state $\lvert10000000\rangle$. We compared the open chain $\lambda=0$ with a system in which a weak bond connects endpoints $0\!-\!7$ at $\lambda=0.5$. We studied the same-axis connected correlations $C_{ij}^{aa}(t)=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle$.
 
-対応は $02\to04\to06$ と $13\to15\to17$。8量子ビットの開放鎖では両ペアの距離が6辺になる。弱結合枝ではそれぞれ $0\to7\to6$、$1\to0\to7$ の2辺で結ばれる。各セルは $C(t)=a t^p+O(t^{p+2})$ の最初の非ゼロ項。
+## Leading terms for pairs 06 and 17
 
-| ペア | 枝 | $XX$ | $YY$ | $ZZ$ |
+The pair correspondences are $02\to04\to06$ and $13\to15\to17$. In the eight-qubit open chain, both pairs are six edges apart. With the weak link, the two-edge paths are $0\to7\to6$ and $1\to0\to7$, respectively. Each cell shows the first nonzero term in $C(t)=a t^p+O(t^{p+2})$.
+
+| Pair | System | $XX$ | $YY$ | $ZZ$ |
 |:---|:---|:---|:---|:---|
-| 06 | 開放 | $+\frac{109531219}{79388100000000000000}t^{22}$ | $-\frac{93257185777}{922310737920000000000000000}t^{24}$ | $-\frac{28126464079}{35970118778880000000000000000}t^{26}$ |
-| 17 | 開放 | $+\frac{5764801}{3721317187500000000}t^{22}$ | $-\frac{93176478563}{922310737920000000000000000}t^{24}$ | $-\frac{309633226511}{395671306567680000000000000000}t^{26}$ |
-| 06 | 弱結合 | $-\frac{49}{1800}t^6$ | $-\frac{26411}{3840000}t^8$ | $-\frac{26411}{96000000}t^{10}$ |
-| 17 | 弱結合 | $+\frac{49}{1800}t^6$ | $+\frac{21609}{6400000}t^8$ | $+\frac{31213}{288000000}t^{10}$ |
+| 06 | Open | $+\frac{109531219}{79388100000000000000}t^{22}$ | $-\frac{93257185777}{922310737920000000000000000}t^{24}$ | $-\frac{28126464079}{35970118778880000000000000000}t^{26}$ |
+| 17 | Open | $+\frac{5764801}{3721317187500000000}t^{22}$ | $-\frac{93176478563}{922310737920000000000000000}t^{24}$ | $-\frac{309633226511}{395671306567680000000000000000}t^{26}$ |
+| 06 | Weak link | $-\frac{49}{1800}t^6$ | $-\frac{26411}{3840000}t^8$ | $-\frac{26411}{96000000}t^{10}$ |
+| 17 | Weak link | $+\frac{49}{1800}t^6$ | $+\frac{21609}{6400000}t^8$ | $+\frac{31213}{288000000}t^{10}$ |
 
-開放鎖では、4→6→8量子ビットと経路が2辺ずつ長くなるたびに、各軸の先頭次数が8ずつ上がる。弱結合枝の先頭次数は $(6,8,10)$ のまま。枝間差 $C_{0.5}-C_0$ の先頭項は6→8量子ビットで両ペアの3軸すべてが厳密に一致する。$XX$ の $t^6$ 係数は4→6→8量子ビットで一致する。
+In the open chain, as the system grows from four to six to eight qubits, each additional two edges on the path raise the leading order by eight on each axis. With the weak link, the leading orders stay at $(6,8,10)$. For both pairs and all three axes, the leading terms of the difference $C_{0.5}-C_0$ agree exactly between six and eight qubits. For $XX$, the coefficient of $t^6$ agrees for four, six, and eight qubits.
 
-## 全ペアの距離別集計
+## All pairs grouped by distance
 
-各枝の全28ペアについて、$d$ をその枝の最短経路の辺数とした。距離4の弱結合枝は最短経路が2本ある場合を含む。同じ行の全ペアが表の次数を示した。
+For all 28 pairs in each system, we defined $d$ as the number of edges in a shortest path in that system. Distance four in the weak-link system includes pairs with two shortest paths. Every pair in a row had the indicated orders.
 
-| $d$ | 開放鎖のペア数 | 弱結合枝のペア数 | $p_{XX}$ | $p_{YY}$ | $p_{ZZ}$ |
+| $d$ | Open-chain pairs | Weak-link pairs | $p_{XX}$ | $p_{YY}$ | $p_{ZZ}$ |
 |---:|---:|---:|---:|---:|---:|
 | 1 | 7 | 8 | 4 | 4 | 6 |
 | 2 | 6 | 8 | 6 | 8 | 10 |
@@ -29,13 +31,13 @@
 | 6 | 2 | 0 | 22 | 24 | 26 |
 | 7 | 1 | 0 | 26 | 28 | 30 |
 
-この範囲では $d\ge2$ で $(p_{XX},p_{YY},p_{ZZ})=(4d-2,4d,4d+2)$。隣接ペアの $XX$ は2次の係数がゼロで、4次から始まる。この距離則の3軸での確認は、上の初期状態と結合条件での有限サイズの結果である。
+In this range, $d\ge2$ gives $(p_{XX},p_{YY},p_{ZZ})=(4d-2,4d,4d+2)$. For adjacent pairs, the second-order coefficient of $XX$ vanishes, and the series starts at fourth order. This three-axis check of the distance law is a finite-size result for the stated initial state and couplings.
 
-## 開放鎖の対応2ペアに対する $XX$ の一般式
+## General $XX$ formula for the two matched pairs on the open chain
 
-開放鎖の $XX$ については、同じ初期状態の系列 $\lvert10\ldots0\rangle$ と一様な非ゼロの $\Omega,J$ で、偶数 $N\ge4$ の対応2ペアに対して先頭次数を解析的に求められる。Jordan–Wigner 変換を使う。 [Pfeuty, 1970](https://doi.org/10.1016/0003-4916%2870%2990270-8)
+For open-chain $XX$, we can derive the leading orders of the two matched pairs for the family of initial states $\lvert10\ldots0\rangle$, uniform nonzero $\Omega,J$, and even $N\ge4$ using the Jordan–Wigner transformation. See [Pfeuty, 1970](https://doi.org/10.1016/0003-4916%2870%2990270-8).
 
-$d=N-2$、$m=2d$、$B=2^{m-2}$、$F=\Omega^{2d}J^{2d-2}/[m((m-1)!)^2]$ とおくと、
+Set $d=N-2$, $m=2d$, $B=2^{m-2}$, and $F=\Omega^{2d}J^{2d-2}/[m((m-1)!)^2]$. Then
 
 $$
 \begin{aligned}
@@ -44,9 +46,9 @@ $$
 \end{aligned}
 $$
 
-導出では Majorana 演算子を $a_{2k}=(\prod_{\ell<k}X_\ell)Z_k$、$a_{2k+1}=(\prod_{\ell<k}X_\ell)Y_k$ とする。$X_k=i a_{2k}a_{2k+1}$、$Z_kZ_{k+1}=i a_{2k+1}a_{2k+2}$ なので、時間発展は Majorana 列の隣接移動になる。隣接辺の重みは $u_{2k}=\Omega$、$u_{2k+1}=J$。初期状態と全スピン反転状態を等確率で混ぜても、全スピン反転に対して偶の $XX$ と一体 $X$ の期待値は変わらない。この混合状態は隣接 Majorana ペア $(2k+1,2k+2)$ の占有が固定され、両端からなる1モードが最大混合なので Wick の定理を使える。
+Define the Majorana operators $a_{2k}=(\prod_{\ell<k}X_\ell)Z_k$ and $a_{2k+1}=(\prod_{\ell<k}X_\ell)Y_k$. Since $X_k=i a_{2k}a_{2k+1}$ and $Z_kZ_{k+1}=i a_{2k+1}a_{2k+2}$, time evolution reduces to nearest-neighbor motion along the Majorana chain, with edge weights $u_{2k}=\Omega$ and $u_{2k+1}=J$. Mixing the initial state and its global spin flip in equal proportions preserves the expectations of $XX$ and one-body $X$, both even under the global flip. The mixture fixes the occupations of neighboring Majorana pairs $(2k+1,2k+2)$ and leaves the mode formed by the two ends maximally mixed, so Wick's theorem applies.
 
-$\Gamma_{rs}(t)=\frac{i}{2}\langle[a_r(t),a_s(t)]\rangle$ とする。初期に相関のある辺は奇数 $q$ の $(q,q+1)$ だけで、$g_q=\Gamma_{q,q+1}(0)$ は $q=1$ で $-1$、残りは $+1$。したがって $r<s$ の $\Gamma_{rs}(t)$ は少なくとも $s-r-1$ 次で、最短の移動をすべて足すとその次数の係数は
+Set $\Gamma_{rs}(t)=\frac{i}{2}\langle[a_r(t),a_s(t)]\rangle$. Initially, for odd $q$, only edges of the form $(q,q+1)$ are correlated. For $g_q=\Gamma_{q,q+1}(0)$, the case $q=1$ gives $-1$, and the others give $+1$. Thus for $r<s$, the expansion of $\Gamma_{rs}(t)$ begins no earlier than order $s-r-1$. Summing all shortest moves gives the coefficient at that order,
 
 $$
 [t^{s-r-1}]\Gamma_{rs}
@@ -55,10 +57,10 @@ $$
 \frac{g_q}{u_q}\binom{s-r-1}{q-r}.
 $$
 
-Wick の定理から $C_{ij}^{XX}=\Gamma_{2i,2j+1}\Gamma_{2i+1,2j}-\Gamma_{2i,2j}\Gamma_{2i+1,2j+1}$。どちらの積も最低 $4d-2$ 次で、上の二項係数の和を代入すると2つの一般式になる。偶数 $N\ge4$ では $m=4$ または $m\ge8$ で、どちらの係数もゼロにならない。式は $N=4,6,8$ の厳密級数の係数と一致した。
+Wick's theorem yields $C_{ij}^{XX}=\Gamma_{2i,2j+1}\Gamma_{2i+1,2j}-\Gamma_{2i,2j}\Gamma_{2i+1,2j+1}$. Each product is of order at least $4d-2$. Substituting the binomial sums above gives the two general formulas. For even $N\ge4$, either $m=4$ or $m\ge8$, and neither coefficient vanishes. The formulas matched the exact series coefficients for $N=4,6,8$.
 
-## 照合と再現
+## Checks and reproduction
 
-- $40H$ の整数べきで30次まで展開し、一体期待値の積を厳密な有理数級数として引いた。対応2ペアの12条件についてはパウリ基底の入れ子交換子でも独立に計算し、28次まで全係数が一致した。
-- 対応2ペアの連結相関をチェビシェフ伝播でも評価した。十進110桁・多項式80次から130桁・96次に変えたときの最大相対変化は $3.81\times10^{-42}$。$t=0.0125$ での先頭項からの最大相対差は $1.69\times10^{-4}$、$t=0.025$ では $6.75\times10^{-4}$ だった。時刻半減で差がほぼ4分の1になり、先頭項を割ったあとの $O(t^2)$ 補正と整合する。 [Tal-Ezer and Kosloff, 1984](https://doi.org/10.1063/1.448136)
-- Python 標準ライブラリで `python -B run.py` を実行する。前回の短時間展開フォルダから計算ルーチンと比較用の係数を読み、`results.json` に全ペアの先頭項と対応2ペアの厳密級数・有限時刻の相関を保存する。今回の計算は短時間の相関を対象とする。
+- We used integer powers of $40H$ to expand through order 30, then subtracted products of one-body expectations as exact rational series. For the 12 cases involving the two matched pairs, an independent calculation with nested commutators in the Pauli basis reproduced all coefficients through order 28.
+- We also evaluated these two pairs by Chebyshev propagation. Raising the precision from 110 to 130 decimal digits and the degree from 80 to 96 produced a maximum relative change of $3.81\times10^{-42}$. At $t=0.0125$, the maximum relative deviation from the leading term was $1.69\times10^{-4}$, and at $t=0.025$ it was $6.75\times10^{-4}$. Halving the time reduced the deviation by a factor of about four, consistent with an $O(t^2)$ correction after division by the leading term. See [Tal-Ezer and Kosloff, 1984](https://doi.org/10.1063/1.448136).
+- Run `python -B run.py` with the Python standard library. The script reads calculation routines and reference coefficients from the preceding short-time expansion directory. It saves the leading terms for all pairs, the exact series for the two matched pairs, and their finite-time correlations in `results.json`. This calculation concerns short-time correlations.

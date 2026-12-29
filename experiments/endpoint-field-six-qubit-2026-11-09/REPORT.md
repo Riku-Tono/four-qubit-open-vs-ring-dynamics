@@ -1,39 +1,41 @@
-# 6量子ビットの継ぎ目シェアの線形応答
+[日本語](REPORT_ja.md)
 
-2026年11月9日。4量子ビットの端点磁場の実験を6量子ビットに延ばした。両サイズで \(\Omega=1\)、\(J=0.7\)、\(0\le t\le3.688\) を用いた。弱結合枝は \(\lambda=0.5\)、開放鎖の参照は \(\lambda=0\) とし、両枝に同じ \(\epsilon(X_0-X_{N-1})\) を加えた。
+# Linear response of the seam share for six qubits
 
-## 初期状態の対応
+November 9, 2026. We extended the four-qubit endpoint-field experiment to six qubits. At both sizes we used $\Omega=1$, $J=0.7$, and $0\le t\le3.688$. We set $\lambda=0.5$ for the weak link and $\lambda=0$ for the open-chain reference, adding the same perturbation $\epsilon(X_0-X_{N-1})$ to both.
 
-\[
+## Mapping between initial states
+
+$$
 H_{\lambda,\epsilon}=\frac{\Omega}{2}\sum_{i=0}^{N-1} X_i
 +\frac{J}{2}\left(\sum_{i=0}^{N-2}Z_iZ_{i+1}+\lambda Z_{N-1}Z_0\right)
 +\epsilon(X_0-X_{N-1}).
-\]
+$$
 
-[従来の4量子ビットの構成](../../README.md#171-exact-symmetry-explanation)に合わせ、\(R\) をサイト反射 \(r(i)=N-1-i\)、\(K\) を計算基底での複素共役として、\(\Gamma_N=(\prod_i Z_i)(\prod_{i\text{ 偶数}}X_i)\)、\(\Theta_N=R\Gamma_N K\) とする。\(\Gamma_N\) は各 \(X_i\) の符号を反転し、各 \(Z_iZ_j\) 結合も片側だけ反転させる。偶数長では継ぎ目も偶数・奇数サイト間の結合になる。\(R\) は左右の端点磁場を入れ替えるので、実行列 \(H_{\lambda,\epsilon}\) に対して
+Following the [four-qubit construction](../../README.md#171-exact-symmetry-explanation), let $R$ denote site reflection $r(i)=N-1-i$ and $K$ complex conjugation in the computational basis. Define $\Gamma_N=(\prod_i Z_i)(\prod_{i\text{ even}}X_i)$ and $\Theta_N=R\Gamma_N K$. Under $\Gamma_N$, each $X_i$ changes sign, and exactly one factor in each $Z_iZ_j$ bond changes sign. For even lengths, the seam also connects an even site to an odd site. Reflection $R$ exchanges the endpoint fields, so the real matrix $H_{\lambda,\epsilon}$ satisfies
 
-\[
+$$
 \Theta_N H_{\lambda,\epsilon}\Theta_N^{-1}=-H_{\lambda,-\epsilon},
 \qquad
 \Theta_N e^{-itH_{\lambda,\epsilon}}\Theta_N^{-1}=e^{-itH_{\lambda,-\epsilon}}.
-\]
+$$
 
-第2式では反ユニタリ性による \(i\mapsto-i\) と、ハミルトニアンの全体符号が打ち消し合う。サイト0を左端とすると、6量子ビットでは \(X_0X_2X_4\lvert100000\rangle=\lvert001010\rangle\)。全 \(Z\) の積の位相は \(+1\) で、反射して \(\Theta_6\lvert100000\rangle=\lvert010100\rangle\) を得る。同じ手順で \(\Theta_4\lvert1000\rangle=-\lvert0100\rangle\) となる。
+In the second identity, $i\mapsto-i$ from antiunitarity cancels the overall sign change of the Hamiltonian. Taking site 0 at the left end, we have $X_0X_2X_4\lvert100000\rangle=\lvert001010\rangle$ for six qubits. The product of all $Z$ operators gives a phase of $+1$, and reflection then yields $\Theta_6\lvert100000\rangle=\lvert010100\rangle$. The same steps give $\Theta_4\lvert1000\rangle=-\lvert0100\rangle$.
 
-各ペアの連結相関 \(C^{aa}_{ij}=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle\) について、弱結合枝と参照の差を \(D_{ij}^a=C_{ij}^{aa}(\lambda=0.5)-C_{ij}^{aa}(\lambda=0)\) とする。
+For the connected correlation $C^{aa}_{ij}=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle$ of each pair, define the difference between the weak-link system and the reference as $D_{ij}^a=C_{ij}^{aa}(\lambda=0.5)-C_{ij}^{aa}(\lambda=0)$.
 
-\[
+$$
 I_{ij}=\int_0^{3.688}\sum_{a=x,y,z}(D_{ij}^a)^2\,dt,
 \qquad Q_{0,N-1}=\frac{I_{0,N-1}}{\sum_{i<j} I_{ij}}.
-\]
+$$
 
-\(\Theta_N\) は各パウリ演算子を同じチャネルの反射先へ符号付きで写す。二つの \(\lambda\) に同じ変換をかけるので、差の二乗では符号が消える。全ペアの和は反射で保存され、継ぎ目 \((0,N-1)\) は同じペアへ写る。したがって \(Q_A(\epsilon)=Q_B(-\epsilon)\) が厳密に成り立つ。同符号差 \(\Delta Q(\epsilon)=Q_A(\epsilon)-Q_B(\epsilon)\) は奇関数なので、\(\Delta Q/\epsilon\) を \(\epsilon^2\) で外挿した切片が \(\Delta Q'(0)\) に対応する。
+The transformation $\Theta_N$ maps each Pauli operator to the same channel at the reflected site, up to a sign. The transformation is the same for both values of $\lambda$, so the sign disappears when we square the difference. Reflection preserves the sum over all pairs and maps the seam $(0,N-1)$ to itself. Thus $Q_A(\epsilon)=Q_B(-\epsilon)$ holds exactly. The same-sign difference $\Delta Q(\epsilon)=Q_A(\epsilon)-Q_B(\epsilon)$ is odd, so extrapolating $\Delta Q/\epsilon$ in $\epsilon^2$ gives an intercept corresponding to $\Delta Q'(0)$.
 
-## 同符号差の傾き
+## Slope of the same-sign difference
 
-16次元と64次元の実対称ハミルトニアンを倍精度で対角化して各時刻の状態を計算した。各 \(\epsilon\) の正負で時間発展を別々に評価し、等間隔グリッドの台形積分で \(Q\) を求めた。下表は \(\Delta t=0.001\) での \(\Delta Q/\epsilon\) の正負平均。
+We diagonalized the real symmetric Hamiltonians of dimensions 16 and 64 in double precision to obtain the state at each time. We evaluated the evolution separately for each sign of $\epsilon$ and computed $Q$ by trapezoidal integration on a uniform grid. The table shows the results at $\Delta t=0.001$, averaging $\Delta Q/\epsilon$ over both signs.
 
-| \(\lvert\epsilon\rvert\) | 4量子ビット \(Q_{03}\) | 6量子ビット \(Q_{05}\) |
+| $\lvert\epsilon\rvert$ | Four qubits, $Q_{03}$ | Six qubits, $Q_{05}$ |
 |---:|---:|---:|
 | 0.050000 | 1.150233194 | 1.955430840 |
 | 0.025000 | 1.213802682 | 2.168024213 |
@@ -41,18 +43,18 @@ I_{ij}=\int_0^{3.688}\sum_{a=x,y,z}(D_{ij}^a)^2\,dt,
 | 0.006250 | 1.234054240 | 2.238535430 |
 | 0.003125 | 1.235071625 | 2.242112764 |
 
-| \(\Delta t\) | 算出法 | \(\Delta Q'_4(0)\) | \(\Delta Q'_6(0)\) |
+| $\Delta t$ | Method | $\Delta Q'_4(0)$ | $\Delta Q'_6(0)$ |
 |---:|:---|---:|---:|
-| 0.001 | 原点に近い3点を \(\epsilon^2\) の二次式で外挿 | 1.235410855 | 2.243306307 |
-| 0.001 | \(\epsilon=0\) で直接微分 | 1.235410855 | 2.243306307 |
-| 0.0005 | \(\epsilon=0\) で直接微分 | 1.235410967 | 2.243306467 |
+| 0.001 | Quadratic extrapolation in $\epsilon^2$ using the three points nearest the origin | 1.235410855 | 2.243306307 |
+| 0.001 | Direct differentiation at $\epsilon=0$ | 1.235410855 | 2.243306307 |
+| 0.0005 | Direct differentiation at $\epsilon=0$ | 1.235410967 | 2.243306467 |
 
-直接微分では、行列指数のフレシェ微分から \(\partial_\epsilon\lvert\psi\rangle\) を求め、期待値、連結相関、積分比の順に連鎖律を適用した。6量子ビットの外挿と直接微分は \(8.3\times10^{-10}\) 以内で一致し、積分刻みの半減による直接微分値の変化は \(1.60\times10^{-7}\) だった。別実装のテイラー時間発展と接線方程式でも \(\Delta t=0.001\) で \(2.243306307339\) を得た。
+For direct differentiation we used the Fréchet derivative of the matrix exponential to obtain $\partial_\epsilon\lvert\psi\rangle$, then applied the chain rule to the expectations, connected correlations, and ratio of integrals in turn. For six qubits, extrapolation and direct differentiation agreed to within $8.3\times10^{-10}$. Halving the integration step changed the direct derivative by $1.60\times10^{-7}$. An independent implementation of Taylor propagation and the tangent equation at $\Delta t=0.001$ gave $2.243306307339$.
 
-この条件で6量子ビットの傾きは4量子ビットの **1.81584倍**。正規化に含まれるペアは4量子ビットで6組、6量子ビットで15組である。初期状態Aの \(\epsilon=0\) における継ぎ目積分の微分は \(0.21316\) から \(0.19190\) に下がり、全ペア積分は \(0.36029\) から \(0.15338\) に下がった。ここで比較しているのは、同じ観測時間と左端を励起する初期状態の選び方で、各系の全ペア積分で規格化したシェアの応答である。
+Under these conditions, the six-qubit slope is **1.81584 times** the four-qubit slope. The normalization includes six pairs for four qubits and 15 pairs for six qubits. For initial state A at $\epsilon=0$, the derivative of the seam integral fell from $0.21316$ to $0.19190$, while the integral over all pairs fell from $0.36029$ to $0.15338$. We compare the response of the share normalized by each system's own integral over all pairs, with the same observation time and the same choice of left-end excitation.
 
-## 磁場の符号反転に対する対応誤差
+## Error under field reversal
 
-傾きとは別に \(E(\epsilon)=Q_A(\epsilon)-Q_B(-\epsilon)\) を照合した。6量子ビットの全10条件での最大絶対値は \(\Delta t=0.001\) で \(6.3\times10^{-15}\)、\(\Delta t=0.0005\) で \(6.6\times10^{-15}\) 以下。\(\Theta_N H_{\lambda,\epsilon}\Theta_N^{-1}+H_{\lambda,-\epsilon}\) の行列要素の残差は倍精度でゼロであり、変換後の6量子ビット状態と対応状態の振幅差は最大 \(2.3\times10^{-15}\) だった。
+Separately from the slope, we checked $E(\epsilon)=Q_A(\epsilon)-Q_B(-\epsilon)$. Across all ten six-qubit cases, the maximum absolute value at $\Delta t=0.001$ was at most $6.3\times10^{-15}$, and at $\Delta t=0.0005$ it was at most $6.6\times10^{-15}$. Every matrix element of $\Theta_N H_{\lambda,\epsilon}\Theta_N^{-1}+H_{\lambda,-\epsilon}$ vanished in double precision. The largest amplitude difference between the transformed six-qubit state and its partner was $2.3\times10^{-15}$.
 
-NumPy 2.0以上の環境でこのフォルダの `python run.py` を実行すると、`results.json` を再生成する。4量子ビットの既存の `endpoint-field-zero-slope-2026-11-09/results.json` を照合用に読み取り、両積分刻みの \(Q_{03}\) を再現する。
+To regenerate `results.json`, run `python run.py` in this directory with NumPy 2.0 or later. The script reads the existing four-qubit file `endpoint-field-zero-slope-2026-11-09/results.json` as a cross-check and reproduces $Q_{03}$ at both integration steps.

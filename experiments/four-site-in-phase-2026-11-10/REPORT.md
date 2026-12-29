@@ -1,53 +1,55 @@
-# 4サイトの局所回転による占有率の同位相探索
+[日本語](REPORT_ja.md)
 
-2026年11月10日。\(N=4,\ \Omega=1,\ J=0.7\) の時間非依存ハミルトニアンで、4サイトの占有率 \(R_i(t)=\langle(I-Z_i)/2\rangle_t\) を比較した。横磁場は \(\Omega X_i/2\)、結合は \(J Z_iZ_j/2\)。直線の結合は \(01,12,23\)、輪は \(03\) を加える。
+# Searching for in-phase occupations with local rotations at four sites
 
-**輪では、短窓で選んだ4サイト回転が延長窓まで全6ペアで位相差 \(0^\circ\)、PLV 1 を維持した。** 既存の \(\lvert0000\rangle\) も位相は同じで、回転の効果は主に長窓での振幅と有効時刻の増加だった。**直線では短窓の最大平均位相差を \(0.048^\circ\) まで縮めた。** 固定した状態を短窓と重ならない区間で測ると、最小PLVと有効時刻の割合が基準を下回った。
+10 November 2026. We compared the four occupations $R_i(t)=\langle(I-Z_i)/2\rangle_t$ under a time-independent Hamiltonian with $N=4,\ \Omega=1,\ J=0.7$. The transverse field is $\Omega X_i/2$ and the interaction is $J Z_iZ_j/2$. The open chain has bonds $01,12,23$. The ring adds bond $03$.
 
-![短窓と時間外検証窓の占有率波形。左は |1000⟩、中央は |0000⟩、右は4サイト回転。](occupations.png)
+**On the ring, the four-site rotation selected in the short window maintained a phase difference of $0^\circ$ and PLV of 1 for all six pairs through the extended window.** The existing $\lvert0000\rangle$ state also had identical phases. The main gains from rotation were larger amplitudes and more valid time in long windows. **On the open chain, the largest absolute mean phase difference in the short window fell to $0.048^\circ$.** When we evaluated that same state outside the short window, the minimum phase-locking value (PLV) and valid-time fraction fell below their thresholds.
 
-## 判定と選択
+![Occupations in the short and held-out windows for |1000⟩ (left), |0000⟩ (center), and four-site rotations (right).](occupations.png)
 
-探索前に[判定条件](PROTOCOL.md)を固定した。振幅 \(A_i=(\max R_i-\min R_i)/2\) の下限は 0.025、**0.05**、0.10。固有エネルギー差から正周波数成分の2倍を合計した解析信号を \(u_i(t)\) とし、\(\phi_i=\arg u_i\) とした。全サイトで \(|u_i|\ge g\) の時刻だけで \(L_{ij}=\langle e^{i(\phi_i-\phi_j)}\rangle\) を計算した。円平均位相差は \(\arg L_{ij}\)、PLV は \(|L_{ij}|\)。Pearson相関は振幅で時刻を除外せず、窓内の生の占有率から求めた。 [PLVの定義と性質](https://pmc.ncbi.nlm.nih.gov/articles/PMC3674231/)
+## Criteria and selection
 
-4サイトすべての \(A_i\ge g\)、有効時刻90%以上、全6ペアの \(|\arg L_{ij}|\le15^\circ\) と PLV \(\ge0.95\) を合格条件とした。合格解の中で、最も揃わないペアを改善するため \(\min_{i<j}\operatorname{Re} L_{ij}\) を最大化した。
+We fixed the [criteria](PROTOCOL.md) before the search. The floors for the half-amplitude $A_i=(\max R_i-\min R_i)/2$ were 0.025, **0.05**, and 0.10. We constructed the analytic signal $u_i(t)$ by summing twice the positive-frequency components from energy gaps and defined $\phi_i=\arg u_i$. We computed $L_{ij}=\langle e^{i(\phi_i-\phi_j)}\rangle$ only when $|u_i|\ge g$ at all sites. The circular mean phase difference is $\arg L_{ij}$ and PLV is $|L_{ij}|$. We computed Pearson correlations on raw occupations over the full window without filtering by amplitude. See [the definition and properties of PLV](https://pmc.ncbi.nlm.nih.gov/articles/PMC3674231/).
 
-選択は短窓 \([0,3.688]\) で完結させた。確定した初期状態を固定し、全窓 \([0,8\pi]\)、時間外検証窓 \([3.688,8\pi]\)、後半 \([4\pi,8\pi]\)、延長窓 \([8\pi,64\pi]\) で測った。時間外検証窓は短窓との境界点を共有する。全窓・後半・延長窓も選択には使用していない。
+A passing state required $A_i\ge g$ at all four sites, valid time of at least 90%, and $|\arg L_{ij}|\le15^\circ$ and PLV $\ge0.95$ for all six pairs. Among passing states, we maximized $\min_{i<j}\operatorname{Re} L_{ij}$ to improve the least aligned pair.
 
-## 既存の37条件を各接続で再評価
+Selection used only the short window $[0,3.688]$. We then held the initial state fixed and evaluated the full window $[0,8\pi]$, the held-out window $[3.688,8\pi]$, the second half $[4\pi,8\pi]$, and the extended window $[8\pi,64\pi]$. The held-out window shares the boundary point with the short window. None of these four evaluation windows informed the selection.
 
-基底状態 \(\lvert0000\rangle,\lvert1000\rangle,\lvert0100\rangle\) と、\(\lvert1000\rangle\) のサイト0を回した34条件を比較した。回転にはX・Y軸、既存の短窓・全窓の斜め軸、XY回転の検算軸を含む。条件名、回転角・軸、4サイトの半振幅と6ペアの位相差・PLV・Pearson相関は [baseline.csv](baseline.csv) にある。
+## Reassessment of 37 earlier cases for each topology
 
-- 無回転の \(\lvert1000\rangle\) では、直線の \(03\)、輪の \(02\) が \(180^\circ\) かつ PLV 1。主下限0.05で、サイト0だけを回した34条件の中で短窓の最大位相差が最も小さい条件でも、直線で \(169.05^\circ\)、輪で \(171.21^\circ\) だった。
-- 最良の既存条件は全下限で、直線・輪とも \(\lvert0000\rangle\)。直線は短窓で最大位相差 \(17.65^\circ\)、最小PLV 0.976、最小Pearson 0.994。輪では位相差 \(0^\circ\)、PLV と Pearson相関は1。輪の \(\lvert0000\rangle\) は下限0.05で全窓に合格したが、0.10では時間外検証窓の有効率が87.2%だった。
+We tested the basis states $\lvert0000\rangle,\lvert1000\rangle,\lvert0100\rangle$ and 34 rotations of site 0 in $\lvert1000\rangle$. These included the X and Y axes, the oblique axes from earlier short- and full-window studies, and axes used to check XY rotations. [baseline.csv](baseline.csv) records the case names, rotation angles and axes, four half-amplitudes, and phase differences, PLV, and Pearson correlations for six pairs.
 
-## 4サイト回転の探索範囲
+- For unrotated $\lvert1000\rangle$, pair $03$ on the chain and pair $02$ on the ring had a phase difference of $180^\circ$ and PLV of 1. At the primary floor of 0.05, the smallest maximum phase difference among the 34 single-site rotations in the short window was $169.05^\circ$ on the chain and $171.21^\circ$ on the ring.
+- The best earlier case at every floor was $\lvert0000\rangle$ for both topologies. In the short window, the chain had a maximum phase difference of $17.65^\circ$, minimum PLV of 0.976, and minimum Pearson correlation of 0.994. The ring had a phase difference of $0^\circ$ with PLV and Pearson correlation both 1. On the ring, $\lvert0000\rangle$ passed all windows at 0.05. At 0.10, its held-out valid fraction was 87.2%.
 
-各サイトの純粋状態を \(\cos(\theta_i/2)\lvert0\rangle+e^{i\phi_i}\sin(\theta_i/2)\lvert1\rangle\) とした。\(\theta_i\in[0,\pi]\)、\(\phi_i\in[-\pi,\pi)\)。これは \(\lvert0\rangle\) から局所的な \(R_z(\phi_i)R_y(\theta_i)\) で準備できる。各接続で、次の候補をBloch球面上一様に生成した。乱数シードは41070。
+## Search over four-site rotations
 
-| 探索した積状態 | 自由角の数 | ランダム候補数 | 軸上の候補数 |
+Each pure local state was $\cos(\theta_i/2)\lvert0\rangle+e^{i\phi_i}\sin(\theta_i/2)\lvert1\rangle$, with $\theta_i\in[0,\pi]$ and $\phi_i\in[-\pi,\pi)$. The local rotation $R_z(\phi_i)R_y(\theta_i)$ prepares this state from $\lvert0\rangle$ up to a global phase. For each topology we sampled the following families uniformly on the Bloch sphere with random seed 41070.
+
+| Product-state family | Free angles | Random candidates | Axial candidates |
 |:--|--:|--:|--:|
-| 4サイト独立 | 8 | 32,768 | 256 |
-| 鏡映対称 \(\lvert a,b,b,a\rangle\) | 4 | 8,192 | 16 |
-| 全サイト同一 \(\lvert a,a,a,a\rangle\) | 2 | 1,024 | 4 |
+| Independent sites | 8 | 32,768 | 256 |
+| Mirror-symmetric $\lvert a,b,b,a\rangle$ | 4 | 8,192 | 16 |
+| Identical sites $\lvert a,a,a,a\rangle$ | 2 | 1,024 | 4 |
 
-各下限と各群で短窓の上位8候補を60ステップ局所探索した。各ステップで候補ごとに11個の近傍点を調べた。粗い時間刻みは約0.02。元の上位12候補と局所探索後の8候補を約0.002の刻みで比較し、最終状態を選択した。独立な4サイトの探索からも両接続で短窓合格解を得た。3下限すべてで直線は鏡映対称、輪は全サイト同一の候補が最上位だった。
+For each floor and family, we refined the eight leading short-window candidates for 60 local search steps, testing 11 neighbors per candidate per step. The coarse time step was about 0.02. We compared the original top 12 candidates and the eight refined candidates at a step of about 0.002 to make the final selection. The independent-site search also found passing short-window states for both topologies. At all three floors, a mirror-symmetric candidate ranked first on the chain and an identical-site candidate ranked first on the ring.
 
-主下限0.05の選択状態の角度をラジアンで示す。全精度の値と各探索群の最良状態は [selection.json](selection.json) にある。
+The table gives angles in radians for the selections at the primary floor of 0.05. [selection.json](selection.json) contains full-precision values and the best state from each family.
 
-| 接続 | サイト | \(\theta\) | \(\phi\) |
+| Topology | Sites | $\theta$ | $\phi$ |
 |:--|:--|--:|--:|
-| 直線 | 0, 3 | 1.544881 | 1.568569 |
-| 直線 | 1, 2 | 1.534200 | 1.141044 |
-| 輪 | 0, 1, 2, 3 | 0.558032 | 0.853965 |
+| Open chain | 0, 3 | 1.544881 | 1.568569 |
+| Open chain | 1, 2 | 1.534200 | 1.141044 |
+| Ring | 0, 1, 2, 3 | 0.558032 | 0.853965 |
 
-## 4サイトの波形と全6ペア
+## Four waveforms and six pairs
 
-![短窓と時間外検証窓での全6ペアの位相差・PLV・Pearson相関と各サイトの振幅。](pair-metrics.png)
+![Phase differences, PLV, Pearson correlations, and site amplitudes in the short and held-out windows.](pair-metrics.png)
 
-主下限0.05での直線の選択状態。位相差の符号はサイト \(i\) からサイト \(j\) を引く順。輪の選択状態は以下の全6ペアで、両窓とも \(0^\circ\)、PLV 1、Pearson相関 1。
+These results are for the chain state selected at the primary floor of 0.05. We subtract the phase at site $j$ from that at site $i$. For the selected ring state, all six pairs in both windows had phase difference $0^\circ$, PLV 1, and Pearson correlation 1.
 
-| ペア | 短窓の位相差 | 短窓 PLV | 短窓 Pearson | 時間外の位相差 | 時間外 PLV | 時間外 Pearson |
+| Pair | Short phase difference | Short PLV | Short Pearson | Held-out phase difference | Held-out PLV | Held-out Pearson |
 |:--|--:|--:|--:|--:|--:|--:|
 | 01 | −0.0479° | 0.999992 | 0.996789 | +4.6067° | 0.931149 | 0.979169 |
 | 02 | −0.0479° | 0.999992 | 0.996789 | +4.6067° | 0.931149 | 0.979169 |
@@ -56,41 +58,41 @@
 | 13 | +0.0479° | 0.999992 | 0.996789 | −4.6067° | 0.931149 | 0.979169 |
 | 23 | +0.0479° | 0.999992 | 0.996789 | −4.6067° | 0.931149 | 0.979169 |
 
-| 接続・窓 | 最大平均位相差 | 最小PLV | 最小Pearson | 有効時刻 | 選択後の半振幅 \((A_0,A_1,A_2,A_3)\) |
+| Topology and window | Max. absolute mean phase difference | Min. PLV | Min. Pearson | Valid time | Selected half-amplitudes $(A_0,A_1,A_2,A_3)$ |
 |:--|--:|--:|--:|--:|:--|
-| 直線・短窓 | 17.65° → 0.048° | 0.9761 → 0.99999 | 0.9941 → 0.9968 | 100% → 100% | (0.2852, 0.2412, 0.2412, 0.2852) |
-| 直線・時間外 | 11.39° → 4.61° | 0.8744 → 0.9311 | 0.9498 → 0.9792 | 70.87% → 77.99% | (0.3504, 0.2677, 0.2677, 0.3504) |
-| 輪・短窓 | 0° → 0° | 1 → 1 | 1 → 1 | 100% → 100% | (0.2597, 0.2597, 0.2597, 0.2597) |
-| 輪・時間外 | 0° → 0° | 1 → 1 | 1 → 1 | 95.08% → 100% | (0.4352, 0.4352, 0.4352, 0.4352) |
+| Chain, short | 17.65° → 0.048° | 0.9761 → 0.99999 | 0.9941 → 0.9968 | 100% → 100% | (0.2852, 0.2412, 0.2412, 0.2852) |
+| Chain, held out | 11.39° → 4.61° | 0.8744 → 0.9311 | 0.9498 → 0.9792 | 70.87% → 77.99% | (0.3504, 0.2677, 0.2677, 0.3504) |
+| Ring, short | 0° → 0° | 1 → 1 | 1 → 1 | 100% → 100% | (0.2597, 0.2597, 0.2597, 0.2597) |
+| Ring, held out | 0° → 0° | 1 → 1 | 1 → 1 | 95.08% → 100% | (0.4352, 0.4352, 0.4352, 0.4352) |
 
-矢印の左側は最良の既存条件 \(\lvert0000\rangle\)。直線では時間外の最大平均位相差が \(6.79^\circ\) 減り、最小PLVは0.0568、有効時刻は7.12ポイント増えた。最小半振幅は0.3259から0.2677に下がった。輪では時間外の最小半振幅が0.4121から0.4352に増えた一方、短窓では0.2952から0.2597に下がった。\(\lvert1000\rangle\) からの比較では、短窓の最大平均位相差は直線で \(180^\circ\) から \(0.048^\circ\)、輪で \(180^\circ\) から \(0^\circ\) に下がった。
+Values before the arrows refer to the best earlier case, $\lvert0000\rangle$. On the chain, the maximum absolute mean phase difference in the held-out window fell by $6.79^\circ$, minimum PLV rose by 0.0568, and valid time increased by 7.12 percentage points. The minimum half-amplitude fell from 0.3259 to 0.2677. On the ring, the minimum half-amplitude rose from 0.4121 to 0.4352 in the held-out window and fell from 0.2952 to 0.2597 in the short window. Compared with $\lvert1000\rangle$, the largest absolute mean phase difference in the short window fell from $180^\circ$ to $0.048^\circ$ on the chain and from $180^\circ$ to $0^\circ$ on the ring.
 
-## 時間外検証と振幅下限への感度
+## Held-out performance and sensitivity to the amplitude floor
 
-各下限について短窓だけで状態を選び、その状態の合否を各窓で測った。「有効・PLV」は時間外検証窓での値。
+For each floor we selected a state in the short window alone and evaluated it in each window. The last two columns describe the held-out window.
 
-| 接続 | 下限 | 短窓 | 全窓 | 時間外 | 後半 | 延長 | 時間外の有効率 | 時間外の最小PLV |
+| Topology | Floor | Short | Full | Held out | Second half | Extended | Held-out valid time | Held-out min. PLV |
 |:--|--:|:--:|:--:|:--:|:--:|:--:|--:|--:|
-| 直線 | 0.025 | 合格 | 未達 | 未達 | 未達 | 合格 | 72.65% | 0.9350 |
-| 直線 | 0.05 | 合格 | 未達 | 未達 | 合格 | 未達 | 77.99% | 0.9311 |
-| 直線 | 0.10 | 合格 | 未達 | 未達 | 未達 | 未達 | 50.38% | 0.9850 |
-| 輪 | 0.025 | 合格 | 合格 | 合格 | 合格 | 合格 | 100% | 1 |
-| 輪 | 0.05 | 合格 | 合格 | 合格 | 合格 | 合格 | 100% | 1 |
-| 輪 | 0.10 | 合格 | 合格 | 合格 | 合格 | 合格 | 100% | 1 |
+| Chain | 0.025 | Pass | Fail | Fail | Fail | Pass | 72.65% | 0.9350 |
+| Chain | 0.05 | Pass | Fail | Fail | Pass | Fail | 77.99% | 0.9311 |
+| Chain | 0.10 | Pass | Fail | Fail | Fail | Fail | 50.38% | 0.9850 |
+| Ring | 0.025 | Pass | Pass | Pass | Pass | Pass | 100% | 1 |
+| Ring | 0.05 | Pass | Pass | Pass | Pass | Pass | 100% | 1 |
+| Ring | 0.10 | Pass | Pass | Pass | Pass | Pass | 100% | 1 |
 
-主下限で選んだ状態を固定したまま、判定側の下限だけを変える確認も行った。直線の時間外検証窓では、下限を0.025にすると有効率は97.74%だが最小PLVは0.924。下限0.10では最小PLVは0.986まで上がるが有効率は50.68%。有効時刻の選び方だけを変えても、この3下限では時間外検証窓に合格しなかった。輪の主解析の状態は、固定したままでも3下限すべてで全窓に合格した。
+We also kept the state selected at the primary floor fixed and varied only the evaluation floor. For the chain in the held-out window, a floor of 0.025 gave 97.74% valid time and minimum PLV of 0.924. At 0.10, minimum PLV rose to 0.986 and valid time fell to 50.68%. Changing the valid-time filter alone yielded no pass at any of these three floors. The primary ring state passed every window at all three floors without reselection.
 
-直線の主解析では、時間外検証窓の全サイトの半振幅は0.2677以上あったが、\(t\approx4.80\)〜9.10と23.30〜23.72で少なくとも1サイトの包絡が0.05を下回った。振幅条件と全ペアの瞬時位相差 \(\pm30^\circ\) を同時に満たす時刻は、短窓の100%から時間外の65.9%に減った。延長窓では最大平均位相差 \(0.29^\circ\)、最小PLV 0.976まで戻る一方、有効率89.58%で90%に届かなかった。
+In the primary chain analysis, every held-out half-amplitude was at least 0.2677, but at least one envelope fell below 0.05 from approximately $t=4.80$ to 9.10 and 23.30 to 23.72. The fraction of time satisfying the amplitude condition and all instantaneous phase differences within $\pm30^\circ$ fell from 100% in the short window to 65.9% in the held-out window. In the extended window, the largest absolute mean phase difference recovered to $0.29^\circ$ and minimum PLV to 0.976, but 89.58% valid time fell short of 90%.
 
-## 対称性と直線での未達成の理由
+## Symmetry and the chain's held-out failures
 
-輪は1サイト並進とハミルトニアンが可換で、選択状態も並進で不変。そのため占有率波形は全時刻で厳密に \(R_0=R_1=R_2=R_3\) となる。包絡が下限を満たす時刻では位相が一致する。同じ対称性は \(J=0\) でも成り立つため、輪での波形一致は初期準備と並進対称性で説明できる。
+The ring Hamiltonian commutes with a one-site translation and the selected state is translation invariant. Hence $R_0=R_1=R_2=R_3$ exactly at all times. The phases coincide whenever the envelopes reach the floor. The same symmetry holds at $J=0$, so the initial preparation and translation symmetry explain the identical ring waveforms.
 
-直線の選択状態は鏡映対称で、\(R_0=R_3\)、\(R_1=R_2\) は厳密。端と内側には異なる周波数の重みが残る。例えば正周波数 \(\omega\simeq0.10013\) の解析信号係数の絶対値は、端で数値誤差内のゼロ、内側で0.03035だった。複数周波数の重ね合わせにより、端と内側の位相差と包絡が時間とともに変動する。今回の短窓最適化で選ばれた直線の状態は、3下限すべてで時間外検証窓に未達だった。有限探索のため、別の初期状態で長窓の判定を満たせるかは未確定。
+Mirror symmetry of the selected chain state gives $R_0=R_3$ and $R_1=R_2$ exactly. The endpoints and interior sites retain different spectral weights. For instance, at positive frequency $\omega\simeq0.10013$ the analytic signal coefficient had magnitude zero within numerical precision at the endpoints and 0.03035 in the interior. Superposition of multiple frequencies makes the endpoint–interior phase difference and envelopes vary over time. The chain states selected by this short-window optimization failed the held-out window at all three floors. This finite search leaves open whether another initial state can meet the long-window criteria.
 
-## 再現
+## Reproduction
 
-このフォルダで NumPy 2、Matplotlib を用い、次を実行する。
+Run the following commands in this directory with NumPy 2 and Matplotlib installed.
 
 ```text
 python -B baseline.py
@@ -99,6 +101,6 @@ python -B run.py evaluate
 python -B plot.py
 ```
 
-`select` は短窓だけで [selection.json](selection.json) を作る。`evaluate` はそこに保存した状態を固定し、[全比較データ](comparison.csv)、[占有率波形の数値データ](waveforms.csv)、[窓別の集計と検算](results.json) を出力する。既存条件の全評価と波形は [baseline.csv](baseline.csv) と [baseline_waveforms.csv](baseline_waveforms.csv) に保存した。
+`select` creates [selection.json](selection.json) using only the short window. `evaluate` keeps the saved states fixed and writes [all comparisons](comparison.csv), [occupation waveforms](waveforms.csv), and [window summaries and checks](results.json). [baseline.csv](baseline.csv) and [baseline_waveforms.csv](baseline_waveforms.csv) hold the evaluations and waveforms for the earlier cases.
 
-解析信号による占有率を状態ベクトルからの直接計算と照合し、最大差は \(9.5\times10^{-14}\)。選択状態の評価で時間刻みを約0.002から0.001に半減しても合否は全窓で一致した。最大平均位相差の変化は最大 \(0.0028^\circ\)、最小PLVの変化は最大 \(1.2\times10^{-5}\)。輪の選択状態のサイト間波形差は最大 \(1.2\times10^{-15}\)。既存の保存済み位相指標との照合結果は [baseline_audit.json](baseline_audit.json) にある。
+Occupations from the analytic signals differed from direct state-vector calculations by at most $9.5\times10^{-14}$. Halving the time step from about 0.002 to 0.001 for the selected states left every window's classification unchanged. The largest changes in maximum absolute mean phase difference and minimum PLV were $0.0028^\circ$ and $1.2\times10^{-5}$, respectively. The largest difference between site waveforms for the selected ring state was $1.2\times10^{-15}$. [baseline_audit.json](baseline_audit.json) compares the results with previously saved phase metrics.

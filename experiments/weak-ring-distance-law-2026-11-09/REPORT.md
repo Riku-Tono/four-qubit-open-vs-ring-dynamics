@@ -1,47 +1,49 @@
-# 弱結合リングの短時間距離則と2経路の相殺
+[日本語](REPORT_ja.md)
 
-2026年11月9日。初期状態を $\lvert10\ldots0\rangle$、横磁場を一様な $\Omega/2$、通常の $ZZ$ 結合を $J/2$、継ぎ目 $(N-1,0)$ の結合を $\lambda J/2$ とする。$\Omega,J$ は非ゼロ実数。$d=\min(j-i,N-j+i)$ はリング上の距離で、$p_{aa}$ は同軸の連結相関 $C_{ij}^{aa}$ の最初の非ゼロの Taylor 次数。ハミルトニアンと初期状態は実なので、時間反転で一体期待値は $X,Z$ が偶、$Y$ が奇。同軸の二体期待値と一体期待値の積は3軸とも偶であり、連結相関も偶関数になる。
+# Short-time distance law and two-path cancellation on a ring with a weak link
 
-**従来の $\lambda=1/2$ では、任意の $N\ge3$ と全ペアについて次が成り立つ。**
+November 9, 2026. Take initial state $\lvert10\ldots0\rangle$, uniform transverse field $\Omega/2$, ordinary $ZZ$ coupling $J/2$, and seam $(N-1,0)$ coupling $\lambda J/2$. Here $\Omega,J$ are nonzero real numbers. The distance on the ring is $d=\min(j-i,N-j+i)$, and $p_{aa}$ is the first nonzero Taylor order of the same-axis connected correlation $C_{ij}^{aa}$. Since the Hamiltonian and initial state are real, the one-body expectations of $X,Z$ are even under time reversal, and those of $Y$ are odd. The same-axis two-body expectations and products of one-body expectations are even for all three axes, so the connected correlations are also even.
 
-| 距離 | $p_{XX}$ | $p_{YY}$ | $p_{ZZ}$ |
+**For the previously studied value $\lambda=1/2$, the following holds for every $N\ge3$ and every pair.**
+
+| Distance | $p_{XX}$ | $p_{YY}$ | $p_{ZZ}$ |
 |:---|---:|---:|---:|
 | $d=1$ | 4 | 4 | 6 |
 | $d\ge2$ | $4d-2$ | $4d$ | $4d+2$ |
 
-偶数 $N=2d$ の正反対のペアも含む。証明は、大きな $d$ に対する一様な評価、$d<400$ の有限個の整数係数の全検査、小さい特殊ケースの厳密計算を組み合わせる。**弱結合の強さを変えると先頭項は相殺し得る。** 具体例を末尾に示す。
+This includes antipodal pairs for even $N=2d$. The proof combines a uniform bound for large $d$, an exhaustive check of finitely many integer coefficients for $d<400$, and exact calculations for small special cases. **Varying the strength of the weak link can cancel the leading term.** We give an example below.
 
-## 輪を一周する項と、2経路への分解
+## Terms spanning the entire ring and decomposition into two paths
 
-すべての結合を別の変数とみると、各 Taylor 係数は横磁場と結合の多項式になる。単項式を、それに現れる結合だけが残ったグラフで評価できる。測定サイトが別成分に分かれれば連結相関はゼロで、同じ成分なら他の成分は期待値から因数分解される。従って全結合が現れない単項式は開放鎖の計算に帰着する。
+Treating every bond as an independent variable makes each Taylor coefficient a polynomial in the transverse field and the couplings. We can evaluate each monomial on the graph containing only the bonds that appear in it. If the measured sites belong to separate components, the connected correlation vanishes. If they belong to the same component, the other components factor out of the expectation. Thus any monomial omitting at least one bond reduces to an open-chain calculation.
 
-全結合が現れる単項式には、少なくとも $N$ 回の結合交換子が必要。これに加えて、連結相関を2つの Heisenberg 演算子の積として展開し、各 Pauli 積のスピン反転集合を追うと、横磁場交換子の下界が得られる。
+A monomial containing all bonds requires at least $N$ bond commutators. We obtain an additional lower bound on transverse-field commutators by expanding the connected correlation in products of two Heisenberg operators and tracking the spin flips in each Pauli product.
 
-1. 積状態では、両方の演算子が同じ空でないスピン集合を反転する項だけが連結相関に残る。各演算子について、一度でも反転状態になったサイトの集合は測定点から連結に広がる。測定点の外で初めて反転状態になるには、先に既に反転状態の隣から $ZZ$ 交換子で $Z$ を受け、そこで $X$ 交換子を作用させる必要がある。
-2. 両側の最終反転集合は共通のサイトを含むので、それまでに反転状態になったサイトの和集合には2測定点を結ぶ経路がある。少なくとも $d+1$ サイトを含む。
-3. $XX,YY$ は初期反転集合が片側ずつ異なる測定点なので、測定点では両側合計の $X$ 交換子回数が奇数、それ以外では偶数。一度でも反転状態になった測定点以外では最低2回を要し、全体で最低 $2d$ 回。$ZZ$ では初期反転集合が両側とも空なので、一度でも反転状態になった全サイトで最低2回、全体で $2d+2$ 回。
+1. For a product state, only terms in which the two operators flip the same nonempty set of spins survive in the connected correlation. For each operator, the set of sites ever flipped grows as a connected region from the measured site. Before another site can first flip, a $ZZ$ commutator must transfer a $Z$ factor to it from a neighbor that is already flipped. An $X$ commutator must then act there.
+2. Since the final flip sets share a site, the union of all sites ever flipped contains a path between the two measured sites. It therefore contains at least $d+1$ sites.
+3. For $XX,YY$, each operator initially flips a different measured site. Thus the total number of $X$ commutators across both operators is odd at each measured site and even elsewhere. Each other site ever flipped requires at least two, giving at least $2d$ in all. For $ZZ$, both initial flip sets are empty, so every site ever flipped requires at least two, giving at least $2d+2$ in all.
 
-従って $XX$ の $4d-2$ 次までは全結合を含む項はない。$YY,ZZ$ でも $N>2d$ ならそれぞれ $4d,4d+2$ 次までない。正反対のペア $N=2d$ でその次数に全結合を含めるには、反転状態を経験するサイトがちょうど $d+1$ 個で、1本の最短経路を埋める必要がある。$d\ge3$ なら反対側に隣接する2つの未反転サイトが残り、それらを結ぶ $ZZ$ は交換子に現れない。従って $N=4,d=2$ の $YY,ZZ$ だけがこの議論の例外になる。
+Consequently, $XX$ has no term containing every bond through order $4d-2$. For $YY,ZZ$ with $N>2d$, the same holds through orders $4d,4d+2$, respectively. For an antipodal pair with $N=2d$, a term containing every bond at those orders would require precisely $d+1$ sites ever flipped, filling a single shortest path. When $d\ge3$, two neighboring sites on the opposite arc remain unflipped, so the $ZZ$ bond between them cannot appear in a commutator. The only exception to this argument occurs at $N=4,d=2$ for $YY,ZZ$.
 
-開放鎖の下界は結合が一様であることを使わない。最短経路が $d$ 辺なら、その候補次数までに寄与する開放鎖の単項式はその $d$ 辺を含む。前回の開放鎖の式では、$XX$ は経路の辺だけ、$YY,ZZ$ はそれに加えて各測定点のすぐ外側の1辺ずつまで使う。よって反対側の弧の長さが3以上なら、その内部の辺を切って、外側2辺を含む経路の寄与を取り出せる。最短経路が2本あるときは、両方を含む単項式が全結合を必要とするため、上記の $N=4$ を除いて **候補次数の係数は2経路の寄与の和**になる。
+The open-chain lower bound does not require uniform couplings. For a shortest path of $d$ edges, any contributing open-chain monomial up to the candidate order contains those $d$ edges. In the previous open-chain formulas, $XX$ uses only the path edges, whereas $YY,ZZ$ may also use the one edge immediately outside each measurement site. Thus if the opposite arc has length at least three, cutting one of its interior edges isolates the contribution of the path including both exterior edges. When there are two shortest paths, any monomial covering both would require every bond. Except for the $N=4$ case above, **the coefficient at the candidate order is therefore the sum of the two path contributions**.
 
-## $d\ge2$ の経路ごとの厳密係数
+## Exact coefficients for each path at $d\ge2$
 
-以下では1本の最短経路 $P=(v_0,\ldots,v_d)$ をとり、外側の頂点を $v_-$, $v_+$ とする。$z_v$ は初期 $Z_v$ 固有値。各辺 $e=(u,v)$ について $\kappa_e=J_e/J$、$g_e=z_u z_v$、$b_e=g_e/\kappa_e$ とし、$\Pi=\prod_{e\in P}\kappa_e^2$ とおく。経路とその両側の外側辺が全周を覆う $N=4,d=2$ は別に扱う。
+Take one shortest path $P=(v_0,\ldots,v_d)$, with exterior vertices $v_-$ and $v_+$. Let $z_v$ denote the initial eigenvalue of $Z_v$. For each edge $e=(u,v)$ define $\kappa_e=J_e/J$, $g_e=z_u z_v$, and $b_e=g_e/\kappa_e$, and set $\Pi=\prod_{e\in P}\kappa_e^2$. We treat $N=4,d=2$ separately because the path and the two exterior edges cover the entire ring.
 
 ### $XX$
 
-$m=2d$ とし、経路上の $k$ 番目の辺を $r=2k+1$ に対応させる ($k=0,\ldots,d-1$)。重み $w_r=b_e\binom{m}{r}$ を定義する。開放鎖の4つの Majorana 相関に最短移動を代入すると、
+Set $m=2d$. Associate edge $k$ of the path with $r=2k+1$ for $k=0,\ldots,d-1$, and define $w_r=b_e\binom{m}{r}$. Substitution of the shortest moves into the four open-chain Majorana correlations yields
 $$
 [t^{4d-2}]C_P^{XX}
 =\frac{\Omega^{2d}J^{2d-2}\Pi}{m^2((m-1)!)^2}
 \sum_{\substack{r<s\\r,s\ \mathrm{odd}}}w_r w_s(s-r)^2 .
 $$
-この形は、4つの二項係数を共通の $\binom{m}{r}$ に直すと得られる。Wick の2項の差は $(\sum_r w_r)(\sum_r r^2 w_r)-(\sum_r r w_r)^2$ に比例する。
+This form follows by rewriting the four binomial coefficients in terms of the common $\binom{m}{r}$. The difference of the two Wick terms is proportional to $(\sum_r w_r)(\sum_r r^2 w_r)-(\sum_r r w_r)^2$.
 
 ### $YY,ZZ$
 
-$\ell=2d+2$。経路上の $k$ 番目の辺を $r=2k+2$ に、外側の左辺と右辺を $r=0,\ell$ に対応させる。重みは $w_r=b_e\binom{\ell}{r}$。外側の両辺を $e_-,e_+$ とし、$A=\Pi\kappa_{e_-}\kappa_{e_+} z_{v_-}z_{v_+}$ とおく。このとき
+Set $\ell=2d+2$. Associate edge $k$ of the path with $r=2k+2$ and the exterior edges on the left and right with $r=0,\ell$, respectively. Define $w_r=b_e\binom{\ell}{r}$. Denote the two exterior edges by $e_-,e_+$ and set $A=\Pi\kappa_{e_-}\kappa_{e_+} z_{v_-}z_{v_+}$. Then
 $$
 \begin{aligned}
 [t^{4d}] C_P^{YY}
@@ -53,44 +55,44 @@ $$
 \end{aligned}
 $$
 
-前回の共通反転区間の和で $r=p,\ s=q+2$ とおくと、移動の重みは $(s-r)^2\binom{\ell}{r}\binom{\ell}{s}/(\ell!)^2$ になる。結合の積は、まず各経路辺を2回ずつ使い、$p>0$ なら1回分を左外側辺に、$q<2d$ なら1回分を右外側辺に置き換える。初期スピンによる符号も同じ2置換を受ける。外側の符号と結合をまとめて外に出すと、置換に対応する逆数2個が $w_r w_s$ に入る。$YY$ は $ZZ$ の両側の最初の横磁場交換子を外したものなので、$\Omega^2$ が外れ、階乗の比 $(r+s-1)(2\ell-r-s-1)$ が掛かる。
+In the earlier sum over the common interval of flipped spins, setting $r=p,\ s=q+2$ gives the move weight $(s-r)^2\binom{\ell}{r}\binom{\ell}{s}/(\ell!)^2$. For the product of couplings, first use every path edge twice. If $p>0$, replace one occurrence by the left exterior edge. If $q<2d$, replace one occurrence by the right exterior edge. The same two substitutions apply to the signs from the initial spins. Factoring out the exterior signs and couplings leaves the two reciprocal factors from the substitutions in $w_r w_s$. To obtain $YY$, remove the first transverse-field commutator on each side of $ZZ$. This removes $\Omega^2$ and introduces the factorial ratio $(r+s-1)(2\ell-r-s-1)$.
 
-## $\lambda=1/2$ でゼロにならないこと
+## Nonvanishing at $\lambda=1/2$
 
-3軸の和はいずれも、二項係数の一方の偶奇に非負の対カーネルを掛けたもの。各辺の $b_e$ は通常 $+1$、反転サイト0に接する通常辺では $-1$、継ぎ目では $-2$。従って $b_e=1$ から変わる箇所は高々2つで、減少幅の合計は高々5。
+For each axis, the sum uses binomial coefficients of one parity and a nonnegative kernel for each pair of indices. The edge factor $b_e$ normally equals $+1$, but it is $-1$ for the ordinary edge incident on flipped site 0 and $-2$ for the seam. Thus at most two entries differ from $b_e=1$, with a total decrease of at most five.
 
-**$d\ge400$ の評価。** 二項係数の長さを $L$ とする ($XX$ で $L=2d$、$YY,ZZ$ で $L=2d+2$)。変化前の片側の偶奇の総重みは $W=2^{L-1}$。$(s-r)^2$ の対の和に占める、添字 $k$ を含む全対の割合は、中心からの距離 $x=k-L/2$ を使って $\binom{L}{k}(1+4x^2/L)/W$。これは条件付き二項分布の分散 $L/4$ から従う。$YY$ では追加因子の対の加重平均が $(L-1)(L-3/2)$ で、最大値は $(L-1)^2$。従って同じ割合の上界を $10/9$ 倍すれば足りる。
+**Bound for $d\ge400$.** Let $L$ denote the binomial order (for $XX$ use $L=2d$, and for $YY,ZZ$ use $L=2d+2$). Before changing the weights, the total for one parity is $W=2^{L-1}$. In the pair sum with kernel $(s-r)^2$, the fraction contributed by pairs containing index $k$ at offset $x=k-L/2$ from the center is $\binom{L}{k}(1+4x^2/L)/W$. This follows from the conditional binomial variance $L/4$. For $YY$ the weighted mean of the extra factor over pairs is $(L-1)(L-3/2)$, and its maximum is $(L-1)^2$. Multiplying the same upper bound on the fraction by $10/9$ therefore suffices.
 
-$h=L/2$ について、中心の二項係数は $\binom{2h}{h}/4^h\le(3h+1)^{-1/2}$ となる。$h=0$ からの帰納法で、隣り合う中心係数の比 $(2h+1)/(2h+2)$ を使えばよい。中心から $x$ ずれた係数の中心に対する比は $\exp[-2x^2/(L+1)]$ 以下。これは積の各比を $(1-u)/(1+u)\le e^{-2u}$ で抑えると得られる。$(1+4x^2/L)\exp[-2x^2/(L+1)]<3/2$ なので、添字1個の割合は $XX,ZZ$ で $3/\sqrt{3h+1}$、$YY$ でその $10/9$ 倍以下。
+For $h=L/2$, the central binomial coefficient satisfies $\binom{2h}{h}/4^h\le(3h+1)^{-1/2}$. This follows by induction from $h=0$ using the ratio $(2h+1)/(2h+2)$ of successive normalized central coefficients. The ratio of the coefficient at offset $x$ to the central coefficient is at most $\exp[-2x^2/(L+1)]$, obtained by bounding each factor of the product with $(1-u)/(1+u)\le e^{-2u}$. Since $(1+4x^2/L)\exp[-2x^2/(L+1)]<3/2$, the fraction for one index in $XX,ZZ$ is at most $3/\sqrt{3h+1}$, and for $YY$ it is at most $10/9$ times that bound.
 
-変化前の対の和を $S_0>0$ とし、変化した添字の割合に減少幅を掛けた和を $\eta$ とする。$d\ge400$ なら $\eta\le50/(3\sqrt{3h+1})<1$。各対の変化を一次の減少と非負の二次項に分けると、変化後の和の下界は正の $(1-\eta)S_0$ となる。従って1経路なら非ゼロで、2経路でも $XX$ は正の寄与の和になる。
+Let $S_0>0$ be the original pair sum and $\eta$ the sum of the fractions for changed indices weighted by their respective decreases. For $d\ge400$ we have $\eta\le50/(3\sqrt{3h+1})<1$. Writing the change for each pair as a linear decrease and a nonnegative quadratic term gives the positive lower bound $(1-\eta)S_0$ on the new sum. Thus a single path gives a nonzero contribution, and for two paths $XX$ is a sum of positive contributions.
 
-$YY,ZZ$ の2経路で符号が異なるのは、サイト0が継ぎ目を含む弧の内部にあり、測定点のすぐ隣にいる場合。その場合、継ぎ目を含まない弧の外側にサイト0があるため、そちらの $A$ は負で $|A|\ge1/2$。その弧で変化する重みは外側の端1個だけなので、$\eta\le (20/3)(1+L)/2^{L-1}<1/5$。一方、継ぎ目を含む弧では $A=1/4$。対の重みが増えるのは $-1,-2$ の両方を含む対だけで、その増分は元の対の重み1個分。これは $\eta S_0/5$ 以下なので、継ぎ目を含む弧の和は $6S_0/5$ 未満。したがって絶対値は前者が $2S_0/5$ より大きく、後者が $3S_0/10$ より小さい。相殺しない。
+For $YY,ZZ$ the two paths have opposite signs only when site 0 lies inside the arc containing the seam, immediately adjacent to a measured site. Site 0 is then exterior to the arc without the seam, so for that arc $A$ is negative with $|A|\ge1/2$. Only one exterior end weight changes on this arc, giving $\eta\le (20/3)(1+L)/2^{L-1}<1/5$. On the arc containing the seam, $A=1/4$. The only pair whose weight increases is the one containing both $-1,-2$, and the increase equals its original weight. This is at most $\eta S_0/5$, so the sum for the arc containing the seam is less than $6S_0/5$. The first contribution therefore has magnitude greater than $2S_0/5$, and the second has magnitude less than $3S_0/10$. Cancellation is impossible.
 
-**$2\le d<400$ の全検査。** 経路の係数が参照するのは経路と両外側辺だけ。最短経路が1本の場合は、反対側の弧に3辺以上あるので、$N=2d+1$ のリングで弧の開始点を全て動かせば、サイト0が係数に影響する配置を網羅する。サイト0がこの範囲外ならすべての重みと外側の符号が正。最短経路が2本の場合は $N=2d$ で各正反対ペアの2弧を足す。`coefficients.py` は共通因子を除いた整数の和を計算し、1経路の479,988条件と2経路の239,391条件で非ゼロを確認した。この検査での2経路は $d\ge3$。
+**Exhaustive check for $2\le d<400$.** A path coefficient depends only on the path and its two exterior edges. With a unique shortest path, the other arc has at least three edges. Varying the starting point on a ring of size $N=2d+1$ therefore covers all placements in which site 0 affects the coefficient. If site 0 is outside this range, all weights and exterior signs are positive. With two shortest paths, we sum the two arcs for every antipodal pair at $N=2d$. The script `coefficients.py` evaluated the integer sums after removing common factors and verified nonvanishing in 479,988 single-path cases and 239,391 two-path cases. The two-path check covers $d\ge3$.
 
-## 隣接ペアと4サイトの正反対ペア
+## Adjacent pairs and antipodal pairs on four sites
 
-隣接ペアの結合を $K$、左右の外側結合を $K_-,K_+$ とし、対応する初期 $ZZ$ 固有値の積を $g,g_-,g_+$ とする。$\tau=g(K_-g_-+K_+g_+)/K$ とおくと、先頭候補の係数は
+Let $K$ be the bond strength for an adjacent pair and $K_-,K_+$ the exterior strengths on its left and right. Write the corresponding initial $ZZ$ eigenvalues as $g,g_-,g_+$. With $\tau=g(K_-g_-+K_+g_+)/K$, the candidate leading coefficients are
 $$
 -\frac{\Omega^2 K^2(6+5\tau)}{24},\qquad
 \frac{g\Omega^2 K^2(6+5\tau)}{24},\qquad
 \frac{g\Omega^4 K^2(2+3\tau)}{72}
 $$
-で、順に $XX,YY,ZZ$ の $4,4,6$ 次。$YY,ZZ$ は開放鎖の共通反転区間3通りから出る。$XX$ では2次に結合交換子が足りない。4次では、共通の反転集合が測定点の両方なら $+\Omega^2 K^2/4$、片方だけならそれぞれ $-\Omega^2 K^2/4-5\Omega^2K K_\pm gg_\pm/24$ が寄与し、合計が上の式になる。各候補次数に使える結合交換子は高々2回なので、三角形でも全周の項はない。$\lambda=1/2$ では $\tau$ は半整数で、両括弧ともゼロにならない。
+for $XX,YY,ZZ$ at orders $4,4,6$, respectively. The $YY,ZZ$ formulas follow from the three possible common flip intervals in the open chain. For $XX$ there are too few bond commutators at second order. At fourth order the common flip set contributes $+\Omega^2 K^2/4$ if it contains both measured sites and $-\Omega^2 K^2/4-5\Omega^2K K_\pm gg_\pm/24$ for each choice of a single measured site. Summing gives the stated formula. Each candidate order permits at most two bond commutators, so even a triangle has no term spanning the entire ring. At $\lambda=1/2$, $\tau$ is a multiple of one half, so neither parenthesis vanishes.
 
-$N=4,d=2$ は状態ベクトルの厳密展開で処理する。$\Omega=1,J=0.7,\lambda=1/2$ での結果は次の通り。同じ次数では $\Omega,J$ のべきが3軸ごとに固定されるため、非ゼロの一様な $\Omega,J$ にも拡張できる。
+We handle $N=4,d=2$ by an exact state-vector expansion. The table shows the results for $\Omega=1,J=0.7,\lambda=1/2$. At each given order the powers of $\Omega,J$ are fixed for each axis, so nonvanishing extends to arbitrary uniform nonzero $\Omega,J$.
 
-| ペア | $XX$ の $t^6$ | $YY$ の $t^8$ | $ZZ$ の $t^{10}$ |
+| Pair | $XX$ at $t^6$ | $YY$ at $t^8$ | $ZZ$ at $t^{10}$ |
 |:---|---:|---:|---:|
 | $02$ | $-49/600$ | $-2401/153600$ | $-2401/3840000$ |
 | $13$ | $+49/600$ | $+98441/19200000$ | $+2401/19200000$ |
 
-2経路に割り振れる項を引くと、全周の残差は $XX$ でゼロ、$YY$ で $\mp2401/230400$、$ZZ$ で $\mp2401/5760000$（上の行が負）。4サイトではこの残差を足す必要がある。
+After subtracting the terms assigned to the two paths, the residual from the entire ring is zero for $XX$, and for $YY$ it is $\mp2401/230400$, while for $ZZ$ it is $\mp2401/5760000$ (negative in the first row). This residual must be included for four sites.
 
-## 結合を調整すると実際に相殺する
+## Cancellation by tuning the coupling
 
-$N=8$ の正反対ペア $(0,4)$ には、通常の4辺経路と継ぎ目を通る4辺経路がある。係数式は
+For $N=8$, antipodal pair $(0,4)$ has one ordinary four-edge path and another four-edge path through the seam. The coefficients are
 $$
 \begin{aligned}
 [t^{16}] C_{04}^{YY} &= \frac{\Omega^8 J^8}{348364800}(745\lambda^2-302\lambda-23),\\
@@ -98,17 +100,17 @@ $$
 \end{aligned}
 $$
 
-| 軸 | 相殺する弱結合 $\lambda$ | 相殺前の候補 | 根で最初に現れる項 ($\Omega=1,J=0.7$) |
+| Axis | Weak-link strength $\lambda$ at cancellation | Candidate power | First surviving power at the root ($\Omega=1,J=0.7$) |
 |:---|---:|---:|---:|
 | $YY$ | $0.470926088522\ldots$ | $t^{16}$ | $t^{18}$ |
 | $ZZ$ | $0.497654035923\ldots$ | $t^{18}$ | $t^{20}$ |
 
-各値は対応する二次式の正根で、$YY$ が $(151+32\sqrt{39})/745$、$ZZ$ が $(39+16\sqrt{11})/185$。$\lambda=1/2$ の $ZZ$ でも2経路は逆符号で、継ぎ目を通る寄与は通常経路の $-85/86$ 倍。合計に通常経路の $1/86$ が残る。複数の最短経路が相関に寄与する先例には Rydberg 系での短時間展開がある。今回の符号と相殺点は、端点を1つ反転した初期状態と静的な弱結合に対する計算結果である。 [Wang ほか、2024](https://arxiv.org/abs/2311.01785)
+Each value is the positive root of its quadratic, with $YY$ giving $(151+32\sqrt{39})/745$ and $ZZ$ giving $(39+16\sqrt{11})/185$. Even at $\lambda=1/2$, the $ZZ$ path contributions have opposite signs. The path through the seam contributes $-85/86$ times the ordinary path contribution, leaving $1/86$ of the ordinary contribution in the sum. Short-time expansions for Rydberg systems provide a precedent for several shortest paths contributing to a correlation. The signs and cancellation points here are for an initial state with one endpoint flipped and a static weak link. See [Wang et al., 2024](https://arxiv.org/abs/2311.01785).
 
-正反対のペアの $XX$ は、どの $0<\lambda\le1$ でも先頭項が残る。サイト0が継ぎ目側の弧の内部にある場合、通常弧の重みはすべて正。両弧の座標を揃えると、対ごとの係数に $1+\lambda^2b_rb_s$ が掛かる。継ぎ目側の $b_r$ は $1,-1,-1/\lambda$ のいずれかなので、この因子は常に非負で、2つの負の重みの対では正。サイト0が測定点そのものなら、両弧の座標をサイト0から始める。全重みが正の場合の対の和を $V_0$、そのうち最初の添字を含む対の和を $D_0$ とすると、両弧の合計は $(1+\lambda^2)V_0-(2+\lambda+\lambda^2)D_0$ に比例する。$D_0/V_0=(m^2-3m+4)/2^{m-1}$ は $d=2,3$ で $1,11/16$、$d\ge4$ で $11/32$ 以下。一方 $(1+\lambda^2)/(2+\lambda+\lambda^2)$ は $2/5$ より大きく $1/2$ 以下なので、一致しない。
+For antipodal pairs, the leading $XX$ term survives for every $0<\lambda\le1$. If site 0 lies inside the arc containing the seam, all weights on the ordinary arc are positive. Aligning the coordinates of the two arcs multiplies each pair coefficient by $1+\lambda^2b_rb_s$. On the seam arc, $b_r$ takes one of the values $1,-1,-1/\lambda$, so this factor is always nonnegative and is positive for the pair of negative weights. If site 0 is itself measured, start both arc coordinates at site 0. Let $V_0$ be the pair sum with all weights positive and $D_0$ the partial sum for pairs containing the first index. The total over the two arcs is proportional to $(1+\lambda^2)V_0-(2+\lambda+\lambda^2)D_0$. The ratio $D_0/V_0=(m^2-3m+4)/2^{m-1}$ for $d=2,3$ takes the values $1,11/16$, respectively, and for $d\ge4$ it is at most $11/32$. Meanwhile $(1+\lambda^2)/(2+\lambda+\lambda^2)$ is greater than $2/5$ and at most $1/2$, so the ratios cannot coincide.
 
-## 独立検算
+## Independent checks
 
-- `python -B coefficients.py` は一般証明の有限部分を実行する。
-- `python -B verify.py` は既存の計算基底での整数ハミルトニアンべきによる直接展開を使い、$\lambda=1/2$ の $N=3,\ldots,12$ の全ペア・3軸、855条件（正反対ペアの60条件を含む）を厳密に照合する。$N=5,\ldots,12$ の $d\ge2$ の624条件では経路の係数式とも一致した。$N=4,6,8,10$ の正反対ペアでは結合を切った系を別途計算し、経路の和と全周の残差を確認する。
-- 相殺例では、有理数の $\lambda$ を21通り使って20次までの係数を厳密に決めた。$t^n$ の係数の $\lambda$ に関する次数は高々 $n$。先頭候補の二次式は有理数上で既約で、次の偶数次数の係数をその二次式で割った余りはゼロにならない。従って表に示した次の偶数次数が厳密な先頭次数になる。
+- `python -B coefficients.py` runs the finite part of the general proof.
+- `python -B verify.py` uses the existing direct computational-basis expansion in powers of the integer-scaled Hamiltonian. For $\lambda=1/2$ and $N=3,\ldots,12$ it checks all pairs and three axes exactly, covering 855 cases including 60 antipodal cases. For $N=5,\ldots,12$ with $d\ge2$, all 624 cases also agreed with the path formulas. For antipodal pairs at $N=4,6,8,10$ it separately computes systems with a bond cut to check the sum over paths and the residual from the entire ring.
+- For the cancellation example, we used 21 rational values of $\lambda$ to determine the coefficients exactly through order 20. The coefficient of $t^n$ has degree in $\lambda$ at most $n$. The candidate leading quadratic is irreducible over the rationals, and dividing the coefficient of the next even order by this quadratic leaves a nonzero remainder. Thus the next even order in the table is the exact leading order at the root.

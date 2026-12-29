@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these simulations, data or verification scripts, please cite this release."
+type: software
+title: "Four-qubit dynamics on an open chain and a closed ring"
+version: "0.3.0"
+date-released: "2026-12-30"
+authors:
+  - family-names: Tono
+    given-names: Riku
+repository-code: "https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics"
+url: "https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0.3.0"
+license: MIT
+abstract: >-
+  How does adding a single bond change the dynamics of a four-qubit
+  Ising chain? Two fixed Hamiltonians evolve the same initial state,
+  with no bond switching or quench. The simulations compare state
+  distance, site occupations and connected Pauli correlations.
+  Similar normalized occupation profiles can coexist with substantial
+  differences in one-body expectations and two-body correlations.
+  Extensions examine weak links, short-time distance laws, phase
+  alignment and sensitivity to preparation errors. A separate study
+  asks how many measurements identify all six edges of an unknown
+  labeled four-qubit graph. With independent 5% readout errors and a
+  fixed schedule, the certified range for 95% success on every graph
+  is 53 to 99 shots. This release includes English reports, numerical
+  data, Python scripts and certificates, with links to the original
+  July and August reproduction packages.
+keywords:
+  - quantum dynamics
+  - transverse-field Ising model
+  - spin chains
+  - exact diagonalization
+  - connected correlations
+  - graph identification
+  - reproducible research

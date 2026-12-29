@@ -1,6 +1,17 @@
-# Four-qubit open chain vs. closed ring, no switch, no quench
+# Four-qubit dynamics on an open chain and a closed ring
 
-**One-paragraph summary.** This package records a direct numerical comparison of two fixed four-qubit topologies — an open chain and a closed ring — evolved from the same initial state `|0000>` under time-independent Hamiltonians, with no bond switching and no quench at any time. Three families of observables are compared: the global state distance, the site-resolved local occupation response `R_i(t)=<n_i>`, and one-body plus two-body Pauli correlations. The central observation is that **at times where the normalized local occupation distributions of the two topologies are close, large differences still remain in the one-body expectations and in the two-body connected correlations.** However, we do **not** claim that this finite set of observables accounts for the full state difference: the one-body-plus-connected feature distance is a distance between finitely many measured quantities, not a reconstruction of the state distance.
+[Experiment index](experiments/README.md) · [Reproduction guide](#11-how-to-reproduce-and-audit) · [Citation](CITATION.cff) · [日本語の概要](ja/README.md) · [日本語の実験目次](experiments/README_ja.md)
+
+**What changes when a single bond closes the chain?** Starting from `|0000>`, we evolve two four-qubit systems under fixed Hamiltonians. One is an open chain. The other has one extra bond between sites 3 and 0. Both keep their bonds throughout the run, with no switching or quench.
+
+**Similar occupation profiles can hide large differences in correlations.** Even when the normalized site occupations nearly agree, the one-body Pauli expectations and connected two-body correlations can differ substantially. We also compute the distance between the full states. The distance between the measured features alone does not reconstruct that state distance.
+
+| Study | Reports and code |
+| --- | --- |
+| Four-qubit baseline, sections 1–13 | [Simulation](experiments/baseline-2026-07-20/RUN_RESULTS.md) · [Occupations](experiments/baseline-2026-07-20/LOCAL_RESPONSE_ANALYSIS_REPORT.md) · [Correlations](experiments/baseline-2026-07-20/CORRELATION_ANALYSIS_REPORT.md) · [July package](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0.1.0-n4-fixed) |
+| Weak links and symmetry, sections 14–18 | [Seven reports](#18-extension-artifacts-audit-status-and-updated-boundary) · [August package](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0%2C2) |
+| Endpoint fields, distance laws and phase alignment, sections 19–31 | [Experiment reports and run commands](experiments/README.md) |
+| Finite-shot identification of 64 labeled graphs, section 32 | [Measurement design and replay](experiments/Fable-Codex-2026-11-13/REPORT.md) · [Proof notes](experiments/Fable-Codex-2026-11-13/AUDIT.md) |
 
 ---
 
@@ -260,6 +271,8 @@ Exact-diagonalization agreement, step-size convergence, norm conservation, Hermi
 
 ## 11. How to reproduce and audit
 
+For the **July baseline**, download the named ZIP and its SHA-256 file from the [baseline release](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0.1.0-n4-fixed). Verify the checksum, extract the ZIP and run the commands below in the directory containing `verify_reproduction.py`. The [August analyses](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0%2C2) have their own package and verification instructions. For the November studies, use the [experiment index](experiments/README.md) in this checkout.
+
 Tested with Python 3.14.5, NumPy 2.5.0, and Rust/Cargo 1.97.0. NumPy is pinned in `requirements.txt`; Cargo crates are included in `vendor/`, so the Rust stages do not require network access.
 
 ```text
@@ -272,17 +285,15 @@ On macOS/Linux, use `.venv/bin/python` instead. The verifier creates a clean tem
 
 The Rust binary produces the time series and state distances at both step sizes; the Python scripts produce the modal, local-response, and correlation analyses. The modal audit uses exact diagonalization with degenerate eigenspaces grouped before ranking. Cargo/test PASS results are recorded by the verifier and are not hard-coded into the numerical CSV audit.
 
-Everything needed to re-run is in the archive:
-
-- `four_qubit_direct_open_closed_two_body_correlation_reproducible_2026-07-20.zip`
+Under **Assets**, choose `four_qubit_direct_open_closed_two_body_correlation_reproducible_2026-07-20.zip`.
 
 ## 12. Key output files
 
-**Reports**
+**Reports in the July package**
 
-- `four_qubit_direct_open_closed_RUN_RESULTS.md` — run conditions, state distance, fidelity, step-size and exact audits
-- `LOCAL_RESPONSE_ANALYSIS_REPORT.md` / `four_qubit_local_response_analysis_REPORT.md` — local response `R_i(t)`, maximum-position statistics, modal decomposition
-- `CORRELATION_ANALYSIS_REPORT.md` — one-body and two-body Pauli correlations, channel distances, symmetry audit, eigenspace-pair reconstruction
+- [`RUN_RESULTS.md`](experiments/baseline-2026-07-20/RUN_RESULTS.md) — run conditions, state distance, fidelity, step-size and exact audits
+- [`LOCAL_RESPONSE_ANALYSIS_REPORT.md`](experiments/baseline-2026-07-20/LOCAL_RESPONSE_ANALYSIS_REPORT.md) — local response `R_i(t)`, maximum-position statistics, modal decomposition
+- [`CORRELATION_ANALYSIS_REPORT.md`](experiments/baseline-2026-07-20/CORRELATION_ANALYSIS_REPORT.md) — one-body and two-body Pauli correlations, channel distances, symmetry audit, eigenspace-pair reconstruction
 
 **State and mode CSVs**
 
@@ -446,9 +457,9 @@ Only two additional initial states were introduced, with all Hamiltonian, grid, 
 
 | initial state | E_RMS at lambda=0 | E_RMS at lambda=1 | Q03 at lambda=0.05 | Q03 at lambda=1 | state-distance RMS at lambda=1 |
 |---|---:|---:|---:|---:|---:|
-| `|0000>` | 0.084838 | 0.000000 | 0.235105 | 0.451198 | 0.393869 |
-| `|1000>` | 0.247139 | 0.249492 | 0.020359 | 0.109157 | 0.457350 |
-| `|0100>` | 0.275810 | 0.249492 | 0.020359 | 0.109157 | 0.457350 |
+| $\lvert0000\rangle$ | 0.084838 | 0.000000 | 0.235105 | 0.451198 | 0.393869 |
+| $\lvert1000\rangle$ | 0.247139 | 0.249492 | 0.020359 | 0.109157 | 0.457350 |
+| $\lvert0100\rangle$ | 0.275810 | 0.249492 | 0.020359 | 0.109157 | 0.457350 |
 
 For `|1000>`, `E_RMS` rises slightly rather than being suppressed, while `Q03` is nonmonotonic and remains below the `|0000>` curve at every defined `lambda`. For `|0100>`, `E_RMS` decreases from a larger open-endpoint value. Both asymmetric single-site states reach the same three endpoint values at `lambda=1`, but equality of these selected metrics is not equality of the full states.
 
@@ -488,15 +499,15 @@ The operator identities have zero matrix residual. Stored-array residuals are `4
 
 All extension stages report **PASS** for their numerical audits and independent regeneration checks. The sealed baseline and previously completed stage artifacts were hash-checked before and after the relevant work and were not modified.
 
-Primary local reports:
+The seven reports below are also in the `analysis/` directory of the [August reproduction package](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0%2C2).
 
-- [Weak-link sweep](C:/Users/yauki/Documents/Codex/2026-08-17/pe/outputs/four_qubit_weak_link_sweep_2026-08-17/weak_link_sweep/REPORT.md)
-- [Pair-space redistribution](C:/Users/yauki/Documents/Codex/2026-08-17/pe/outputs/four_qubit_weak_link_sweep_2026-08-17/pair_space_redistribution/REPORT.md)
-- [Signed versus squared differences](C:/Users/yauki/Documents/Codex/2026-08-17/vs/outputs/signed_vs_squared/REPORT.md)
-- [End–interior contrast versus seam concentration](C:/Users/yauki/Documents/Codex/2026-08-17/vs/outputs/end_interior_vs_seam/REPORT.md)
-- [`|1000>` comparison](C:/Users/yauki/Documents/Codex/2026-08-17/vs/outputs/initial_1000_three_metric_comparison/REPORT.md)
-- [`|0100>` three-state comparison](C:/Users/yauki/Documents/Codex/2026-08-17/vs/outputs/initial_0100_three_state_comparison/REPORT.md)
-- [Antiunitary symmetry explanation](C:/Users/yauki/Documents/Codex/2026-08-17/vs/outputs/symmetry_explanation_1000_0100/REPORT.md)
+- [Weak-link sweep](experiments/extensions-2026-08-17/weak_link_sweep.md)
+- [Pair-space redistribution](experiments/extensions-2026-08-17/pair_space_redistribution.md)
+- [Signed versus squared differences](experiments/extensions-2026-08-17/signed_vs_squared.md)
+- [End–interior contrast versus seam concentration](experiments/extensions-2026-08-17/end_interior_vs_seam.md)
+- [`|1000>` comparison](experiments/extensions-2026-08-17/initial_1000_three_metric_comparison.md)
+- [`|0100>` three-state comparison](experiments/extensions-2026-08-17/initial_0100_three_state_comparison.md)
+- [Antiunitary symmetry explanation](experiments/extensions-2026-08-17/symmetry_explanation_1000_0100.md)
 
 The added results support only finite-`N=4`, finite-time, sampled-`lambda`, selected-observable statements under the stated Hamiltonian and initial states. They do not establish a continuous topology change, a phase transition, transport, information flow, correlation transfer, causation, entanglement, a general initial-state law, or thermodynamic-limit behavior. In particular, a larger squared contribution is not restated as a larger signed correlation, and suppression of `E` is not treated as identification of the full state with a ring state.
 
@@ -806,6 +817,6 @@ The comparison extends to all $2^6=64$ labeled graphs on four sites. Each indepe
 
 At $p=5\%$, the 99-shot design measures Z at $t=2.122$ for 88 shots and at $t=3.531$ for 11. The decoder sums a fixed bias and the integer scores for each observed bit string, then returns the unique highest-scoring graph. Counting ties as failures, the worst-case error probability is at most **4.999064%**. The certificate uses rational probability bounds and integer convolution to account for overlaps between competing graphs' error events. [99-shot design, decoder, and certificates](experiments/Fable-Codex-2026-11-13/Codex/four_qubit_p5_99_audit.zip)
 
-The lower bound covers the full continuous time window. With 52 shots, if the true graph lacks only edge $23$, the probabilities of outputting six particular rival graphs must sum to at least **5.2736919284%** to meet the 95% success requirement on those rivals. Those six outputs are mutually exclusive and already exceed the 5% error allowance on the true graph. The same bound rules out fewer shots because a decoder could ignore any extra observations. [Derivation and replay commands (Japanese)](experiments/Fable-Codex-2026-11-13/REPORT.md)
+The lower bound covers the full continuous time window. With 52 shots, if the true graph lacks only edge $23$, the probabilities of outputting six particular rival graphs must sum to at least **5.2736919284%** to meet the 95% success requirement on those rivals. Those six outputs are mutually exclusive and already exceed the 5% error allowance on the true graph. The same bound rules out fewer shots because a decoder could ignore any extra observations. [Derivation and replay commands](experiments/Fable-Codex-2026-11-13/REPORT.md)
 
-The experiment folder also contains the original graph-enumeration and finite-shot search scripts, Monte Carlo counts, and earlier certificates. [Experiment files](experiments/Fable-Codex-2026-11-13) · [Monte Carlo counts by graph](experiments/Fable-Codex-2026-11-13/Codex/graph_success_counts.csv)
+The experiment folder also contains English versions of the graph-enumeration and finite-shot search scripts, Monte Carlo counts and earlier certificates. [Experiment files](experiments/Fable-Codex-2026-11-13) · [Monte Carlo counts by graph](experiments/Fable-Codex-2026-11-13/Codex/graph_success_counts.csv)

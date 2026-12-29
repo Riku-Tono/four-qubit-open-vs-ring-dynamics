@@ -1,7 +1,9 @@
-# 直線4サイトのスペクトル機構と初期角度誤差の検証条件
+[日本語](PROTOCOL_ja.md)
 
-- 前回と同じ直線4サイト、\(\Omega=1, J=0.7\)、端点場ゼロの時間非依存ハミルトニアンを使う。基準状態は前回の `selection.json` から主下限0.05で選ばれた角度を全精度で読み込む。
-- 占有率はエネルギー差ごとの係数を固有状態の行列要素から求める。同一のエネルギー差を持つ遷移の複素係数は先に合計する。支配周波数を残した波形と、非支配成分を加除した波形を比較する。成分の加除は係数の寄与を調べる診断とし、角度誤差の検証では各初期状態を同じハミルトニアンでそのまま発展させる。
-- 鏡映を保つ誤差では、端の \(\delta\theta,\delta\phi\) と内側の \(\delta\theta,\delta\phi\) の4軸を独立に \(\{-0.05,-0.01,0,0.01,0.05\}\) rad とする。無誤差を含め625条件。さらに、各サイトの片方の角だけを \(\pm0.01,\pm0.05\) rad ずらす32条件で鏡映を崩す。いずれも再最適化を行わない。
-- 前回の時間外検証の24窓をそのまま使用する。\([64\pi,256\pi]\) を幅 \(8\pi\) で分けた区間で、時刻刻みは前回と同じ約0.002。各窓で全6ペアの円平均位相差とPLV、各サイトの半振幅と最小包絡、4サイト共通の包絡有効率を求める。基準状態と、各誤差の種類・大きさ・振幅下限ごとの指標別最悪条件は、刻みを半減して検算する。
-- 振幅下限 \(g=0.025,0.05,0.10\) と前回の合格条件を維持する。全サイトの半振幅が \(g\) 以上、4サイトの包絡が同時に \(g\) 以上の時刻が90%以上、その時刻に基づく全6ペアの円平均位相差が \(\pm15^\circ\) 以内、PLVが0.95以上。時刻の平均には前回と同じ台形重みを使う。
+# Protocol for testing the spectral mechanism and angle errors on the four-site open chain
+
+- Use the same time-independent four-site open-chain Hamiltonian with $\Omega=1$, $J=0.7$, and zero endpoint fields. Load the reference angles selected at the primary floor of 0.05 at full precision from the previous `selection.json`.
+- For each occupation, use eigenstate matrix elements to calculate the coefficient of each energy gap. Sum complex coefficients for transitions with the same gap before analysis. Compare waveforms retaining the dominant frequency with waveforms obtained by adding or removing weaker components. Use these changes only to diagnose how the coefficients contribute. For the actual angle-error tests, evolve each initial state directly under the same Hamiltonian.
+- For mirror-preserving errors, independently choose $\delta\theta,\delta\phi$ for the endpoints and $\delta\theta,\delta\phi$ for the interior sites from $\{-0.05,-0.01,0,0.01,0.05\}$ rad. This gives 625 cases including zero error. Break mirror symmetry in 32 further cases by shifting one angle at one site by $\pm0.01$ or $\pm0.05$ rad. Do not reoptimize.
+- Reuse the 24 held-out windows of width $8\pi$ covering $[64\pi,256\pi]$ with the previous time step of approximately 0.002. In each window, compute the circular mean phase difference and PLV for all six pairs, the half-amplitude and minimum envelope at each site, and the fraction of time that the envelope condition holds at all four sites. Halve the time step to check the reference state and the worst cases for each metric by error type, magnitude, and amplitude floor.
+- Keep the previous amplitude floors $g=0.025,0.05,0.10$ and pass criteria. Require half-amplitudes of at least $g$ at all sites, envelopes simultaneously at or above $g$ for at least 90% of the window, and, over those valid times, circular mean phase differences within $\pm15^\circ$ and PLV of at least 0.95 for all six pairs. Use the same trapezoidal weights for time averages.

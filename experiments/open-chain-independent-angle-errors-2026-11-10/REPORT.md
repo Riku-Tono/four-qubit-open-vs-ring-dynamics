@@ -1,20 +1,22 @@
-# 直線4サイトの同位相振動に対する独立な初期角度誤差
+[日本語](REPORT_ja.md)
 
-2026年11月10日。直線4サイトの時間非依存ハミルトニアン \(H=\frac12\sum_i X_i+0.35\sum_{i=0}^2 Z_i Z_{i+1}\) と、前回の主下限0.05で選ばれた純粋積状態を用いた。基準の局所角は端 \((\theta,\phi)=(1.028786494,-0.012330901)\)、内側 \((0.848414368,-0.010692994)\) rad。計算には保存済みの全精度を使用した。
+# Independent initial-angle errors in the in-phase oscillations of a four-site open chain
 
-## 誤差の与え方と判定
+10 November 2026. We used the time-independent open-chain Hamiltonian $H=\frac12\sum_i X_i+0.35\sum_{i=0}^2 Z_i Z_{i+1}$ and the pure product state selected at the previous primary floor of 0.05. The reference local angles are $(\theta,\phi)=(1.028786494,-0.012330901)$ at the endpoints and $(0.848414368,-0.010692994)$ rad in the interior. Computations used the saved full-precision values.
 
-8角度に誤差を同時に加え、初期状態の再最適化は行わなかった。各半幅 \(r\) について、8成分を独立に \(\pm r\) にした頂点から鏡映を保つ16点を除いた240点と、8成分を独立に \([-r,r]\) から抽出した一様標本256点を調べた。全段階で同じ誤差方向を使用した。一様標本では実際の最大偏差 \(\lVert\delta\rVert_\infty\) は半幅より小さく、CSVには両方を記録した。頂点と一様標本の混合比率は、検証した点の中での割合である。
+## Error model and criteria
 
-前回と同じ \([64\pi,256\pi]\) の幅 \(8\pi\) の24窓を使用した。各下限 \(g=0.025,0.05,0.10\) で、全サイトの占有率の半振幅が \(g\) 以上、4サイトの包絡が同時に \(g\) 以上の時刻が90%以上、その有効時刻で全6ペアの円平均位相差が \(\pm15^\circ\) 以内、PLV が0.95以上なら合格とした。閾値付近の判定は時間刻みを約0.01から0.002に細かくして再計算した。半幅の順序、候補の選び方、細分条件は [PROTOCOL.md](PROTOCOL.md) に記載した。
+We perturbed all eight angles simultaneously without reoptimizing the initial state. For each half-width $r$, we independently assigned $\pm r$ to the eight components and excluded the 16 mirror-preserving vertices, leaving 240 vertices. We also tested 256 uniform samples with independent components drawn from $[-r,r]$. Each step used the same error directions. For uniform samples the actual maximum offset $\lVert\delta\rVert_\infty$ was smaller than the half-width. The CSV records both. The combined rate for vertices and uniform samples describes only the points tested.
 
-支配線の比較には \(\omega_*=0.502392496\) を全条件で追跡した。サイト別に複素係数の振幅・位相と、正周波数係数の二乗和に占める割合 \(\lvert c_i(\omega_*)\rvert^2/\sum_{\omega>0}\lvert c_i(\omega)\rvert^2\) を保存した。位相差はサイト番号の小さい方から大きい方を引く向き。
+We reused the 24 windows of width $8\pi$ covering $[64\pi,256\pi]$. For each floor $g=0.025,0.05,0.10$, all occupation half-amplitudes had to reach $g$ and all four envelopes had to reach $g$ simultaneously for at least 90% of the window. Over these valid times, all six pairs needed circular mean phase differences within $\pm15^\circ$ and phase-locking values (PLV) of at least 0.95. Near thresholds we refined the time step from about 0.01 to 0.002. [PROTOCOL.md](PROTOCOL.md) specifies the sequence of half-widths, candidate selection, and refinement criteria.
 
-## 最初の不合格は ±0.10 rad の頂点で観測
+We tracked the dominant line $\omega_*=0.502392496$ in every case. For each site we saved the complex coefficient's magnitude and phase, and its share of the sum of squared positive-frequency coefficient magnitudes, $\lvert c_i(\omega_*)\rvert^2/\sum_{\omega>0}\lvert c_i(\omega)\rvert^2$. We subtract the phase at the higher-numbered site from the phase at the lower-numbered site.
 
-**±0.01、±0.05、±0.075 rad では各496条件が、3下限すべてで24/24窓に合格した。** 初めて不合格を観測した段階は3下限とも **±0.10 rad**。鏡映を崩す頂点6条件でPLVが0.95を下回った。この段階では全条件・全窓で包絡の有効率が100%で、平均位相差と半振幅は基準内だった。一様標本での初検出は半幅0.125 radの `w0.125-u125`。実際の最大角度偏差は0.12340 rad、合格は22/24窓、最小PLVは0.94908だった。
+## First failures at vertices with offsets of ±0.10 rad
 
-| 誤差半幅 rad | 24窓すべて合格した頂点 / 240 | 24窓すべて合格した一様標本 / 256 | 合算の割合 | 最大平均位相差の絶対値 | 最小PLV | 最小包絡 |
+**At ±0.01, ±0.05, and ±0.075 rad, all 496 cases at each step passed 24/24 windows at all three floors.** The first observed failures at all three floors occurred at **±0.10 rad**. PLV fell below 0.95 at six mirror-breaking vertices. At this step, every case and window had 100% envelope coverage, and mean phase differences and half-amplitudes met their criteria. The first failure among uniform samples was `w0.125-u125` at half-width 0.125 rad. Its actual maximum angle offset was 0.12340 rad. It passed 22/24 windows with a minimum PLV of 0.94908.
+
+| Half-width (rad) | Vertices passing all 24 windows / 240 | Uniform samples passing all 24 / 256 | Combined fraction | Max. absolute mean phase difference | Min. PLV | Min. envelope |
 |--:|--:|--:|--:|--:|--:|--:|
 | 0.010 | 240 | 256 | 100% | 0.479° | 0.998816 | 0.234386 |
 | 0.050 | 240 | 256 | 100% | 2.382° | 0.984502 | 0.202029 |
@@ -27,51 +29,51 @@
 | 0.250 | 10 | 136 | 29.44% | 26.238° | 0.539045 | 0.006169 |
 | 0.300 | 4 | 84 | 17.74% | 63.946° | 0.174680 | 0.000049 |
 
-3下限で全窓合格の条件数は一致した。位相差・PLV・包絡の欄は主下限0.05における全候補・全窓の最悪値で、別の候補や窓から取ることがある。0.30 radまでに全下限で不合格が見つかったため、0.40・0.50 rad の追加段階は使わなかった。0.075 rad の全合格と0.10 rad の初検出は、試した半幅と496方向についての数値結果であり、連続した8次元領域の保証には使えない。
+The counts passing every window agreed across the three floors. The phase difference, PLV, and envelope columns give the worst values across all candidates and windows at the primary floor of 0.05. These values can come from different candidates or windows. Because we saw failures at all floors by 0.30 rad, we omitted the optional 0.40 and 0.50 rad steps. The pass at 0.075 rad and first failure at 0.10 rad apply only to the tested half-widths and 496 directions. They provide no guarantee over a continuous eight-dimensional region.
 
-![固定した誤差方向を拡大したときの全窓合格率、位相差、PLV、包絡、有効率。](sweep.png)
+![Fraction passing all windows, phase difference, PLV, envelope, and coverage as the fixed error directions are scaled.](sweep.png)
 
-## 初回不合格の原因は非支配成分による位相の揺れ
+## Phase fluctuations from weaker components explain the first failures
 
-初検出の6条件のうち合格窓数が最少だった代表 `w0.100-c090` の角度誤差を、サイト0から3の順に示す。
+Among the six first failures, `w0.100-c090` had the fewest passing windows. Its angle errors are listed in order from site 0 to 3.
 
-| サイト | \(\delta\theta\) rad | \(\delta\phi\) rad | 支配線の振幅 | 支配線の位相 | 支配線のパワー比 |
+| Site | $\delta\theta$ (rad) | $\delta\phi$ (rad) | Dominant amplitude | Dominant phase | Dominant power fraction |
 |--:|--:|--:|--:|--:|--:|
 | 0 | −0.10 | +0.10 | 0.250962 | −179.3601° | 94.14% |
 | 1 | −0.10 | +0.10 | 0.330875 | −179.0669° | 98.71% |
 | 2 | +0.10 | −0.10 | 0.332090 | −178.6157° | 99.06% |
 | 3 | +0.10 | −0.10 | 0.252591 | −178.5376° | 95.42% |
 
-この方向は0.075 radでは24/24窓に合格し、最小PLVは0.965375。0.10 radでは各下限で **7/24窓**。細かい格子で最大平均位相差は5.093°、最小包絡は0.172268、4サイトの最小半振幅は0.259639、有効率100%。最も低いPLVは \([104\pi,112\pi]\)（`holdout_06`）のペア03で **0.939033** だった。
+At 0.075 rad this direction passed 24/24 windows with minimum PLV of 0.965375. At 0.10 rad it passed **7/24 windows** at each floor. The fine grid gave a maximum absolute mean phase difference of 5.093°, minimum envelope of 0.172268, minimum half-amplitude of 0.259639 across four sites, and 100% coverage. Pair 03 had the lowest PLV of **0.939033** in $[104\pi,112\pi]$ (`holdout_06`).
 
-支配線だけの最大ペア位相差は0.822°。支配線の位相を揃えるようにサイトごとに解析信号全体を回しても、包絡とPLVは同じで7/24窓だった。各サイトに一定の位相を足す操作は、元の有効時刻上で円平均の向きを変え、長さであるPLVを保つ。支配線の振幅だけを基準値に戻した場合も最小PLVは0.940627、合格は11/24窓。**支配線だけを残す場合と、支配線を保って非支配成分の相対複素係数を基準値に戻す場合は、いずれも24/24窓**だった。
+The largest phase difference between dominant lines alone was 0.822°. Rotating each site's entire analytic signal to align dominant phases left both envelopes and PLV unchanged, with 7/24 passing windows. Adding a constant phase at each site rotates the circular mean over the original valid times and preserves its length, the PLV. Restoring only the dominant amplitudes to reference values gave a minimum PLV of 0.940627 and 11/24 passes. **Two modifications each gave 24/24 passes.** One kept only the dominant line. The other retained the perturbed dominant line and restored the relative complex coefficients of weaker components to reference values.
 
-この誤差で特に増えたのは角周波数 **0.930636** の成分。両端の振幅は基準で各0.007996だったが、誤差後はサイト0で0.06136、サイト3で0.05340になり、この線の端同士の位相差は約162.5°だった。支配線で規格化したこの成分の複素係数差は、ペア03で0から0.4501に増えた。この成分を除くと **24/24窓** が合格し、最小PLVは0.997019。支配線とこの成分だけを残すと14/24窓、最小PLVは0.945351だった。独立誤差で両端の非支配成分が違う向きに増えたことで、端同士の相対位相が最も強く揺れた。 [初回不合格の波形](waveforms-first-failure.png) · [初回不合格のスペクトル](spectrum-first-failure.png)
+The largest increase occurred at angular frequency **0.930636**. The reference amplitude of 0.007996 at both endpoints rose to 0.06136 at site 0 and 0.05340 at site 3. The phase difference of this line between endpoints was about 162.5°. After normalization by the dominant line, the magnitude of the coefficient difference for pair 03 rose from 0 to 0.4501. Removing this component gave **24/24 passes** and a minimum PLV of 0.997019. Keeping only this component and the dominant line gave 14/24 passes and a minimum PLV of 0.945351. Independent errors amplified weaker components in different directions at the endpoints, causing the strongest relative phase fluctuations there. See the [first-failure waveforms](waveforms-first-failure.png) and [spectrum](spectrum-first-failure.png).
 
-## 大きい誤差では包絡低下と平均位相差も加わる
+## Larger errors also reduce envelope coverage and increase mean phase differences
 
-| 不合格となった指標 | 下限0.025での初検出 rad | 下限0.05での初検出 rad | 下限0.10での初検出 rad |
+| Failed criterion | First failure at floor 0.025 (rad) | First failure at floor 0.05 (rad) | First failure at floor 0.10 (rad) |
 |:--|--:|--:|--:|
 | PLV 0.95 | 0.10 | 0.10 | 0.10 |
-| 平均位相差 ±15° | 0.25 | 0.25 | 0.20 |
-| 包絡の有効率90% | 未検出 | 0.30 | 0.20 |
-| 半振幅 | 未検出 | 未検出 | 未検出 |
+| Mean phase difference ±15° | 0.25 | 0.25 | 0.20 |
+| Envelope coverage 90% | None observed | 0.30 | 0.20 |
+| Half-amplitude | None observed | None observed | None observed |
 
-振幅下限0.10で最初に有効率が不足した0.20 radでは14条件が該当した。最も有効率が低かった `w0.200-c122` は、24窓の最低有効率85.85%、最小包絡0.06142。支配線の最小振幅は0.21962で、支配線だけなら有効率100%かつ全窓合格だった。非支配成分との重ね合わせで包絡が0.10を下回った。支配線の振幅を基準に戻すと最低有効率は98.39%に回復したが、最小PLVは0.82374で全窓が未達。支配線に対する非支配成分の複素係数比を基準に戻すと、位相・振幅の両基準で24/24窓が合格した。 [有効率の初回不合格の波形](waveforms-first-coverage.png) · [同スペクトル](spectrum-first-coverage.png)
+At floor 0.10, coverage first failed at 0.20 rad in 14 cases. The case with the lowest coverage, `w0.200-c122`, had a worst-window coverage of 85.85% across 24 windows and minimum envelope of 0.06142. The minimum dominant amplitude was 0.21962. The dominant line alone gave 100% coverage and passed every window. Interference with weaker components drove the envelope below 0.10. Restoring the dominant amplitude to its reference value raised minimum coverage to 98.39%, but minimum PLV was 0.82374 and every window failed. Restoring the complex coefficient ratios of weaker components to the dominant line gave 24/24 passes for both phase and amplitude. See the [first coverage failure waveforms](waveforms-first-coverage.png) and [spectrum](spectrum-first-coverage.png).
 
-主下限0.05の全体最悪例 `w0.300-c175` は、誤差 \((\delta\theta,\delta\phi)\) がサイト0・1で \((+0.30,-0.30)\)、サイト2・3で \((+0.30,+0.30)\) rad。細かい格子で **0/24窓**、最大平均位相差63.94°、最小PLV 0.17445、最低有効率79.63%だった。基準と比べると支配線は弱くなったが、最小振幅0.16050、最大位相差7.637°で、単独なら全窓が合格する。振幅のみを基準に戻すと有効率100%に回復する一方、最小PLVは0.66053。非支配成分の相対係数を基準に戻すと、同じ支配線の振幅・位相で24/24窓が合格した。
+The worst overall case at the primary floor of 0.05 was `w0.300-c175`. Its offsets $(\delta\theta,\delta\phi)$ were $(+0.30,-0.30)$ rad at sites 0 and 1, and $(+0.30,+0.30)$ rad at sites 2 and 3. On the fine grid it passed **0/24 windows** with a maximum absolute mean phase difference of 63.94°, minimum PLV of 0.17445, and minimum coverage of 79.63%. The dominant line weakened relative to the reference but still passed every window alone, with minimum amplitude 0.16050 and maximum phase difference 7.637°. Restoring only its amplitude returned coverage to 100%, with minimum PLV of 0.66053. Restoring the relative coefficients of the weaker components gave 24/24 passes while retaining the perturbed dominant amplitude and phase.
 
-![主下限0.05の最悪例と基準状態の占有率、包絡、6ペアの瞬時位相差。](waveforms-worst-g005.png)
+![Occupations, envelopes, and instantaneous phase differences for six pairs in the reference state and worst case at floor 0.05.](waveforms-worst-g005.png)
 
-![主下限0.05の最悪例の周波数分解。支配線に対して0.930636の成分が大きくなっている。](spectrum-worst-g005.png)
+![Spectrum of the worst case at floor 0.05. The 0.930636 component has grown relative to the dominant line.](spectrum-worst-g005.png)
 
-0.30 radまでの全候補で、追跡した0.502392496は各サイトの最大成分だった。その成分だけなら、全候補で最小振幅は0.16050以上、最大のペア位相差は10.786°未満で、幅 \(8\pi\) の窓は支配線の周期より長い。観測された不合格には非支配成分の寄与が必要だった。大きい誤差では、支配線も弱まり、増えた非支配成分との干渉で振幅包絡の落ち込みが加わった。0.930636だけを除くと、有効率の初回不合格例は24/24窓、全体最悪例は20/24窓まで回復した。
+Through 0.30 rad, the tracked 0.502392496 component remained the largest at each site for every candidate. In isolation its minimum amplitude was at least 0.16050 and its largest pairwise phase difference was below 10.786° across all candidates. Each window of width $8\pi$ exceeded the dominant period. All observed failures required contributions from weaker components. At larger errors the dominant line weakened, and interference with the growing secondary components produced additional dips in the envelope. Removing only 0.930636 restored 24/24 passes in the first coverage failure and 20/24 in the worst overall case.
 
-支配線の位相差は、すでに大きくなった平均位相差が閾値をまたぐかどうかにも効く。例えば0.20 radの `w0.200-c175`、下限0.10、`holdout_03` のペア03では、支配線の位相を揃えると同じ有効時刻で平均位相差の絶対値が15.056°から12.066°に下がった。PLVは0.84736のままで、この窓の同位相判定は未達だった。 [不合格理由とスペクトル指標の図](failure-criteria.png)
+Dominant phase differences can also push an already large mean phase difference across its threshold. For pair 03 in `holdout_03` at 0.20 rad (`w0.200-c175`) and floor 0.10, aligning the dominant phases reduced the absolute mean phase difference from 15.056° to 12.066° over the same valid times. PLV remained at 0.84736, so this window still failed. See [failed criteria and spectral metrics](failure-criteria.png).
 
-## 再現と保存データ
+## Reproduction and data
 
-このフォルダで NumPy 2 と Matplotlib を用いる。
+Run these commands in this directory with NumPy 2 and Matplotlib installed.
 
 ```text
 python -B sweep.py
@@ -79,9 +81,9 @@ python -B diagnostics.py
 python -B plot.py
 ```
 
-- [条件別CSV](case_summary.csv) は基準を含む4,961条件 × 3下限の合格数・合格率、位相・振幅指標、4サイトの支配線の振幅・位相・パワー比、実際の8角度の誤差を収録した。
-- 窓別CSV `window_metrics.csv.gz`（`python -B sweep.py` で生成） は357,192行。全6ペアの符号付き平均位相差・PLV、サイト別の半振幅・最小包絡・有効率、共通有効率、不合格指標を収録した。
-- [段階別集計CSV](sweep_summary.csv) と [境界の集計](sweep.json) に半幅別・標本別の合格率、各基準での初検出がある。
-- [詳細スペクトルCSV](diagnostic_spectrum.csv)、[波形CSV](diagnostic_waveforms.csv)、[成分操作の全窓CSV](diagnostic_windows.csv) に、基準と代表例の周波数係数・時系列・全24窓の比較を収録した。図で用いた条件と窓は [診断条件](diagnostic_cases.json)、数値は [診断集計](diagnostics.json) にある。
+- The [case summary](case_summary.csv) covers 4,961 cases including the reference, each at three floors. It records pass counts and rates, phase and amplitude metrics, dominant amplitudes, phases and power fractions at four sites, and all eight actual offsets.
+- `python -B sweep.py` generates `window_metrics.csv.gz` with 357,192 rows. It includes signed mean phase differences and PLV for all six pairs, half-amplitudes, minimum envelopes and coverage by site, common coverage, and failed criteria.
+- The [sweep summary](sweep_summary.csv) and [threshold summary](sweep.json) list pass rates by half-width and sample type and the first failure of each criterion.
+- The [spectra](diagnostic_spectrum.csv), [waveforms](diagnostic_waveforms.csv), and [window comparisons](diagnostic_windows.csv) cover frequency coefficients, time series, and spectral modifications across all 24 windows for the reference and representative cases. [Diagnostic cases](diagnostic_cases.json) identifies the cases and windows plotted. The [diagnostic summary](diagnostics.json) gives numerical values.
 
-基準状態の値は前回と最大 \(4.5\times10^{-15}\) 以内で一致した。スペクトル再構成と状態ベクトルの直接計算は最大 \(6.4\times10^{-13}\) 以内。判定閾値に近い2,536の条件・窓を約0.002刻みにして合否の変更はなかった。初検出の6条件、最悪例、有効率の初検出例、基準、小誤差でPLVが最も低かった例の計12条件は、約0.001刻みで従来の評価コードでも独立に照合し、全24窓・3下限の合否が一致した。
+Reference results agreed with the previous study to within $4.5\times10^{-15}$. The maximum discrepancy between spectral reconstruction and direct state-vector calculation was $6.4\times10^{-13}$. Refining 2,536 near-threshold case–window combinations to a step of about 0.002 changed no classifications. We independently checked 12 cases using the previous evaluation code at a step of about 0.001. These included the six first failures, the worst case, the first coverage failure, the reference, and cases with the lowest PLV at small errors. All classifications agreed across 24 windows and three floors.

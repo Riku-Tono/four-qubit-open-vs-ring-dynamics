@@ -1,22 +1,24 @@
-# 4量子ビットの端点磁場と反ユニタリ対称性
+[日本語](REPORT_ja.md)
 
-2026年11月9日。§17.1 の反ユニタリ対称性を端の横磁場で保つ場合と破る場合を比べた。占有率の短時間展開を検証し、積分した継ぎ目シェアにも差が出るかを調べた。
+# Endpoint fields and antiunitary symmetry in a four-qubit system
 
-## 条件と計算方法
+November 9, 2026. We compared transverse fields at the endpoints that preserve the antiunitary symmetry of §17.1 with fields that break it. We checked the short-time expansion of the occupations and tested whether the difference also appears in the integrated seam share.
 
-既存の条件から \(\Omega=1\)、\(J=0.7\)、\(0\le t\le3.688\) を使用した。主計算は \(\lambda=0.5\)、参照は \(\lambda=0\)。初期状態は \(A=|1000\rangle\) と \(B=|0100\rangle\)。両方の \(\lambda\) に同じ摂動を入れた。同方向は \(\epsilon(X_0+X_3)\)、逆方向は \(\epsilon(X_0-X_3)\) とし、\(\epsilon=\pm0.05\) を選んだ。
+## Setup and method
 
-16×16の実対称ハミルトニアンを倍精度で対角化し、各時刻の状態を固有値から直接求めた。\(\Delta t=0.002\) と \(0.001\) の等間隔グリッドで標本化し、\(Q_{03}\) は両グリッドで台形積分した。以下の値と図は細かい方のグリッドを使う。
+We retained $\Omega=1$, $J=0.7$, and $0\le t\le3.688$ from the earlier study. The main calculation used $\lambda=0.5$ and the reference used $\lambda=0$. We started from $A=|1000\rangle$ and $B=|0100\rangle$. Both values of $\lambda$ received the same perturbation, with $\epsilon(X_0+X_3)$ for parallel fields and $\epsilon(X_0-X_3)$ for antiparallel fields. We used $\epsilon=\pm0.05$.
 
-## 占有率の残差
+We diagonalized the 16 × 16 real symmetric Hamiltonian in double precision and evaluated the state directly from the eigendecomposition at each time. We sampled uniform grids with spacings $\Delta t=0.002$ and $0.001$ and used the trapezoidal rule to compute $Q_{03}$ on each grid. The values and figures below use the finer grid.
 
-\(R_C(t)=\langle n_0\rangle_A(t)+\langle n_3\rangle_B(t)-1\)、\(n_i=(1-Z_i)/2\) とした。同方向では \(R_C(t)=0\) が厳密に成立する。逆方向では \(R_C(t)=-2\Omega\epsilon t^2+O(t^4)\) と予想した。
+## Occupation residual
 
-![占有率の残差と短時間の理論曲線](occupation.png)
+We define $R_C(t)=\langle n_0\rangle_A(t)+\langle n_3\rangle_B(t)-1$ with $n_i=(1-Z_i)/2$. For parallel fields, $R_C(t)=0$ holds exactly. For antiparallel fields, we predicted $R_C(t)=-2\Omega\epsilon t^2+O(t^4)$.
 
-\(\lambda=0.5\) で、観測時刻を半分ずつにしたときの収束。
+![Occupation residual and theoretical short-time curves](occupation.png)
 
-| \(t\) | \(R_C/t^2\), \(\epsilon=+0.05\) | \(R_C/t^2\), \(\epsilon=-0.05\) | 理論係数からの最大絶対差 |
+The table shows convergence at $\lambda=0.5$ as we repeatedly halve the observation time.
+
+| $t$ | $R_C/t^2$, $\epsilon=+0.05$ | $R_C/t^2$, $\epsilon=-0.05$ | Maximum absolute deviation from the predicted coefficient |
 |---:|---:|---:|---:|
 | 0.160 | −0.099335949 | +0.099335949 | 6.64e−4 |
 | 0.080 | −0.099833597 | +0.099833597 | 1.66e−4 |
@@ -25,31 +27,31 @@
 | 0.010 | −0.099997398 | +0.099997398 | 2.60e−6 |
 | 0.005 | −0.099999350 | +0.099999349 | 6.51e−7 |
 
-理論値はそれぞれ −0.1、+0.1。係数の誤差は半減ごとに約4分の1となり、\(R_C/t^2=-2\Omega\epsilon+O(t^2)\) と整合する。
+The predicted coefficients are −0.1 and +0.1, respectively. The error fell by a factor of about four with each halving, consistent with $R_C/t^2=-2\Omega\epsilon+O(t^2)$.
 
-## 継ぎ目シェアの二つの比較
+## Two comparisons of the seam share
 
-各ペアの連結相関 \(C_{ij}^{aa}=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle\) を \(a=x,y,z\) で計算した。§14に従い、\(\lambda=0.5\) と \(0\) の差を二乗した値のうち、ペア \(03\) の時間積分を、全6ペア・3チャネルの時間積分で割った。点ごとの \(w_{03}\) に用いる \(10^{-8}\) の閾値はこの積分に適用していない。
+We computed the connected correlations $C_{ij}^{aa}=\langle\sigma_i^a\sigma_j^a\rangle-\langle\sigma_i^a\rangle\langle\sigma_j^a\rangle$ for each pair and each axis $a=x,y,z$. Following §14, we squared the differences between $\lambda=0.5$ and $0$ and divided the time integral for pair $03$ by the time integral over all six pairs and three channels. The threshold used for the pointwise weight $w_{03}$ is $10^{-8}$. We applied no threshold to the integral.
 
-![逆方向摂動での符号反転の誤差と同符号の差](q03-comparisons.png)
+![Sign-reversal error and same-sign difference for antiparallel fields](q03-comparisons.png)
 
-| 逆方向の \(\epsilon\) | \(Q_{03}^{A}(\epsilon)\) | \(Q_{03}^{B}(\epsilon)\) | 同符号の差 \(A-B\) | \(\lvert Q_{03}^A(\epsilon)-Q_{03}^B(-\epsilon)\rvert\) |
+| Antiparallel field $\epsilon$ | $Q_{03}^{A}(\epsilon)$ | $Q_{03}^{B}(\epsilon)$ | Same-sign difference $A-B$ | $\lvert Q_{03}^A(\epsilon)-Q_{03}^B(-\epsilon)\rvert$ |
 |---:|---:|---:|---:|---:|
 | −0.05 | 0.0175213371 | 0.0750329967 | −0.0575116597 | 8.33e−16 |
 | +0.05 | 0.0750329967 | 0.0175213371 | +0.0575116597 | 4.44e−16 |
 
-符号を反転させた比較は厳密な対応と整合した。同符号での差は今回の条件で観測した値である。同方向摂動でも \(Q_{03}^{A}(\epsilon)=Q_{03}^{B}(\epsilon)\) を確認し、最大絶対差は 2.08e−15 だった。
+The sign-reversed comparison agrees with the exact symmetry relation. The same-sign differences are observations for these parameters. For parallel fields, we also verified $Q_{03}^{A}(\epsilon)=Q_{03}^{B}(\epsilon)$, with a maximum absolute difference of 2.08e−15.
 
-## 数値監査
+## Numerical checks
 
-| 確認項目 | 最大絶対値 |
+| Check | Maximum absolute value |
 |---|---:|
-| 同方向の \(\lvert R_C\rvert\)、\(\lambda=0.5\) | 2.78e−15 |
-| 同方向の \(\lvert R_C\rvert\)、\(\lambda=0\) | 1.33e−15 |
-| 状態ノルムの 1 からのずれ、全条件・両グリッド | 1.55e−15 |
-| 共通時刻での状態振幅と \(R_C\) の変化、\(\Delta t=0.002\to0.001\) | 0（倍精度で一致） |
-| \(Q_{03}\) の変化、\(\Delta t=0.002\to0.001\)、全条件 | 3.90e−8 |
+| Parallel fields, $\lvert R_C\rvert$ at $\lambda=0.5$ | 2.78e−15 |
+| Parallel fields, $\lvert R_C\rvert$ at $\lambda=0$ | 1.33e−15 |
+| Deviation of the state norm from 1 across all cases and both grids | 1.55e−15 |
+| Change in state amplitudes and $R_C$ at shared times, $\Delta t=0.002\to0.001$ | 0 (identical in double precision) |
+| Change in $Q_{03}$ across all cases, $\Delta t=0.002\to0.001$ | 3.90e−8 |
 
-状態を時刻ごとに直接評価しているため、刻み半減の比較は標本化と台形積分の監査になる。独立した JavaScript の4次 Runge–Kutta 計算でも、逆方向摂動の \(Q_{03}\) は約 \(5\times10^{-14}\) 以内で一致した。
+Because we evaluated the state directly at each time, halving the step tests sampling and trapezoidal integration. An independent fourth-order Runge–Kutta calculation in JavaScript reproduced $Q_{03}$ for antiparallel fields to within about $5\times10^{-14}$.
 
-再現には NumPy（2.0以上）と Matplotlib を入れた Python で、このフォルダの `python run.py` を実行する。今回の実行は Python 3.14.5、NumPy 2.5.0、Matplotlib 3.11.1 を使用した。各条件の監査値は `results.json` に収録した。
+To reproduce the results, run `python run.py` in this directory with NumPy 2.0 or later and Matplotlib installed. The original run used Python 3.14.5, NumPy 2.5.0, and Matplotlib 3.11.1. The file `results.json` contains the checks for each case.

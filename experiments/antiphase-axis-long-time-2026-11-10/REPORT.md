@@ -1,88 +1,90 @@
-# 逆位相ペアの残差を抑える軸の時間依存性
+[日本語](REPORT_ja.md)
 
-短窓で最適化した回転軸の優位性は、指定した時間外区間を通しては持続しなかった。X・Y の良い方に対する一次係数 RMS の改善率は、直線で訓練窓 \(+59.19\%\)、時間外A \(+3.08\%\)、時間外B \(-4.36\%\)。輪では \(+41.89\%\)、\(-9.06\%\)、\(-16.69\%\) だった。ここで調べるのは、逆位相ペアの**占有率和の残差を抑える軸が、観測時間によってどう変わるか**である。 [前回の時間外検証](../antiphase-axis-holdout-2026-11-10/REPORT.md)
+# Time dependence of the optimal rotation axis for antiphase pairs
 
-\(N=4,\Omega=1,J=0.7\)、初期状態 \(A=|1000\rangle\)、サイト0の XY 平面内の回転を使う。軸角 \(\beta\) は X から Y に向けて測る。残差は直線で \(\delta=R_0+R_3-1\)、輪で \(\delta=R_0+R_2-1\)。評価量は \(\left.\partial_\theta\delta\right|_{\theta=0}\) の時間 RMS。
+The advantage of the axis optimized in a short window did not persist throughout the specified held-out intervals. For the open chain, the improvement in linear coefficient RMS over the better of X and Y was $+59.19\%$ in training, $+3.08\%$ in holdout A and $-4.36\%$ in holdout B. For the ring, the corresponding figures were $+41.89\%$, $-9.06\%$ and $-16.69\%$. We examine **how the observation time affects the axis that minimizes the residual in the occupation sum** of an antiphase pair. [Previous holdout test](../antiphase-axis-holdout-2026-11-10/REPORT.md)
 
-## 長時間平均の最適軸
+We used $N=4,\Omega=1,J=0.7$ with the initial state $A=\vert 1000\rangle$ and rotated site 0 about an axis in the XY plane. We measure the axis angle $\beta$ from X toward Y. The residual is $\delta=R_0+R_3-1$ for the open chain and $\delta=R_0+R_2-1$ for the ring. Our metric is the RMS of $\left.\partial_\theta\delta\right\vert _{\theta=0}$ over time.
 
-行列成分の順は X、Y。改善率は各窓で \(1-\mathrm{RMS}_{\min}/\min(\mathrm{RMS}_X,\mathrm{RMS}_Y)\) とした。
+## Optimal axis in the long-time average
 
-| 接続 | \(G_{\infty,XX}\) | \(G_{\infty,XY}\) | \(G_{\infty,YY}\) | 最適軸 | 最小 RMS | 改善率 |
+The matrix entries are ordered X, Y. We define the improvement in each window as $1-\mathrm{RMS}_{\min}/\min(\mathrm{RMS}_X,\mathrm{RMS}_Y)$.
+
+| Topology | $G_{\infty,XX}$ | $G_{\infty,XY}$ | $G_{\infty,YY}$ | Optimal axis | Minimum RMS | Improvement |
 |:---|---:|---:|---:|:---|---:|---:|
-| 直線 | 0.032691791673 | 0（厳密） | 0.025944196291 | Y（\(90^\circ\)） | **0.161072022** | 0% |
-| 輪 | 0.013911035299 | 0（厳密） | 0.024768418390 | X（\(0^\circ\)） | **0.117945052** | 0% |
+| Open chain | 0.032691791673 | 0 (exact) | 0.025944196291 | Y ($90^\circ$) | **0.161072022** | 0% |
+| Ring | 0.013911035299 | 0 (exact) | 0.024768418390 | X ($0^\circ$) | **0.117945052** | 0% |
 
-極限の純 X・Y の RMS は直線で \(0.180808716,\,0.161072022\)、輪で \(0.117945052,\,0.157379854\)。両接続で長時間の最適軸は純軸の一方と一致した。 [極限の数値と固有値](limits.csv)
+In the limit, the RMS values for X and Y, respectively, are $0.180808716,\,0.161072022$ for the open chain and $0.117945052,\,0.157379854$ for the ring. In both topologies the long-time optimum coincides with one of the two reference axes. [Limiting values and eigenvalues](limits.csv)
 
-## 固有エネルギー差と周波数の相殺
+## Energy gaps and frequency cancellations
 
-\(B=|0000\rangle\)、\(S=Z_0+Z_k\)、\(C(t)=\langle A|e^{itH}S e^{-itH}|B\rangle\) とすると、一次係数は \(f_X(t)\cos\beta+f_Y(t)\sin\beta\)、ここで \(f_X=-\operatorname{Im}C/2\)、\(f_Y=\operatorname{Re}C/2\)。\(G(T)=T^{-1}\int_0^T f(t)f(t)^{\mathsf T}\,dt\) で \(f=(f_X,f_Y)^{\mathsf T}\)。\(C(t)\) をエネルギー差で展開し、同じ符号付きギャップを持つ項の係数を**足し合わせてから**、波形の積を時間平均する。
+Let $B=\vert 0000\rangle$, $S=Z_0+Z_k$ and $C(t)=\langle A\vert e^{itH}S e^{-itH}\vert B\rangle$. The linear coefficient is $f_X(t)\cos\beta+f_Y(t)\sin\beta$, where $f_X=-\operatorname{Im}C/2$ and $f_Y=\operatorname{Re}C/2$. We use $G(T)=T^{-1}\int_0^T f(t)f(t)^{\mathsf T}\,dt$ with $f=(f_X,f_Y)^{\mathsf T}$. We expand $C(t)$ in energy gaps and **sum the coefficients of terms with the same signed gap before** averaging products of the time series.
 
-\(H\) と可換な全反転 \(P=\prod_j X_j\) に対し \(S\) は反可換なので、\(C\) に寄与できるのは異なる \(P\) 部門を結ぶ遷移。整数行列 \(K=20H\) の \(P=\pm1\) ブロックを \(K_\pm\) とすると、\(K_+\otimes I-I\otimes K_-\) の固有値が片方向のギャップを与える。その整数特性多項式はギャップ変数 \(g\) に関して偶で、定数項は非ゼロ。\(g^2\) の32次多項式とその導関数の最大公約数は、直線で12次、輪で17次。従って厳密に異なる正のギャップは直線で **20個**、輪で **15個**。数値固有値は有理数区間を置くために使い、ブロック固有値の個数と重複度を多項式の符号で確認した。ギャップの区間をまとめた個数が平方因子除去後の次数と一致するため、各グループには厳密に一つのギャップが入る。DC ギャップは存在しない。
+The global spin flip $P=\prod_j X_j$ commutes with $H$ and anticommutes with $S$. Only transitions between different $P$ sectors can therefore contribute to $C$. Let $K_\pm$ denote the $P=\pm1$ blocks of the integer matrix $K=20H$. The eigenvalues of $K_+\otimes I-I\otimes K_-$ give the gaps in one direction. Its integer characteristic polynomial is even in the gap variable $g$ and has a nonzero constant term. As a polynomial of degree 32 in $g^2$, its greatest common divisor with its derivative has degree 12 for the open chain and 17 for the ring. Thus there are exactly **20 distinct positive gaps** for the open chain and **15** for the ring. Numerical eigenvalues guided the placement of rational intervals. We checked the counts and multiplicities of the block eigenvalues using polynomial signs. The number of grouped gap intervals equals the degree of the square-free part, so each group contains exactly one distinct gap. There is no zero-frequency gap.
 
-直線では端点のマヨラナ恒等式 \(C=F_{02}+iF_{01}\) により、残る正周波数は \(iM\) の正の4モードに限られる。輪では半周回転 \(P_2=(02)(13)\) が \(H,S\) と可換で \(P_2B=B\) なので、\(P_2=-1\) の部分が消える。\(K_-\) の \(\pm20\) 固有空間は全て \(P_2=-1\) にあり、これを除くと輪で残る正周波数は10個。両接続の残った各モードの係数が非ゼロであることは、時間微分を表す整数モーメントから作る Hankel 行列の行列式を素数で剰余計算して確認した。 [前回の直線の演算子恒等式](../antiphase-xy-rotation-2026-11-10/REPORT.md) · [Pfeuty の横磁場イジング鎖の変換](https://www.math.ucdavis.edu/~bxn/pfeuty1970.pdf) · [グループごとの周波数と係数](spectral_modes.csv) · [整数演算による証明の記録](audit.json)
+For the open chain the endpoint Majorana identity $C=F_{02}+iF_{01}$ restricts the surviving positive frequencies to the four positive modes of $iM$. For the ring the half-turn $P_2=(02)(13)$ commutes with $H,S$ and satisfies $P_2B=B$, so the $P_2=-1$ component vanishes. The $\pm20$ eigenspaces of $K_-$ lie entirely in the $P_2=-1$ sector. Removing them leaves ten positive frequencies in the ring. For each topology we verified that every remaining mode has a nonzero coefficient by evaluating, modulo a prime, the determinant of a Hankel matrix of integer moments representing time derivatives. [Operator identity for the open chain](../antiphase-xy-rotation-2026-11-10/REPORT.md) · [Pfeuty’s transformation for the transverse-field Ising chain](https://www.math.ucdavis.edu/~bxn/pfeuty1970.pdf) · [Grouped frequencies and coefficients](spectral_modes.csv) · [Integer arithmetic proof record](audit.json)
 
-実数ハミルトニアンでは \(C(-t)=C(t)^*\) なので、グループ化後は \(f_X(t)=\sum_\nu x_\nu\sin(\omega_\nu t)\)、\(f_Y(t)=\sum_\nu y_\nu\cos(\omega_\nu t)\) と書ける。異なる周波数の積は長時間平均で消え、同じ周波数でも \(\sin\) と \(\cos\) の積の平均はゼロ。従って
+For a real Hamiltonian, $C(-t)=C(t)^*$. After grouping, we can write $f_X(t)=\sum_\nu x_\nu\sin(\omega_\nu t)$ and $f_Y(t)=\sum_\nu y_\nu\cos(\omega_\nu t)$. Products of terms at different frequencies vanish in the long-time average. Even at the same frequency, the product of $\sin$ and $\cos$ averages to zero. Hence
 
-\[
+$$
 G_\infty=\frac12
 \begin{pmatrix}
 \sum_\nu x_\nu^2 & 0\\
 0 & \sum_\nu y_\nu^2
 \end{pmatrix}.
-\]
+$$
 
-対角成分は整数モーメントからも有理数として求めた。異なる平方ギャップを \(q_\nu=(20\omega_\nu)^2\)、Vandermonde 行列を \(V_{r\nu}=q_\nu^r\) とする。整数の偶モーメント列は \(4V y\)、奇モーメント列は \(-4V\operatorname{diag}(\sqrt{q_\nu})x\) になる。\(VV^{\mathsf T}\) と \(V\operatorname{diag}(q_\nu)V^{\mathsf T}\) を Newton 和で作って逆二次形式を取ると、係数二乗和を有理数で計算できる。対角成分の厳密値は
+We also obtained the diagonal entries as rational numbers from the integer moments. Let $q_\nu=(20\omega_\nu)^2$ be the distinct squared gaps and $V_{r\nu}=q_\nu^r$ the Vandermonde matrix. The even and odd integer moment sequences are $4V y$ and $-4V\operatorname{diag}(\sqrt{q_\nu})x$, respectively. Forming $VV^{\mathsf T}$ and $V\operatorname{diag}(q_\nu)V^{\mathsf T}$ from Newton sums and evaluating quadratic forms with their inverses gives the sums of squared coefficients in rational arithmetic. The exact diagonal entries are
 
-\[
+$$
 \begin{aligned}
-\text{直線}\quad &\left(\frac{318475}{9741742},\,\frac{758225}{29225226}\right),\\
-\text{輪}\quad &\left(\frac{3290125}{236511872},\,\frac{5858025}{236511872}\right).
+\text{Open chain}\quad &\left(\frac{318475}{9741742},\,\frac{758225}{29225226}\right),\\
+\text{Ring}\quad &\left(\frac{3290125}{236511872},\,\frac{5858025}{236511872}\right).
 \end{aligned}
-\]
+$$
 
-倍精度の周波数展開から求めた値との差は \(2.8\times10^{-17}\) 以下。なお、同じギャップに属する項を個別に二乗すると、直線では対角成分が \((0.016674,0.017917)\) となり、最適軸まで逆に判定してしまう。
+These values agree with the double-precision frequency expansion to within $2.8\times10^{-17}$. Squaring the contributions from the same gap separately would give $(0.016674,0.017917)$ for the open chain, incorrectly reversing the choice of optimal axis.
 
-## 有限窓からの収束
+## Convergence of finite-window estimates
 
-以下は累積窓 \([0,T]\) の値。\(\Delta\lambda\) は \(G(T)\) の二つの固有値の差。軸角は \(180^\circ\) 周期。
+The table gives results for cumulative windows $[0,T]$. Here $\Delta\lambda$ is the difference between the two eigenvalues of $G(T)$. The axis angle has period $180^\circ$.
 
-| 接続 | \(T\) | 最適軸角 | 最小 RMS | 改善率 | \(\Delta\lambda\) |
+| Topology | $T$ | Optimal axis angle | Minimum RMS | Improvement | $\Delta\lambda$ |
 |:---|:---|---:|---:|---:|---:|
-| 直線 | \(8\pi\) | \(56.346^\circ\) | 0.140610 | 10.1178% | 0.015309 |
-| 直線 | \(16\pi\) | \(68.740^\circ\) | 0.161653 | 2.3833% | 0.009823 |
-| 直線 | \(32\pi\) | \(79.157^\circ\) | 0.160195 | 0.5155% | 0.007535 |
-| 直線 | \(64\pi\) | \(83.843^\circ\) | 0.160539 | 0.1428% | 0.006411 |
-| 直線 | \(\infty\) | \(90^\circ\) | 0.161072 | 0% | 0.006748 |
-| 輪 | \(8\pi\) | \(20.444^\circ\) | 0.100408 | 8.6677% | 0.016429 |
-| 輪 | \(16\pi\) | \(11.060^\circ\) | 0.109452 | 2.5284% | 0.017107 |
-| 輪 | \(32\pi\) | \(12.758^\circ\) | 0.109664 | 2.9720% | 0.015339 |
-| 輪 | \(64\pi\) | \(12.429^\circ\) | 0.113696 | 2.2754% | 0.013146 |
-| 輪 | \(\infty\) | \(0^\circ\) | 0.117945 | 0% | 0.010857 |
+| Open chain | $8\pi$ | $56.346^\circ$ | 0.140610 | 10.1178% | 0.015309 |
+| Open chain | $16\pi$ | $68.740^\circ$ | 0.161653 | 2.3833% | 0.009823 |
+| Open chain | $32\pi$ | $79.157^\circ$ | 0.160195 | 0.5155% | 0.007535 |
+| Open chain | $64\pi$ | $83.843^\circ$ | 0.160539 | 0.1428% | 0.006411 |
+| Open chain | $\infty$ | $90^\circ$ | 0.161072 | 0% | 0.006748 |
+| Ring | $8\pi$ | $20.444^\circ$ | 0.100408 | 8.6677% | 0.016429 |
+| Ring | $16\pi$ | $11.060^\circ$ | 0.109452 | 2.5284% | 0.017107 |
+| Ring | $32\pi$ | $12.758^\circ$ | 0.109664 | 2.9720% | 0.015339 |
+| Ring | $64\pi$ | $12.429^\circ$ | 0.113696 | 2.2754% | 0.013146 |
+| Ring | $\infty$ | $0^\circ$ | 0.117945 | 0% | 0.010857 |
 
-![直線と輪の累積窓の最適軸と改善率。丸は指定の4終点、破線は長時間極限。](long-time-convergence.png)
+![Optimal axes and improvements for cumulative windows in the open chain and ring. Circles mark the four specified endpoints and dashed lines show the long-time limits.](long-time-convergence.png)
 
-極限の固有値差はトレースに対して直線で \(11.51\%\)、輪で \(28.07\%\)。どちらも極限軸は一意で、直線の方が同程度の行列摂動に対して向きが変わりやすい。図用の \(T\) のサンプルでは、直線は \(T=14.125\pi\) でこの比が \(6.98\%\) まで下がった。輪で \(64\pi\) まで最適軸が傾いている要因は、固有値の近接よりも \(G_{XY}\) に残る有限時間の交差項にある。輪の \(\omega=0.34698748,\ 0.36127247\) は別々のギャップで、差 \(0.01428499\) に対応するうなりの周期は約 \(439.85\)。この組の差周波数だけで \(T=64\pi\) における \(G_{XY}=-0.00276309\) の約87%に当たる \(-0.00240558\) を与える。
+The limiting eigenvalue gap as a fraction of the trace is $11.51\%$ for the open chain and $28.07\%$ for the ring. Both limiting axes are unique. The open-chain axis is more sensitive to matrix perturbations of comparable size. Among the $T$ values sampled for the figure, this ratio fell to $6.98\%$ at $T=14.125\pi$ for the open chain. In the ring, the tilt of the optimal axis through $64\pi$ is mainly due to a finite-time cross term in $G_{XY}$. The eigenvalues remain well separated. The two ring frequencies $\omega=0.34698748,\ 0.36127247$ are distinct gaps. Their difference of $0.01428499$ corresponds to a beat period of about $439.85$. At $T=64\pi$ the difference frequency of this pair alone contributes $-0.00240558$, about 87% of $G_{XY}=-0.00276309$.
 
-非ゼロの和・差周波数の窓平均はそれぞれ \(O(T^{-1})\)。極限の固有値差が正なので、十分長い窓では軸角のずれは \(O(T^{-1})\)、純軸からの RMS 改善率は \(O(T^{-2})\) となる。有限窓では振動項が残り、輪の \(16\pi\) から \(32\pi\) のように改善率が増えることもある。 [指定の4終点](convergence.csv) · [図の曲線データ](curve.csv)
+Each nonzero sum or difference frequency contributes a window average of order $O(T^{-1})$. Because the limiting eigenvalue gap is positive, the angular deviation is $O(T^{-1})$ and the RMS improvement over the better reference axis is $O(T^{-2})$ for sufficiently long windows. Oscillatory terms persist in finite windows, allowing the improvement to increase, as it does for the ring from $16\pi$ to $32\pi$. [Four specified endpoints](convergence.csv) · [Data for the plotted curves](curve.csv)
 
-## 極限軸を固定した後半窓
+## Testing the limiting axes in the second half of the longest window
 
-今回の計算に先立ち、最長の累積窓の後半 \(32\pi<t\le64\pi\) を評価区間と定めた。極限で決めた直線 Y、輪 X をそのまま用いて、後半窓の一次係数 RMS を比較した。
+Before this calculation, we chose the second half of the longest cumulative window, $32\pi<t\le64\pi$, as the evaluation interval. We fixed the axes at their limiting values, Y for the open chain and X for the ring, and compared the RMS of the linear coefficient over this interval.
 
-| 接続 | 固定軸 | 固定軸 RMS | X の RMS | Y の RMS | X・Y の良い方からの改善率 |
+| Topology | Fixed axis | Fixed axis RMS | X RMS | Y RMS | Improvement over the better of X and Y |
 |:---|:---|---:|---:|---:|---:|
-| 直線 | Y | **0.160511075** | 0.176888200 | 0.160511075 | 0% |
-| 輪 | X | **0.119572545** | 0.119572545 | 0.155916812 | 0% |
+| Open chain | Y | **0.160511075** | 0.176888200 | 0.160511075 | 0% |
+| Ring | X | **0.119572545** | 0.119572545 | 0.155916812 | 0% |
 
-どちらも後半窓で RMS の小さい方の純軸と一致した。 [固定軸と X・Y の後半窓データ](late_holdout.csv)
+In both cases the limiting axis was the reference axis with the lower RMS in the second half. [Late-window data for the fixed, X and Y axes](late_holdout.csv)
 
-## 数値検証と再現
+## Numerical checks and reproduction
 
-有限窓 \([a,b]\) の周波数項は \(e^{i\nu(a+b)/2}\operatorname{sinc}(\nu(b-a)/2)\) で積分した。ここで \(\operatorname{sinc}x=\sin x/x\) で、零周波数の値は1。指定の累積4窓と後半窓で、周波数を整理する前の16次元スピン行列から直接求めた Gram 行列と \(7.5\times10^{-16}\) 以内で一致した。有限窓の最適軸は倍精度で評価し、ギャップの等しさ、消えるモード、極限の固有値の大小は整数・有理数演算と対称性で判定した。図の累積窓は \(T/\pi=8\) から64まで \(0.125\) 刻みで評価している。
+We averaged frequency terms over each finite window $[a,b]$ using $e^{i\nu(a+b)/2}\operatorname{sinc}(\nu(b-a)/2)$, where $\operatorname{sinc}x=\sin x/x$ takes the value 1 at zero frequency. For the four specified cumulative windows and the late window, the resulting Gram matrices agreed within $7.5\times10^{-16}$ with those computed directly from the 16-dimensional spin matrices before grouping frequencies. We evaluated finite-window optima in double precision. We used integer and rational arithmetic and symmetry to determine which gaps are equal, which modes vanish and how the limiting eigenvalues are ordered. The figure samples cumulative windows from $T/\pi=8$ to 64 in steps of $0.125$.
 
-プロジェクトのルートで、NumPy と Matplotlib を使って実行する。
+Run the following commands at the repository root with NumPy and Matplotlib installed.
 
 ~~~sh
 python -B experiments/antiphase-axis-long-time-2026-11-10/run.py

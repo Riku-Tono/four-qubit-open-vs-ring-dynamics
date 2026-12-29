@@ -1,9 +1,11 @@
-# 4サイト占有率の同位相探索の判定条件
+[日本語](PROTOCOL_ja.md)
 
-探索の前に以下の条件を固定した。ハミルトニアンは既存の4サイト模型で、横磁場 \(\Omega=1\)、一様な \(ZZ\) 結合 \(J=0.7\)、端点場ゼロ。直線と輪を別々に扱う。
+# Criteria for finding in-phase occupations at all four sites
 
-- 探索と条件の選択は短窓 \([0,3.688]\) だけで行う。選んだ状態を固定し、全窓 \([0,8\pi]\)、短窓と重ならない \([3.688,8\pi]\)、後半 \([4\pi,8\pi]\)、延長窓 \([8\pi,64\pi]\) で測る。端点は台形重みとする。
-- 振幅下限 \(g\) は 0.025、0.05（主解析）、0.10。各サイトの振幅 \((\max R_i-\min R_i)/2\) が \(g\) 以上、かつ4サイトの解析信号の包絡が同時に \(g\) 以上の時刻が窓の90%以上必要。位相とPLVはこの共通時刻集合で計算する。Pearson相関は窓全体の生の占有率に対して計算する。
-- 全6ペアで円平均位相差が \(\pm15^\circ\) 以内、PLVが0.95以上なら、その窓で同位相と判定する。全6ペアの瞬時位相差が同時に \(\pm30^\circ\) 以内で、包絡下限も満たす時刻の割合も記録する。
-- 短窓で振幅条件と同位相判定を満たす状態を優先し、位相指標 \(\min_{i<j}\mathrm{Re}\langle e^{i(\phi_i-\phi_j)}\rangle\) を最大化する。同点では最小半振幅と最小包絡の10パーセンタイルの小さい方を大きくする。短窓の合格解がない場合は振幅条件を満たす中で同じ位相指標を最大化する。
-- 独立な4サイトの純粋積状態を各Bloch球全域からサンプリングする。鏡映対称と全サイト同一の積状態も別に探索する。短窓の暫定上位を細かい時間格子で比較してから選択を確定する。長窓を使うのはその後とする。
+We fixed these criteria before the search. We used the existing four-site Hamiltonian with transverse field $\Omega=1$, uniform $ZZ$ coupling $J=0.7$, and zero endpoint fields. We treated the open chain and ring separately.
+
+- Search and select candidates only in the short window $[0,3.688]$. Hold the selected state fixed and evaluate it in the full window $[0,8\pi]$, the held-out window $[3.688,8\pi]$ sharing only the boundary with the short window, the second half $[4\pi,8\pi]$, and the extended window $[8\pi,64\pi]$. Use trapezoidal endpoint weights.
+- Use amplitude floors $g$ of 0.025, 0.05 (primary analysis), and 0.10. Require a half-amplitude $(\max R_i-\min R_i)/2$ of at least $g$ at each site. All four analytic signal envelopes must simultaneously reach at least $g$ for at least 90% of the window. Use this common set of valid times for phase and phase-locking value (PLV). Compute Pearson correlations from raw occupations over the entire window.
+- Classify the sites as in phase in a window if the circular mean phase difference is within $\pm15^\circ$ and PLV is at least 0.95 for all six pairs. Also record the fraction of the window in which all six instantaneous phase differences are simultaneously within $\pm30^\circ$ and the envelope condition holds.
+- Give priority to states meeting the amplitude and phase criteria in the short window. Maximize $\min_{i<j}\mathrm{Re}\langle e^{i(\phi_i-\phi_j)}\rangle$. Break ties by maximizing the smaller of the minimum half-amplitude and the 10th percentile of the minimum envelope. If no state passes, maximize the same phase score among those meeting the amplitude criteria.
+- Sample independent pure states for all four sites over their full Bloch spheres. Search mirror-symmetric product states and product states with identical sites separately. Compare leading candidates on a finer time grid in the short window before finalizing the selection. Use the longer windows only after this step.

@@ -1,18 +1,20 @@
-# 正反対ペアの先頭項が相殺する弱結合
+[日本語](REPORT_ja.md)
 
-2026年11月9日。偶数 $N=2d\ge4$ の横磁場 Ising リングを考える。サイト0だけを反転した $\lvert10\ldots0\rangle$ から、横磁場 $\Omega/2$、通常の結合 $J/2$、継ぎ目 $(N-1,0)$ の結合 $\lambda J/2$ で時間発展させる。$\Omega,J$ は一様で非ゼロ。正反対ペアは $(i,i+d)$、$0\le i<d$ と表す。$A_{YY}=[t^{2N}]C_{i,i+d}^{YY}$、$A_{ZZ}=[t^{2N+2}]C_{i,i+d}^{ZZ}$ は距離則が予測する次数の係数。
+# Weak links that cancel the leading term for antipodal pairs
 
-## 分類
+November 9, 2026. Consider a transverse-field Ising ring of even size $N=2d\ge4$. Starting from $\lvert10\ldots0\rangle$ with only site 0 flipped, evolve with transverse field $\Omega/2$, ordinary bond strength $J/2$, and seam $(N-1,0)$ strength $\lambda J/2$. The parameters $\Omega,J$ are uniform and nonzero. Write each antipodal pair as $(i,i+d)$ with $0\le i<d$. The coefficients at the orders predicted by the distance law are $A_{YY}=[t^{2N}]C_{i,i+d}^{YY}$ and $A_{ZZ}=[t^{2N+2}]C_{i,i+d}^{ZZ}$.
 
-| 正反対ペア | $0<\lambda<1$ における $A_{YY}=0$ と $A_{ZZ}=0$ |
+## Classification
+
+| Antipodal pair | Roots in $0<\lambda<1$ for $A_{YY}=0$ and $A_{ZZ}=0$ |
 |:---|:---|
-| $(0,d)$ | $N=4,6$ では両軸とも根なし。偶数 $N\ge8$ で各軸に単根が1個 |
-| $(d-1,N-1)$ | 偶数 $N\ge4$ で各軸に単根が1個 |
-| その他 | 両軸とも根なし |
+| $(0,d)$ | For $N=4,6$, neither axis has a root. For even $N\ge8$, each axis has one simple root. |
+| $(d-1,N-1)$ | For even $N\ge4$, each axis has one simple root. |
+| All other pairs | Neither axis has a root. |
 
-根がある各ペアで $\lambda_{YY}<\lambda_{ZZ}$ なので、同じペアの2軸が同じ $\lambda$ で相殺することはない。各位置・各軸の根は $N$ を2ずつ増やすと厳密に減少する。$N\ge8$ で同じ軸・同じサイズを比べると、$(0,d)$ の根が $(d-1,N-1)$ の根より大きい。$XX$ の $t^{2N-2}$ 係数には、どの正反対ペアでも $0<\lambda\le1$ に根がない。
+Whenever a pair has roots, $\lambda_{YY}<\lambda_{ZZ}$, so the two axes never cancel at the same $\lambda$ for that pair. For each position and axis the root decreases strictly as $N$ increases in steps of two. For $N\ge8$, comparing the same axis and size, the root for $(0,d)$ exceeds that for $(d-1,N-1)$. The $XX$ coefficient at order $t^{2N-2}$ has no root for any antipodal pair in $0<\lambda\le1$.
 
-| $N$ | ペア | $\lambda_{YY}$ | $\lambda_{ZZ}$ |
+| $N$ | Pair | $\lambda_{YY}$ | $\lambda_{ZZ}$ |
 |---:|:---|---:|---:|
 | 4 | $(1,3)$ | 0.141049295 | 0.231823244 |
 | 6 | $(2,5)$ | 0.050191310 | 0.062533422 |
@@ -23,37 +25,37 @@
 | 12 | $(0,6)$ | 0.001948496 | 0.002507194 |
 | 12 | $(5,11)$ | 0.001345929 | 0.001686903 |
 
-## 任意の偶数 $N$ での係数式
+## Coefficient formulas for arbitrary even $N$
 
-$N\ge6$ では、前回の経路分解により、候補次数に現れる各項を2本の最短経路のどちらかに割り振れる。$YY,ZZ$ の経路寄与は各測定点のすぐ外側の辺も含む。$L=N+2$ とし、偶数 $r,s\in[0,L]$ について
+For $N\ge6$ the preceding path decomposition assigns each term at the candidate order to one of the two shortest paths. For $YY,ZZ$ the path contribution also includes the edges immediately outside the two measured sites. Set $L=N+2$ and define the following kernels for even $r,s\in[0,L]$.
 $$
 \begin{aligned}
 K_{ZZ}(r,s)&=\binom Lr\binom Ls(s-r)^2,\\
 K_{YY}(r,s)&=K_{ZZ}(r,s)\big[(L-1)^2-(r+s-L)^2\big].
 \end{aligned}
 $$
-軸ごとに $T=\sum_{r<s}K(r,s)$、$R_r=\sum_s K(r,s)$ とおく。以下の二次式 $P(\lambda)=a\lambda^2+b\lambda+c$ を使えば、$A_{YY}=\Omega^N J^N P_{YY}/(L!)^2$、$A_{ZZ}=\Omega^{N+2}J^N P_{ZZ}/(L!)^2$。
+For each axis set $T=\sum_{r<s}K(r,s)$ and $R_r=\sum_s K(r,s)$. With the quadratics $P(\lambda)=a\lambda^2+b\lambda+c$ below, we have $A_{YY}=\Omega^N J^N P_{YY}/(L!)^2$ and $A_{ZZ}=\Omega^{N+2}J^N P_{ZZ}/(L!)^2$.
 
-**ペア $(0,d)$。** $U=K(0,2)$ とおくと
+**Pair $(0,d)$.** Set $U=K(0,2)$. Then
 $$
 \boxed{P(\lambda)=(T-2R_0-R_2+2U)\lambda^2
  +(T-R_0-3R_2+4U)\lambda-R_0+2U.}
 $$
-通常弧をサイト0から始めると、外側の継ぎ目と最初の通常辺がそれぞれ重み $-1/\lambda,-1$ となり、弧全体の因子は $\lambda$。継ぎ目を通る弧を同じくサイト0から始めると、この2つの重みが入れ替わり、弧全体の因子が $\lambda^2$。各弧で $T$ から2箇所の行の変化を引き、その2箇所をともに含む対を補正すると上式になる。
+Starting the ordinary arc at site 0 assigns the weights $-1/\lambda,-1$ to the exterior seam and the first ordinary edge, respectively, with overall factor $\lambda$. Starting the arc through the seam at site 0 interchanges these two weights and gives the overall factor $\lambda^2$. For each arc we subtract the two row adjustments from $T$ and correct for the pair containing both indices. This gives the expression above.
 
-**ペア $(i,i+d)$、$1\le i\le d-1$。** $h=2(d-i)$、$U_h=K(h,h+2)$ とおく。継ぎ目側の弧の寄与は
+**Pairs $(i,i+d)$ with $1\le i\le d-1$.** Set $h=2(d-i)$ and $U_h=K(h,h+2)$. The contribution of the arc through the seam is
 $$
 Q_h(\lambda)=(T-R_h-2R_{h+2}+2U_h)\lambda^2+(-R_h+2U_h)\lambda.
 $$
-ここでは弱結合とサイト0に接する通常結合が、偶数添字 $h,h+2$ に対応する。外側辺まで含めた通常弧の寄与を足すと $P$ を得る。
+The weak link and the ordinary bond touching site 0 correspond to the even indices $h,h+2$. Adding the contribution of the ordinary arc, including its exterior edges, gives $P$.
 
-| $i$ | 通常弧の寄与 $P-Q_h$ |
+| $i$ | Ordinary arc contribution $P-Q_h$ |
 |:---|:---|
 | $1$ | $-T+2R_0$ |
 | $1<i<d-1$ | $T$ |
 | $d-1$ | $R_0+(R_0-T)\lambda$ |
 
-和を使わない形も得られる。$W=2^{L-1}$、$v=L/4$、$m_4=(3L^2-2L)/16$、$x=r-L/2$、$D=(L-1)(L-3/2)$ とすると
+We can also eliminate the sums. Set $W=2^{L-1}$, $v=L/4$, $m_4=(3L^2-2L)/16$, $x=r-L/2$, and $D=(L-1)(L-3/2)$. Then
 $$
 \begin{aligned}
 T_{ZZ}&=W^2v,& T_{YY}&=D T_{ZZ},\\
@@ -61,39 +63,39 @@ R_r^{ZZ}&=W\binom Lr(v+x^2),&
 R_r^{YY}&=W\binom Lr\big[(L-1)^2(v+x^2)-(m_4-2v x^2+x^4)\big].
 \end{aligned}
 $$
-偶数に制限した二項分布の中心2次、4次モーメントがそれぞれ $v,m_4$ であることと、$(s-r)^2(r+s-L)^2=((s-L/2)^2-(r-L/2)^2)^2$ から従う。上向きに符号が変わる根は $-2c/(b+\sqrt{b^2-4ac})$、下向きに変わる根は $2c/(-b+\sqrt{b^2-4ac})$。
+These formulas follow from the second and fourth central moments $v,m_4$ of the binomial distribution restricted to even indices, together with $(s-r)^2(r+s-L)^2=((s-L/2)^2-(r-L/2)^2)^2$. The root at an upward sign change is $-2c/(b+\sqrt{b^2-4ac})$, and the root at a downward sign change is $2c/(-b+\sqrt{b^2-4ac})$.
 
-**$N=4$ の全周項。** このサイズでは $YY,ZZ$ に輪を一周する項が入るため、2経路だけの式に代えて厳密な Taylor 計算を使う。表はそれぞれ $A_{YY}/(\Omega^4J^4)$、$A_{ZZ}/(\Omega^6J^4)$。
+**Terms spanning the entire ring at $N=4$.** For this size, $YY,ZZ$ include terms that go all the way around the ring, so we use an exact Taylor calculation in place of the two-path formula. The columns give $A_{YY}/(\Omega^4J^4)$ and $A_{ZZ}/(\Omega^6J^4)$, respectively.
 
-| ペア | $YY$ | $ZZ$ |
+| Pair | $YY$ | $ZZ$ |
 |:---|:---|:---|
 | $(0,2)$ | $-(\lambda^2+10\lambda+1)/96$ | $-(\lambda^2+10\lambda+1)/2400$ |
 | $(1,3)$ | $(-13\lambda^2+94\lambda-13)/1440$ | $(-11\lambda^2+50\lambda-11)/21600$ |
 
-この次数の各結合の回数は経路項で高々2、全周項で1。従って二次式は有理数の結合3点で厳密に決まる。弱結合の根は $(1,3)$ の $YY$ が $(47-2\sqrt{510})/13$、$ZZ$ が $(25-6\sqrt{14})/11$。
+At these orders, each bond occurs at most twice in a path term and once in a term spanning the entire ring. Three rational coupling values therefore determine the quadratic exactly. For pair $(1,3)$, the $YY$ root is $(47-2\sqrt{510})/13$ and the $ZZ$ root is $(25-6\sqrt{14})/11$.
 
-## 根が存在する条件の証明
+## Proof of the conditions for roots
 
-以下では $N\ge6$ とする。
+Assume $N\ge6$ throughout this section.
 
-- **$(0,d)$** では $R_0>2K(0,2)$ なので $P(0)<0$。実際 $K(0,4)>K(0,2)$。$L\ge10$ で $2(R_0+R_2)/T<1$ となり、$P(1)>0$。$ZZ$ の $(R_0+R_2)/T$ は $(L^3-8L^2+25L-14)/(2W)$ で、$L=10$ の $218/512$ から偶数ステップで減少する。$YY$ の比は $ZZ$ の $10/9$ 倍以下なので同じ不等式を満たす。従って $N\ge8$ で根が1個。$N=6$ の $YY,ZZ$ の式は正の定数倍を除いて $91\lambda^2-486\lambda-25$、$43\lambda^2-210\lambda-13$。二次係数が正で両端の値は負なので、区間中も負。
-- **$(d-1,N-1)$** と **$(1,d+1)$** は、$\lambda=1$ で反射により同じ $P(1)=2(R_0-R_2-R_4+2K(2,4))<0$ を持つ。$R_2+R_4-2K(2,4)$ には $K(0,2),K(0,4)$ が入り、残る偶数 $s\ge6$ の各 $K(0,s)$ を、より大きな $K(2,s)$ で上から押さえられる。比は $ZZ$ で少なくとも $\binom L2\cdot4/9$、$YY$ でもその $(L-3)/(L-1)$ 倍以上。前者のペアは $P(0)=R_0>0$ なので根が1個。後者は $P(0)=-T+2R_0<0$ で、一次係数も $-R_4+2K(2,4)\le0$。これは $K(4,6)\ge K(2,4)$ から従う。二次係数が非負なら両端の負値から、負なら単調減少から、根がない。
-- **その他のペア** では、通常弧の寄与は正の $K(r,s)$ の和。座標を揃えて継ぎ目側を足すと各対の因子は $1+\lambda^2 b_r b_s$。継ぎ目側の重み $b_r$ は $1,-1,-1/\lambda$ なので、$0<\lambda\le1$ で因子は非負で、2つの負の重みを含む対では正。従って根がない。
+- **Pair $(0,d)$.** We have $R_0>2K(0,2)$, hence $P(0)<0$. Indeed, $K(0,4)>K(0,2)$. For $L\ge10$ we have $2(R_0+R_2)/T<1$ and therefore $P(1)>0$. For $ZZ$, the ratio $(R_0+R_2)/T$ equals $(L^3-8L^2+25L-14)/(2W)$. Starting at $L=10$ with value $218/512$, the ratio decreases each time the size increases by two. The ratio for $YY$ is at most that for $ZZ$ multiplied by $10/9$, so it satisfies the same inequality. Thus there is one root for $N\ge8$. At $N=6$ the $YY,ZZ$ polynomials, up to positive factors, are $91\lambda^2-486\lambda-25$ and $43\lambda^2-210\lambda-13$. Both have positive quadratic coefficients and are negative at both endpoints, so they remain negative throughout the interval.
+- **Pairs $(d-1,N-1)$ and $(1,d+1)$.** At $\lambda=1$, reflection gives both pairs the same value $P(1)=2(R_0-R_2-R_4+2K(2,4))<0$. The sum $R_2+R_4-2K(2,4)$ contains $K(0,2),K(0,4)$, and for each remaining even $s\ge6$ we can bound $K(0,s)$ above by the larger $K(2,s)$. The ratio for $ZZ$ is at least $\binom L2\cdot4/9$, and for $YY$ it is at least $(L-3)/(L-1)$ times that bound. The first pair has $P(0)=R_0>0$ and hence one root. The second has $P(0)=-T+2R_0<0$, and its linear coefficient satisfies $-R_4+2K(2,4)\le0$ because $K(4,6)\ge K(2,4)$. If its quadratic coefficient is nonnegative, the negative endpoint values exclude a root. If negative, the polynomial decreases throughout, again excluding a root.
+- **All other pairs.** The ordinary arc contributes a sum of positive terms $K(r,s)$. Aligning the coordinates and adding the arc through the seam gives a factor $1+\lambda^2 b_r b_s$ for each pair of indices. The seam-arc weights $b_r$ take the values $1,-1,-1/\lambda$, so for $0<\lambda\le1$ this factor is nonnegative and is positive for the pair of negative weights. Thus there is no root.
 
-## 根の順序とサイズ依存性
+## Ordering of the roots and dependence on size
 
-$r_j=R_j/T$、$u=K(0,2)/T$ と正規化する。$ZZ,YY$ の $r_0$ はそれぞれ
+Normalize by setting $r_j=R_j/T$ and $u=K(0,2)/T$. For $ZZ,YY$ the respective values of $r_0$ are
 $$
 r_0^Z=\frac{L+1}{W},\qquad r_0^Y=\frac{3L^2+L-6}{2(2L-3)W}.
 $$
-同じ軸で両ペアの根は $r_0$ に漸近する。実際、$(0,d)$ の正規化した二次式では $a,b\to1,\ c\sim-r_0$、$(d-1,N-1)$ では $a\to1,\ b\to-1,\ c=r_0$。固定された $R_j/T$ は $L$ の有理式と $W^{-1}$ の積で、$u/r_0\to0$。従って根の公式または二次式から
+For a given axis, both roots are asymptotic to $r_0$. In the normalized quadratic for $(0,d)$, we have $a,b\to1,\ c\sim-r_0$, and for $(d-1,N-1)$ we have $a\to1,\ b\to-1,\ c=r_0$. For each fixed index, $R_j/T$ is a rational function of $L$ multiplied by $W^{-1}$, and $u/r_0\to0$. The quadratic formula or the polynomial itself therefore gives
 $$
 \lambda_{ZZ}\sim\frac{N+2}{2^{N+1}},\qquad
 \lambda_{YY}\sim\frac34\frac{N+2}{2^{N+1}}
 $$
-を得る。両位置とも、軸間の根の比 $\lambda_{YY}/\lambda_{ZZ}$ は $3/4$ に収束する。
+At both positions, the ratio $\lambda_{YY}/\lambda_{ZZ}$ between the two axes tends to $3/4$.
 
-**$(0,d)$ の軸間の順序。** $\delta_j=r_j^Z-r_j^Y$、$\delta_u=u^Z-u^Y$ とおく。上のモーメント式から
+**Ordering by axis for $(0,d)$.** Set $\delta_j=r_j^Z-r_j^Y$ and $\delta_u=u^Z-u^Y$. The moment formulas give
 $$
 \delta_j=\frac{\binom Lj[x^4-(L-1/2)x^2+L^2/16]}{WvD},
 \quad
@@ -101,25 +103,25 @@ $$
 \quad
 \delta_u=\frac{8(L-3)}{W^2}.
 $$
-$L\ge10$ では $\delta_0>4\delta_u$ かつ $\delta_2>0$。後者は $L=10$ を代入し、$L\ge12$ では $x^2\ge L-1/2$ を使えばよい。正規化した $P_Y-P_Z$ の各係数は、定数から順に $\delta_0-2\delta_u,\ \delta_0+3\delta_2-4\delta_u,\ 2\delta_0+\delta_2-2\delta_u$ で全て正。よって $ZZ$ の根では $YY$ の式は正になり、$\lambda_{YY}<\lambda_{ZZ}$。
+For $L\ge10$ we have both $\delta_0>4\delta_u$ and $\delta_2>0$. To prove the latter, substitute $L=10$ directly, and for $L\ge12$ use $x^2\ge L-1/2$. The coefficients of the normalized difference $P_Y-P_Z$, starting with the constant term, are $\delta_0-2\delta_u,\ \delta_0+3\delta_2-4\delta_u,\ 2\delta_0+\delta_2-2\delta_u$, all positive. Thus at the root for $ZZ$ the polynomial for $YY$ is positive, giving $\lambda_{YY}<\lambda_{ZZ}$.
 
-**$(0,d)$ の単調性。** $L\ge10$ では $r_2^Z(L+2)/r_2^Z(L)\le11/18$。これは $r_2^Z=(L-1)(L^2-7L+16)/(2W)$ を代入して得る。モーメント式より $3r_2^Z/4\le r_2^Y\le10r_2^Z/9$ なので $r_2^Y$ も厳密に減る。下界には $x=r-L/2,\ r=2$ で $(m_4-2v x^2+x^4)/(v+x^2)\le x^2+m_4/v=(L^2-5L+14)/4$ を使う。$3L/(4W)\le r_0\le(L+1)/W$ から、$L\to L+2$ での $r_0$ の減少量は少なくとも $(2L-3)/(4W)>4u$。ここで $u^Z=8(L-1)/W^2,\ u^Y=16/W^2$。従って $P/T$ の3係数はいずれも $L$ とともに増え、上向きに交差する根は厳密に減る。
+**Monotonicity for $(0,d)$.** For $L\ge10$ we have $r_2^Z(L+2)/r_2^Z(L)\le11/18$ by substitution of $r_2^Z=(L-1)(L^2-7L+16)/(2W)$. The moment formulas yield $3r_2^Z/4\le r_2^Y\le10r_2^Z/9$, so $r_2^Y$ also decreases strictly. For the lower bound use $x=r-L/2,\ r=2$ and $(m_4-2v x^2+x^4)/(v+x^2)\le x^2+m_4/v=(L^2-5L+14)/4$. The bounds $3L/(4W)\le r_0\le(L+1)/W$ imply that under $L\to L+2$ the decrease in $r_0$ is at least $(2L-3)/(4W)>4u$. Here $u^Z=8(L-1)/W^2,\ u^Y=16/W^2$. Thus all three coefficients of $P/T$ increase with $L$, and the upward-crossing root decreases strictly.
 
-**$(d-1,N-1)$ の順序と単調性。** $L\ge20$ では $c=r_0<0.01$、$x=r_2<0.01$。正規化した式の二次係数は $[-2,1]$、一次係数は $[-1-x,-1+c+2x]$ に入る。従って $P(0.95c)>0>P(1.05c)$ となる。$r_0^Y/r_0^Z<0.85$ から $1.05r_0^Y<0.95r_0^Z$。さらに $r_0(L+2)/r_0(L)\le(L+3)/(3L)<0.4$ なので両軸の根はサイズとともに厳密に減る。残る有限個の比較は `formulas.py` で2根の間に有理数を置き、二次式の符号を厳密に調べた。
+**Ordering and monotonicity for $(d-1,N-1)$.** For $L\ge20$ we have $c=r_0<0.01$ and $x=r_2<0.01$. In the normalized polynomial, the quadratic coefficient lies in $[-2,1]$ and the linear coefficient in $[-1-x,-1+c+2x]$. Consequently $P(0.95c)>0>P(1.05c)$. Since $r_0^Y/r_0^Z<0.85$, we have $1.05r_0^Y<0.95r_0^Z$. Furthermore, $r_0(L+2)/r_0(L)\le(L+3)/(3L)<0.4$, so the roots for both axes decrease strictly with size. For the remaining finite set of comparisons, `formulas.py` places a rational number between the two roots and checks the signs of the quadratics exactly.
 
-**同じサイズでの位置の順序。** $L\ge20$ で $c=r_0,\ x=r_2,\ y=r_4,\ e=K(0,2)/T,\ w=K(2,4)/T$ とする。2つの位置の正規化した式の和は
+**Ordering by position at fixed size.** For $L\ge20$ set $c=r_0,\ x=r_2,\ y=r_4,\ e=K(0,2)/T,\ w=K(2,4)/T$. The sum of the normalized polynomials for the two positions is
 $$
 2e+(-4x+4e+2w)\lambda+(2-2c-2x-2y+2e+2w)\lambda^2.
 $$
-モーメント式から $e/(xc)<0.01,\ x/c\ge4$。実際、$ZZ$ の前者は $16/[(L+1)(L^2-7L+16)]$ で、$YY$ はその $16/9$ 倍以下。後者には $x^Y\ge3x^Z/4,\ c^Y\le c^Z$ と $x^Z/c^Z=(L-1)(L^2-7L+16)/(2(L+1))$ を使う。$w\le x,y$ と $e\le c$ を使えば、$\lambda\in(0.95c,1.05c)$ でこの和は負。特に $(d-1,N-1)$ の根では $(0,d)$ の式が負なので、後者の根が大きい。$10\le L<20$ の位置の比較も有理数の符号検査で確認した。
+The moment formulas give $e/(xc)<0.01,\ x/c\ge4$. Indeed, for $ZZ$ the first ratio is $16/[(L+1)(L^2-7L+16)]$, and for $YY$ it is at most $16/9$ times that value. For the second inequality use $x^Y\ge3x^Z/4,\ c^Y\le c^Z$ and $x^Z/c^Z=(L-1)(L^2-7L+16)/(2(L+1))$. Applying $w\le x,y$ and $e\le c$ shows that the sum is negative for $\lambda\in(0.95c,1.05c)$. In particular, at the root for $(d-1,N-1)$, the polynomial for $(0,d)$ is negative, so the latter root is larger. We also confirmed the position comparisons for $10\le L<20$ by rational sign checks.
 
-## $XX$ の先頭項が残る理由
+## Why the leading $XX$ term survives
 
-$XX$ では経路の外側辺が先頭項に入らない。サイト0が測定点以外なら、通常弧の全重みが正なので、2弧を足した対ごとの因子は上と同じ $1+\lambda^2 b_r b_s$。負の重み同士の対が厳密に正の寄与を残す。
+For $XX$ the exterior edges do not enter the leading term. If site 0 is not measured, the ordinary arc has only positive weights. Adding the two arcs gives the same factor $1+\lambda^2 b_r b_s$ per pair of indices as above. The pair of negative weights leaves a strictly positive contribution.
 
-サイト0が測定点なら、両弧をサイト0から始める。$XX$ の符号付き二項係数の対の和は、全重みが正の場合の和を $V$、最初の辺を含む対の和を $D_0$ として、$(1+\lambda^2)V-(2+\lambda+\lambda^2)D_0$。$m=2d$ とすると $D_0/V=(m^2-3m+4)/2^{m-1}$。これは $d=2,3$ で $1,11/16$、$d\ge4$ で $11/32$ 以下。一方 $0<\lambda\le1$ で $(1+\lambda^2)/(2+\lambda+\lambda^2)\in(2/5,1/2]$。どのサイズでも比が一致しない。
+If site 0 is measured, start both arcs there. In the signed binomial sum for $XX$, let $V$ be the pair sum when all weights are positive, and $D_0$ the part containing the first edge. The signed sum is $(1+\lambda^2)V-(2+\lambda+\lambda^2)D_0$. Setting $m=2d$ gives $D_0/V=(m^2-3m+4)/2^{m-1}$. For $d=2,3$ this ratio is $1,11/16$, respectively, and for $d\ge4$ it is at most $11/32$. On the other hand, for $0<\lambda\le1$ we have $(1+\lambda^2)/(2+\lambda+\lambda^2)\in(2/5,1/2]$. The ratios cannot coincide at any size.
 
-## 独立検算
+## Independent checks
 
-- `python -B formulas.py` は二次式から根を出し、順序の有限部分を有理数で検証する。
-- `python -B verify.py` は計算基底での状態ベクトル展開で $N=4,6,8,10,12$ の全正反対ペアを調べる。各軸・ペアで $\lambda=0,1/2,1,3/2$ の厳密な係数を求め、最初の3点で補間した二次式を4点目と照合した。$YY,ZZ$ の40式はすべて上の一般式と一致した。$XX$ も含めると合計60式。保存済みの $N=8$ の相殺例とも一致した。
+- `python -B formulas.py` obtains the roots from the quadratics and checks the finite part of the ordering proof using rational arithmetic.
+- `python -B verify.py` expands the state vector in the computational basis for every antipodal pair at $N=4,6,8,10,12$. For each axis and pair we determined the exact coefficients at $\lambda=0,1/2,1,3/2$ and checked the quadratic interpolated from the first three points against the fourth. All 40 expressions for $YY,ZZ$ matched the general formulas above. Including $XX$ gives 60 expressions in total. The results also matched the saved cancellation example for $N=8$.
