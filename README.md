@@ -1,6 +1,8 @@
 # Four-qubit dynamics on an open chain and a closed ring
 
-[Experiment index](experiments/README.md) · [Reproduction guide](#11-how-to-reproduce-and-audit) · [Citation](CITATION.cff) · [日本語の概要](ja/README.md) · [日本語の実験目次](experiments/README_ja.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25770010.svg)](https://doi.org/10.5281/zenodo.25770010)
+
+[Experiment index](experiments/README.md) · [Reproduction guide](#11-how-to-reproduce-and-audit) · [v0.3.0 release and reproduction ZIP](https://github.com/Riku-Tono/four-qubit-open-vs-ring-dynamics/releases/tag/v0.3.0) · [Citation](CITATION.cff) · [日本語の概要](ja/README.md) · [日本語の実験目次](experiments/README_ja.md)
 
 **What changes when a single bond closes the chain?** Starting from `|0000>`, we evolve two four-qubit systems under fixed Hamiltonians. One is an open chain. The other has one extra bond between sites 3 and 0. Both keep their bonds throughout the run, with no switching or quench.
 

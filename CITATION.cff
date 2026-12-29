@@ -3,7 +3,8 @@ message: "If you use these simulations, data or verification scripts, please cit
 type: software
 title: "Four-qubit dynamics on an open chain and a closed ring"
 version: "0.3.0"
-date-released: "2026-12-30"
+doi: "10.5281/zenodo.25770010"
+date-released: "2026-12-29"
 authors:
   - family-names: Tono
     given-names: Riku
