@@ -25,6 +25,10 @@
 
 **Finite-shot graph identification.** The November 13 study extends the comparison to all 64 labeled four-qubit graphs. With independent 5% readout flips and a fixed measurement schedule, the certificates bound the optimum for 95% success on each graph between 53 and 99 shots. [Section 32](#32-finite-shot-identification-of-all-64-four-qubit-graphs-2026-11-13)
 
+**Does a weak link make adaptive measurements useful?** A follow-up study uses the four-qubit open chain from our [uniform-coupling comparison](experiments/uniform-coupling-sweep-2026-11-10/REPORT.md) at $\Omega=J=1$. Input 0 forms a Bell pair with a reference, and each remaining input forms one with an early radiation qubit. The receiver collects output 3 and all three early qubits.
+
+At $t=4$ on the open chain, fixed Clifford and adaptive stabilizer decoding both achieve about 56.50% recovery, keeping all measurement outcomes. A bond between sites 0 and 3 at half the strength of the other bonds changes the optima to 42.97% and 59.57% at the same time and output. **The adaptive advantage rises from zero to about 16.60 percentage points.** The [Hayden–Preskill study](https://github.com/Riku-Tono/The-black-hole-information-paradox/blob/v1.1.0/open_chain/README.md) gives the calculation and links to a [computer-assisted proof](https://github.com/Riku-Tono/The-black-hole-information-paradox/blob/v1.1.0/open_chain/README_ja.md) that the two optima coincide at output 3 for all times on the four-qubit open chain. The proof is in Japanese and awaits external peer review.
+
 ## 1. What is being compared
 
 Two branches, both starting at `t=0` from `|0000>`, both evolved under their own fixed Hamiltonian for the whole observation window:
